@@ -42,6 +42,10 @@ public final class AbyssalTrident {
 
     private static final List<Field> FIELDS = new ArrayList<>();
 
+    static void clearState() {
+        FIELDS.clear();
+    }
+
     static void init() {
         NeoForge.EVENT_BUS.addListener(AbyssalTrident::fields);
     }
@@ -99,7 +103,7 @@ public final class AbyssalTrident {
                     living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20, 2));
                 }
                 drown(level, living);
-                if (level.getGameTime() % 4 == 0 && !living.canBreatheUnderwater()) {
+                if (level.getGameTime() % 4 == 0 && !breathesWater(living)) {
                     SeaFx.drowning(level, living);
                 }
             }
@@ -108,7 +112,7 @@ public final class AbyssalTrident {
 
     /** One tick of the field on {@code living}. */
     public static void drown(ServerLevel level, LivingEntity living) {
-        if (living.canBreatheUnderwater() || living instanceof Player player && player.getAbilities().invulnerable) {
+        if (breathesWater(living) || living instanceof Player player && player.getAbilities().invulnerable) {
             return;
         }
         int air = living.getAirSupply() - DRAIN;
@@ -117,6 +121,10 @@ public final class AbyssalTrident {
             living.hurtServer(level, level.damageSources().drown(), 2.0F);
         }
         living.setAirSupply(air);
+    }
+
+    private static boolean breathesWater(LivingEntity living) {
+        return living.canBreatheUnderwater() || net.minecraft.world.effect.MobEffectUtil.hasWaterBreathing(living);
     }
 
     private AbyssalTrident() {}

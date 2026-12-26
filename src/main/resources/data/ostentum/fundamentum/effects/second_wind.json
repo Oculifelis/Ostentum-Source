@@ -1,0 +1,13 @@
+{
+  "category": "beneficial",
+  "color": "#7CCBC0",
+  "stacking": "refresh",
+  "max_amplifier": 0,
+  "attributes": [
+    {
+      "attribute": "minecraft:movement_speed",
+      "amount": 0.2,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

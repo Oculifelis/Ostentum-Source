@@ -1,0 +1,8 @@
+{
+  "pet": "ostentum:amberback",
+  "xp_cap": 1395,
+  "absorb_radius": 3.0,
+  "seek_radius": 12.0,
+  "seek_owner_range": 20.0,
+  "drain_cooldown": 100
+}

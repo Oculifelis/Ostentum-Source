@@ -6,6 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -33,9 +34,23 @@ public final class RecallChime {
     public static final int DELAY = 60;
     public static final int COOLDOWN = 6000;
 
-    private static final Set<UUID> RINGING = ConcurrentHashMap.newKeySet();
+    private record Ring(MinecraftServer server, UUID player) {}
+
+    private static final Set<Ring> RINGING = ConcurrentHashMap.newKeySet();
 
     static void init() {}
+
+    static void stopped(MinecraftServer server) {
+        RINGING.removeIf(ring -> ring.server() == server);
+    }
+
+    static boolean canPay(Player player, int cost) {
+        // Six complete levels already cover the maximum fare of 60 XP.
+        int level = player.experienceLevel;
+        if (level >= 6) return true;
+        int points = level * (level + 6) + Math.round(player.experienceProgress * player.getXpNeededForNextLevel());
+        return points >= cost;
+    }
 
     /** XP a recall over {@code distance} blocks costs. */
     public static int cost(double distance) {
@@ -53,9 +68,11 @@ public final class RecallChime {
                 return InteractionResult.SUCCESS;
             }
             ItemStack stack = player.getItemInHand(hand);
-            if (RINGING.contains(player.getUUID())) {
+            Ring ring = new Ring(server.getServer(), player.getUUID());
+            if (RINGING.contains(ring)) {
                 return InteractionResult.FAIL;
             }
+            ChimeFx.ring(server, player);
             CompoundTag mark = Weapons.data(stack);
             String here = server.dimension().identifier().toString();
             if (player.isShiftKeyDown() || !mark.contains("mark_dim") || !mark.getStringOr("mark_dim", "").equals(here)) {
@@ -64,7 +81,7 @@ public final class RecallChime {
             }
             Vec3 to = new Vec3(mark.getIntOr("mark_x", 0) + 0.5, mark.getIntOr("mark_y", 0), mark.getIntOr("mark_z", 0) + 0.5);
             int cost = cost(to.distanceTo(player.position()));
-            if (!player.hasInfiniteMaterials() && player.totalExperience < cost) {
+            if (!player.hasInfiniteMaterials() && !canPay(player, cost)) {
                 player.sendOverlayMessage(Component.translatable("item.ostentum.recall_chime.poor", cost));
                 ChimeFx.fail(server, player);
                 return InteractionResult.FAIL;
@@ -72,8 +89,9 @@ public final class RecallChime {
             if (!player.hasInfiniteMaterials()) {
                 player.giveExperiencePoints(-cost);
             }
+            player.getCooldowns().addCooldown(stack, COOLDOWN);
             stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
-            RINGING.add(player.getUUID());
+            RINGING.add(ring);
             ChimeFx.windup(server, player, DELAY);
             for (int t = 0; t < DELAY; t += 20) {
                 int at = t;
@@ -81,12 +99,11 @@ public final class RecallChime {
                     SoundSource.PLAYERS, 1.0F, 0.8F + at / 100.0F));
             }
             Weapons.later(server, DELAY, () -> {
-                RINGING.remove(player.getUUID());
-                if (player.isAlive() && player.level() == server) {
+                RINGING.remove(ring);
+                if (!player.isRemoved() && player.isAlive() && player.level() == server) {
                     recall(server, player, to);
                 }
             });
-            player.getCooldowns().addCooldown(stack, COOLDOWN);
             return InteractionResult.SUCCESS;
         }
     }
@@ -104,6 +121,7 @@ public final class RecallChime {
 
     public static void recall(ServerLevel level, Player player, Vec3 to) {
         ChimeFx.depart(level, player.position());
+        player.stopRiding();
         player.teleportTo(to.x, to.y, to.z);
         player.resetFallDistance();
         ChimeFx.arrive(level, to);

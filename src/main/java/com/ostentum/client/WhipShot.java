@@ -86,6 +86,7 @@ public final class WhipShot {
             hidden = true;
             GLFW.glfwSetWindowPos(mc.getWindow().handle(), -4000, -4000);
         }
+        mc.mouseHandler.releaseMouse();                     // never lock the cursor to this hidden window
         if (mc.level == null || mc.player == null) {
             if (!started && mc.gui.screen() instanceof TitleScreen) {
                 started = true;

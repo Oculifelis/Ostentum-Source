@@ -68,7 +68,10 @@ public final class BlazeWhip {
                 @Override
                 public void struckBlock(ServerPlayer player, ItemStack stack, WhipDefinition whip, BlockPos pos, Vec3 tip) {
                     BlockState state = player.level().getBlockState(pos);
-                    if (state.hasProperty(BlockStateProperties.LIT) && !state.getValue(BlockStateProperties.LIT)
+                    if (!player.level().mayInteract(player, pos) || !player.mayBuild()) return;
+                    if ((state.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock
+                        || state.getBlock() instanceof net.minecraft.world.level.block.AbstractCandleBlock)
+                        && state.hasProperty(BlockStateProperties.LIT) && !state.getValue(BlockStateProperties.LIT)
                         && !(state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED))) {
                         player.level().setBlockAndUpdate(pos, state.setValue(BlockStateProperties.LIT, true));
                         player.level().playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 1.0F, 1.0F);

@@ -1,0 +1,16 @@
+{
+  "event": "fundamentum:player_killed_entity",
+  "recipient": "killer",
+  "where": {
+    "weapon": "#ostentum:borrowed_hearts_weapons",
+    "victim": "#ostentum:borrowed_hearts_victims"
+  },
+  "conditions": {
+    "type": "server_setting",
+    "config": "ostentum:event_rules",
+    "key": "borrowed_hearts"
+  },
+  "effect": "ostentum:borrowed_hearts",
+  "duration_ticks": 400,
+  "cooldown_ticks": 20
+}

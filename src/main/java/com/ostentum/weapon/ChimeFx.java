@@ -1,7 +1,9 @@
 package com.ostentum.weapon;
 
 import com.ostentum.OstentumSounds;
+import com.fundamentum.pose.Poses;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
@@ -29,6 +31,12 @@ public final class ChimeFx {
         }
         level.sendParticles(OstentumFx.of(OstentumFx.RING, AMETHYST), p.getX(), p.getY() + 1.1, p.getZ(), 1, 0, 0, 0, 0);
         level.playSound(null, p.blockPosition(), OstentumSounds.CHIME_MARK.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+    }
+
+    /** Every use: the bell rings out and the holder shakes it (the "ring" pose cue swings the bell in hand). */
+    public static void ring(ServerLevel level, Player p) {
+        level.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 0.8F, 1.7F);
+        Poses.cue(p, "ring");
     }
 
     /** Can't pay: a few dull shards drop and a grey ring. */

@@ -55,7 +55,12 @@ public final class Minions {
         NeoForge.EVENT_BUS.addListener(Minions::size);
         NeoForge.EVENT_BUS.addListener(Minions::tick);
         NeoForge.EVENT_BUS.addListener(Minions::snowball);
+        NeoForge.EVENT_BUS.addListener(Minions::interact);
         NeoForge.EVENT_BUS.addListener(Minions::explosion);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.Clone event) -> {
+            var old = event.getOriginal().getPersistentData();
+            if (old.contains(TOTEM_USED)) event.getEntity().getPersistentData().putLong(TOTEM_USED, old.getLongOr(TOTEM_USED, -1L));
+        });
         // before Fundamentum's own death listener, which would dismiss the party
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Minions::guardian);
     }
@@ -141,6 +146,13 @@ public final class Minions {
     }
 
     /** A minion snow golem's snowballs deal ice damage. */
+    private static void interact(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
+        if (event.getTarget() instanceof Allay allay && Summons.isMinion(allay)
+            && !event.getEntity().getItemInHand(event.getHand()).isEmpty()) {
+            event.setCanceled(true);
+        }
+    }
+
     private static void snowball(ProjectileImpactEvent event) {
         if (event.getProjectile() instanceof Snowball ball && ball.getOwner() instanceof SnowGolem golem && Summons.isMinion(golem)
             && event.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target
@@ -153,6 +165,9 @@ public final class Minions {
     private static void explosion(ExplosionEvent.Detonate event) {
         if (event.getExplosion().getDirectSourceEntity() instanceof Creeper creeper && Summons.isMinion(creeper)) {
             event.getAffectedBlocks().clear();
+            var owner = Summons.owner(creeper);
+            event.getAffectedEntities().removeIf(e -> !(e instanceof net.minecraft.world.entity.monster.Enemy)
+                || owner == null || Summons.allies(owner, e));
         }
     }
 

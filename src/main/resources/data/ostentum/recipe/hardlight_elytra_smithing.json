@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "slowlight:crimson_mosaic_glass",
+  "base": "minecraft:elytra",
+  "addition": "minecraft:amethyst_shard",
+  "result": {
+    "id": "minecraft:elytra",
+    "components": {
+      "minecraft:equippable": {
+        "slot": "chest",
+        "equip_sound": "minecraft:item.armor.equip_elytra",
+        "asset_id": "ostentum:hardlight_elytra",
+        "damage_on_hurt": false
+      },
+      "minecraft:item_model": "ostentum:elytra_look/hardlight_elytra"
+    }
+  }
+}

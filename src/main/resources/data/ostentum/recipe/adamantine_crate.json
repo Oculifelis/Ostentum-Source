@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "metallurgy"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PSP",
+    "S S",
+    "PSP"
+  ],
+  "key": {
+    "P": "metallurgy:adamantine_ingot",
+    "S": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "ostentum:adamantine_crate",
+    "count": 1
+  }
+}

@@ -57,6 +57,17 @@ public class ChiseledRecordShelfBlock extends BaseEntityBlock implements Selecta
         this.registerDefaultState(state);
     }
 
+    /** Whether a slot holds a disc. The contents live on the server; a client only knows the block state. */
+    private static boolean filled(Level level, BlockState state, ChiseledRecordShelfBlockEntity shelf, int slot) {
+        return level.isClientSide() ? state.getValue(SLOTS.get(slot)) : !shelf.getItem(slot).isEmpty();
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity by, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, by, stack);
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ChiseledRecordShelfBlockEntity shelf) shelf.syncSlots();
+    }
+
     @Override
     public MapCodec<ChiseledRecordShelfBlock> codec() {
         return CODEC;
@@ -102,7 +113,7 @@ public class ChiseledRecordShelfBlock extends BaseEntityBlock implements Selecta
         if (slot.isEmpty()) {
             return InteractionResult.PASS;
         }
-        if (state.getValue(SLOTS.get(slot.getAsInt()))) {
+        if (filled(level, state, shelf, slot.getAsInt())) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (!level.isClientSide()) {
@@ -122,7 +133,7 @@ public class ChiseledRecordShelfBlock extends BaseEntityBlock implements Selecta
         if (slot.isEmpty()) {
             return InteractionResult.PASS;
         }
-        if (!state.getValue(SLOTS.get(slot.getAsInt()))) {
+        if (!filled(level, state, shelf, slot.getAsInt())) {
             return InteractionResult.CONSUME;
         }
         if (!level.isClientSide()) {

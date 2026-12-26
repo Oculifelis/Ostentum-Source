@@ -41,13 +41,18 @@ public class ChiseledRecordShelfBlockEntity extends BlockEntity implements ListB
             return;
         }
         lastSlot = slot;
+        syncSlots();
+        level.gameEvent(GameEvent.BLOCK_CHANGE, worldPosition, GameEvent.Context.of(getBlockState()));
+        setChanged();
+    }
+
+    void syncSlots() {
+        if (level == null) return;
         BlockState state = getBlockState();
         for (int i = 0; i < SIZE; i++) {
             state = state.setValue(ChiseledRecordShelfBlock.SLOTS.get(i), !items.get(i).isEmpty());
         }
-        level.setBlock(worldPosition, state, 3);
-        level.gameEvent(GameEvent.BLOCK_CHANGE, worldPosition, GameEvent.Context.of(state));
-        setChanged();
+        if (state != getBlockState()) level.setBlock(worldPosition, state, 3);
     }
 
     @Override

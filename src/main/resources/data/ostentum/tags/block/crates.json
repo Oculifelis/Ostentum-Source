@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "ostentum:crate",
+    "ostentum:copper_crate",
+    "ostentum:iron_crate",
+    "ostentum:bronze_crate",
+    "ostentum:steel_crate",
+    "ostentum:mithril_crate",
+    "ostentum:adamantine_crate"
+  ]
+}

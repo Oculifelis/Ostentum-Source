@@ -1,5 +1,8 @@
 package com.ostentum.weapon;
 
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -48,6 +51,8 @@ public final class WeathervaneSpear {
     /** Sprint ticks until the static is charged, and how far the shock hops. */
     static final int CHARGE = 40;
     static final double HOP = 6.0;
+    private static final ResourceKey<DamageType> SHOCK_TYPE =
+        ResourceKey.create(Registries.DAMAGE_TYPE, com.ostentum.Ostentum.id("spear_shock"));
     static final float SHOCK = 4.0F;
 
     /** Set on the held spear's stack while its wielder is charged, so every client can draw the crackle on it. */
@@ -55,6 +60,10 @@ public final class WeathervaneSpear {
 
     private static final Map<UUID, Integer> STATIC = new ConcurrentHashMap<>();
     private static boolean shocking;
+
+    static void clearState() {
+        STATIC.clear();
+    }
 
     static void init() {
         NeoForge.EVENT_BUS.addListener(WeathervaneSpear::sprint);
@@ -127,13 +136,14 @@ public final class WeathervaneSpear {
         LivingEntity next = level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(HOP),
                 e -> e != target && e != player && e.isAlive() && !e.isAlliedTo(player))
             .stream().min(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(target))).orElse(null);
+        var shock = level.damageSources().source(SHOCK_TYPE, player);
         shocking = true;
         try {
-            target.hurtServer(level, level.damageSources().lightningBolt(), SHOCK);
+            target.hurtServer(level, shock, SHOCK);
             SpearArcs.send(level, tip(player), target.getBoundingBox().getCenter(), SpearArcs.SHOCK);
             sparks(level, target.getBoundingBox().getCenter());
             if (next != null) {
-                next.hurtServer(level, level.damageSources().lightningBolt(), SHOCK);
+                next.hurtServer(level, shock, SHOCK);
                 SpearArcs.send(level, target.getBoundingBox().getCenter(), next.getBoundingBox().getCenter(), SpearArcs.HOP);
                 sparks(level, next.getBoundingBox().getCenter());
             }

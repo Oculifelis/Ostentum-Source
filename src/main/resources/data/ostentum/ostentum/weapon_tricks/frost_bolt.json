@@ -1,0 +1,6 @@
+{
+  "item": "ostentum:frost_bolt",
+  "slow_ticks": 80,
+  "slow_amplifier": 2,
+  "freeze_ticks": 200
+}

@@ -10,6 +10,7 @@
     "BlockDisplayAccess",
     "DisplayAccess",
     "ItemDisplayAccess",
+    "FishingHookAccess",
     "ThrownTridentAccess",
     "ZiplinePlayerMixin"
   ],

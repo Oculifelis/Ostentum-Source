@@ -1,0 +1,66 @@
+{
+  "title": "Ostentum",
+  "icon": "ostentum:hearthblade",
+  "chapters": [
+    {
+      "id": "start",
+      "title": "About Ostentum",
+      "icon": "minecraft:book",
+      "order": 0
+    },
+    {
+      "id": "mounts",
+      "title": "Mounts",
+      "icon": "ostentum:horse_saddle",
+      "order": 1
+    },
+    {
+      "id": "hooks",
+      "title": "Grappling Hooks",
+      "icon": "ostentum:diamond_hook",
+      "order": 2
+    },
+    {
+      "id": "summons",
+      "title": "Summons",
+      "icon": "ostentum:bone_whistle",
+      "order": 3
+    },
+    {
+      "id": "weapons",
+      "title": "Special Weapons",
+      "icon": "ostentum:hearthblade",
+      "order": 4
+    },
+    {
+      "id": "scythes",
+      "title": "Scythes",
+      "icon": "ostentum:amethyst_scythe",
+      "order": 5
+    },
+    {
+      "id": "thrown",
+      "title": "Thrown Weapons",
+      "icon": "ostentum:wooden_boomerang",
+      "order": 6
+    },
+    {
+      "id": "whips",
+      "title": "Whips",
+      "icon": "ostentum:vine_whip",
+      "order": 7
+    },
+    {
+      "id": "storage",
+      "title": "Crates and Shelves",
+      "icon": "ostentum:crate",
+      "order": 8
+    },
+    {
+      "id": "world",
+      "title": "Moons and Nights",
+      "icon": "minecraft:clock",
+      "order": 9
+    }
+  ]
+}

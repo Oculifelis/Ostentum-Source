@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "EE",
+    "EB"
+  ],
+  "key": {
+    "E": "minecraft:echo_shard",
+    "B": "ostentum:wooden_boomerang"
+  },
+  "result": {
+    "id": "ostentum:echorang",
+    "count": 1
+  }
+}

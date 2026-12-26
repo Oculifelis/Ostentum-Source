@@ -78,7 +78,7 @@ public final class PathfindersGlaive {
         public InteractionResult useOn(UseOnContext context) {
             ItemStack stack = context.getItemInHand();
             if (planted(stack)) {
-                return recall(context.getLevel(), context.getPlayer(), stack) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+                return context.getPlayer() != null && recall(context.getLevel(), context.getPlayer(), stack) ? InteractionResult.SUCCESS : InteractionResult.PASS;
             }
             if (context.getClickedFace() != Direction.UP) {
                 return InteractionResult.PASS;

@@ -1,0 +1,7 @@
+{
+  "item": "ostentum:frostbite_hatchet",
+  "ice_hold_min": 60,
+  "ice_hold_max": 120,
+  "ice_step_min": 20,
+  "ice_step_max": 40
+}

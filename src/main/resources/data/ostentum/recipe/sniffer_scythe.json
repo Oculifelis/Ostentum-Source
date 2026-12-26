@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ITP",
+    "  S",
+    " S "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "T": "minecraft:torchflower",
+    "P": "minecraft:pitcher_plant",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "ostentum:sniffer_scythe",
+    "count": 1
+  }
+}

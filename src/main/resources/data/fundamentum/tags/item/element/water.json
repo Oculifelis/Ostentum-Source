@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "minecraft:trident"
+    "minecraft:trident",
+    "ostentum:abyssal_trident",
+    "ostentum:coral_trident",
+    "ostentum:fisher_kings_trident"
   ]
 }

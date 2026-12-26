@@ -1,0 +1,19 @@
+{
+  "name": "Willow Whip",
+  "category": "ostentum:whips",
+  "icon": "ostentum:willow_whip",
+  "sortnum": 4,
+  "flag": "mod:biomesoplenty",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "ostentum:willow_whip",
+      "title": "Willow Whip",
+      "text": "A tip hit stings the target, leaving it weakened for a few seconds."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ostentum:willow_whip"
+    }
+  ]
+}

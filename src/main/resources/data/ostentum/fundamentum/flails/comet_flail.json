@@ -1,0 +1,15 @@
+{
+  "item": "ostentum:comet_flail",
+  "physics": "hybrid",
+  "material": "fundamentum:magic",
+  "kind": "fundamentum:meteor_hammer",
+  "damage": 9,
+  "handle": 0.6,
+  "ground_slam": {
+    "radius": 3,
+    "damage": 6,
+    "min_charge": 0.3
+  },
+  "head_color": "#6E4A3A",
+  "chain_color": "#5A5E66"
+}
