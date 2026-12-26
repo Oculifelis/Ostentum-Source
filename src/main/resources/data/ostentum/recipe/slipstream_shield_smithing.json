@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:coast_armor_trim_smithing_template",
+  "base": "minecraft:shield",
+  "addition": "minecraft:phantom_membrane",
+  "result": {
+    "id": "ostentum:slipstream_shield",
+    "count": 1
+  }
+}

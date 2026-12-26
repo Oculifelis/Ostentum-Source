@@ -1,0 +1,19 @@
+{
+  "event": "fundamentum:shield_blocked",
+  "recipient": "defender",
+  "where": {
+    "defender": "minecraft:player",
+    "shield": "#ostentum:second_wind_shields",
+    "blocked": {
+      "min": 4
+    }
+  },
+  "conditions": {
+    "type": "server_setting",
+    "config": "ostentum:event_rules",
+    "key": "second_wind"
+  },
+  "effect": "ostentum:second_wind",
+  "duration_ticks": 60,
+  "cooldown_ticks": 100
+}

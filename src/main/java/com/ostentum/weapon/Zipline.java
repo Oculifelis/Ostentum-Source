@@ -57,6 +57,10 @@ public class Zipline extends Entity {
     private @Nullable UUID owner;
     private int age;
 
+    int age() {
+        return age;
+    }
+
     public Zipline(EntityType<? extends Zipline> type, Level level) {
         super(type, level);
         this.noPhysics = true;
@@ -114,6 +118,7 @@ public class Zipline extends Entity {
         Vec3 a = a();
         Vec3 b = b();
         Vec3 ab = b.subtract(a);
+        if (ab.lengthSqr() < 1.0E-8) return 0;
         double t = Math.max(0, Math.min(1, p.subtract(a).dot(ab) / ab.lengthSqr()));
         for (int i = 0; i < 4; i++) {
             Vec3 tan = tangent(a, b, t);
@@ -152,7 +157,7 @@ public class Zipline extends Entity {
     public void snap(ServerLevel level, boolean broke) {
         Vec3 a = a();
         Vec3 b = b();
-        int steps = (int) Math.ceil(length() * 2);
+        int steps = Math.max(1, (int) Math.ceil(length() * 2));
         DustParticleOptions dust = new DustParticleOptions(0x8A6A3A, 1.0F);
         for (int i = 0; i <= steps; i++) {
             Vec3 p = point(a, b, (double) i / steps);
@@ -215,7 +220,7 @@ public class Zipline extends Entity {
     }
 
     /** The rope a player at {@code hands} could catch: within reach of a rope point, away from the anchors. */
-    public static @Nullable Catch reach(ServerLevel level, Vec3 hands, double reach) {
+    public static @Nullable Catch reach(Level level, Vec3 hands, double reach) {
         List<Zipline> lines = level.getEntitiesOfClass(Zipline.class, new AABB(hands, hands).inflate(MAX_LENGTH + 2), Entity::isAlive);
         Catch best = null;
         for (Zipline line : lines) {
@@ -230,6 +235,27 @@ public class Zipline extends Entity {
             }
         }
         return best;
+    }
+
+    /**
+     * The rope {@code player} is aiming at (1.9.10): the first rope point along their look within {@code range} blocks,
+     * or null. Runs on both sides, so the client knows not to start loading when the crossbow grabs a rope instead.
+     */
+    public static @Nullable Catch aimed(Level level, Player player, double range) {
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = player.getLookAngle();
+        for (double d = 0.5; d <= range; d += 0.25) {
+            Catch c = reach(level, eye.add(look.scale(d)), 0.45);
+            if (c != null) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    /** Whether {@code player} would have room to hang from {@code c}'s point: a rope under two blocks up has none. */
+    public static boolean room(Player player, Catch c) {
+        return Rider.clear(player, c.line().point(c.t()));
     }
 
     public record Catch(Zipline line, double t, double distance) {}
@@ -257,6 +283,7 @@ public class Zipline extends Entity {
      * cannot ride. Players come through {@link #attach}; the self-test hangs a mob (NeoForge's FakePlayer never rides).
      */
     public static @Nullable Rider seat(ServerLevel level, Entity passenger, Zipline line, double t) {
+        if (!Rider.clear(passenger, line.point(t))) return null;
         Vec3 tan = tangent(line.a(), line.b(), t);
         double speed = passenger.getDeltaMovement().dot(tan.normalize());
         Rider rider = new Rider(EngineersCrossbow.RIDER.get(), level);

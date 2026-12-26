@@ -48,3 +48,10 @@ config="ostentum.mixins.json"
     versionRange="[17.0.0,)"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="slowlight"
+    type="required"
+    versionRange="[0.9.1,)"
+    ordering="NONE"
+    side="BOTH"

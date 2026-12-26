@@ -1,0 +1,10 @@
+{
+  "item": "ostentum:echorang",
+  "returns": {
+    "range": 14,
+    "hits_on_return": true,
+    "silent_return": true
+  },
+  "pierce": -1,
+  "damage": 4
+}

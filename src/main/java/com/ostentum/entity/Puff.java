@@ -62,11 +62,11 @@ public class Puff extends Projectile {
     @Override
     public void tick() {
         super.tick();
-        Vec3 move = this.getDeltaMovement();
         HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
         if (hit.getType() != HitResult.Type.MISS && !net.neoforged.neoforge.event.EventHooks.onProjectileImpact(this, hit)) {
             this.hitTargetOrDeflectSelf(hit);
         }
+        Vec3 move = this.getDeltaMovement();
         if (this.isRemoved()) {
             return;
         }

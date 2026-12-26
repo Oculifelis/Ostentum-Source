@@ -1,0 +1,10 @@
+{
+  "type": "ostentum:weapon_loot",
+  "condition": {
+    "type": "neoforge:loot_table_id",
+    "loot_table_id": "minecraft:archaeology/desert_well"
+  },
+  "item": "ostentum:amber_egg",
+  "chance": 0.03,
+  "replace": true
+}

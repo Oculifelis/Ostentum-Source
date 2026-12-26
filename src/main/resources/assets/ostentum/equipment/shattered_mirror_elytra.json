@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "wings": [
+      {
+        "texture": "ostentum:shattered_mirror_elytra",
+        "use_player_texture": false
+      }
+    ]
+  }
+}

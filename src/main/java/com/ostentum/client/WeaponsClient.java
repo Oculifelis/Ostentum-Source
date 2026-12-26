@@ -83,6 +83,15 @@ public final class WeaponsClient {
         event.registerEntityRenderer(AbyssalTrident.THROWN.get(), ctx -> new TridentRenderer(ctx,
             new AbyssalTridentModel(ctx.bakeLayer(AbyssalTridentModel.LAYER)), AbyssalTridentModel.TEXTURE, AbyssalTridentModel.GLOW));
         event.registerEntityRenderer(FrostbiteHatchet.THROWN.get(), HatchetRenderer::new);
+        arrow(event, com.ostentum.weapon.ArrowLooks.BLOOM.get(), "bloom_arrow");
+        arrow(event, com.ostentum.weapon.ArrowLooks.VOIDSTRING.get(), "voidstring_arrow");
+        arrow(event, com.ostentum.weapon.ArrowLooks.BASTION.get(), "bastion_bolt");
+    }
+
+    /** An aged bow's own arrow: Fundamentum's 3D arrow with the bow's texture (textures/entity/arrow). */
+    private static void arrow(EntityRenderersEvent.RegisterRenderers event, EntityType<com.ostentum.weapon.ArrowLooks.LookArrow> type, String name) {
+        Identifier texture = Ostentum.id("textures/entity/arrow/" + name + ".png");
+        event.registerEntityRenderer(type, ctx -> com.fundamentum.arrow.Arrow3DRenderer.of(ctx, texture));
     }
 
     private static void trident(EntityRenderersEvent.RegisterRenderers event, EntityType<? extends ThrownTrident> type, String name) {
@@ -99,6 +108,27 @@ public final class WeaponsClient {
     @SubscribeEvent
     public static void specialRenderers(RegisterSpecialModelRendererEvent event) {
         event.register(Ostentum.id("trident"), TridentItem.Unbaked.MAP_CODEC);
+    }
+
+    /** items/copper_gauntlets.json: copper gauntlets named PatinaName.NAME wear the verdigris hand model. */
+    @SubscribeEvent
+    public static void conditionProperties(net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent event) {
+        event.register(Ostentum.id("patina_name"), PatinaNamed.MAP_CODEC);
+    }
+
+    record PatinaNamed() implements net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty {
+        static final MapCodec<PatinaNamed> MAP_CODEC = MapCodec.unit(new PatinaNamed());
+
+        @Override
+        public boolean get(net.minecraft.world.item.ItemStack stack, net.minecraft.client.multiplayer.@Nullable ClientLevel level,
+            net.minecraft.world.entity.@Nullable LivingEntity owner, int seed, net.minecraft.world.item.ItemDisplayContext context) {
+            return com.ostentum.weapon.PatinaName.matches(stack);
+        }
+
+        @Override
+        public MapCodec<PatinaNamed> type() {
+            return MAP_CODEC;
+        }
     }
 
     @SubscribeEvent
@@ -123,7 +153,7 @@ public final class WeaponsClient {
                 state.setRenderData(VEIL_CLOTH, Cloth.pose(player, "ostentum:phantom_veil", VeilModel.SEGMENTS,
                     Mth.clamp(state.ageInTicks - player.tickCount, 0.0F, 1.0F)));
                 // a sneaking wearer seen from beyond 8 blocks by someone else is only a faint shimmer
-                if (player.isCrouching() && player != Minecraft.getInstance().player
+                if (!state.isInvisible && player.isCrouching() && player != Minecraft.getInstance().player
                     && state.distanceToCameraSq > PhantomVeil.SHIMMER_RANGE * PhantomVeil.SHIMMER_RANGE) {
                     state.isInvisible = true;
                     state.isInvisibleToPlayer = false;
@@ -152,7 +182,7 @@ public final class WeaponsClient {
             poseStack.rotate(Axis.YP.rotationDegrees(state.yRot - 90.0F));
             poseStack.rotate(Axis.ZP.rotationDegrees(state.xRot + 90.0F));
             collector.order(0).submitModel(model, Unit.INSTANCE, poseStack,
-                state.isFoil ? RenderTypes.entitySolidGlint(texture) : model.renderType(texture), state.lightCoords, OverlayTexture.NO_OVERLAY,
+                state.isFoil ? (model instanceof AbyssalTridentModel ? RenderTypes.armorCutoutNoCullGlint(texture) : RenderTypes.entitySolidGlint(texture)) : model.renderType(texture), state.lightCoords, OverlayTexture.NO_OVERLAY,
                 state.outlineColor);
             if (glow != null) {
                 collector.order(2).submitModel(model, Unit.INSTANCE, poseStack, RenderTypes.eyes(glow), state.lightCoords, OverlayTexture.NO_OVERLAY,
@@ -193,7 +223,7 @@ public final class WeaponsClient {
 
         @Override
         public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay, boolean foil, int outline) {
-            collector.submitModelPart(model.root(), poseStack, foil ? RenderTypes.entitySolidGlint(texture) : model.renderType(texture), light,
+            collector.submitModelPart(model.root(), poseStack, foil ? (model instanceof AbyssalTridentModel ? RenderTypes.armorCutoutNoCullGlint(texture) : RenderTypes.entitySolidGlint(texture)) : model.renderType(texture), light,
                 overlay, null, -1, outline);
             if (glow != null) {
                 collector.submitModelPart(model.root(), poseStack, RenderTypes.eyes(glow), light, overlay, null, -1, outline);

@@ -1,0 +1,14 @@
+{
+  "item": "ostentum:slipstream_shield",
+  "block_delay_seconds": 0.15,
+  "speed_while_blocking": 0.35,
+  "parry": {
+    "window": 3,
+    "rearm": 20,
+    "stagger_ticks": 12,
+    "knockback": 0.4,
+    "reflect": true,
+    "reflect_speed": 1.0
+  },
+  "bash": false
+}

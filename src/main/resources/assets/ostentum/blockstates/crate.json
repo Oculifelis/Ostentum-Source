@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "down=false,east=false,north=false,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/solo"
+    },
+    "down=false,east=false,north=true,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/n"
+    },
+    "down=false,east=false,north=false,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/s"
+    },
+    "down=false,east=false,north=true,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/ns"
+    },
+    "down=false,east=true,north=false,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/e"
+    },
+    "down=false,east=true,north=true,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/ne"
+    },
+    "down=false,east=true,north=false,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/se"
+    },
+    "down=false,east=true,north=true,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/nse"
+    },
+    "down=false,east=false,north=false,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/w"
+    },
+    "down=false,east=false,north=true,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/nw"
+    },
+    "down=false,east=false,north=false,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/sw"
+    },
+    "down=false,east=false,north=true,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/nsw"
+    },
+    "down=false,east=true,north=false,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/ew"
+    },
+    "down=false,east=true,north=true,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/new"
+    },
+    "down=false,east=true,north=false,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/sew"
+    },
+    "down=false,east=true,north=true,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/nsew"
+    },
+    "down=false,east=false,north=false,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/u"
+    },
+    "down=false,east=false,north=true,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/nu"
+    },
+    "down=false,east=false,north=false,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/su"
+    },
+    "down=false,east=false,north=true,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/nsu"
+    },
+    "down=false,east=true,north=false,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/eu"
+    },
+    "down=false,east=true,north=true,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/neu"
+    },
+    "down=false,east=true,north=false,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/seu"
+    },
+    "down=false,east=true,north=true,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/nseu"
+    },
+    "down=false,east=false,north=false,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/wu"
+    },
+    "down=false,east=false,north=true,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/nwu"
+    },
+    "down=false,east=false,north=false,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/swu"
+    },
+    "down=false,east=false,north=true,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/nswu"
+    },
+    "down=false,east=true,north=false,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/ewu"
+    },
+    "down=false,east=true,north=true,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/newu"
+    },
+    "down=false,east=true,north=false,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/sewu"
+    },
+    "down=false,east=true,north=true,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/nsewu"
+    },
+    "down=true,east=false,north=false,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/d"
+    },
+    "down=true,east=false,north=true,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/nd"
+    },
+    "down=true,east=false,north=false,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/sd"
+    },
+    "down=true,east=false,north=true,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/nsd"
+    },
+    "down=true,east=true,north=false,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/ed"
+    },
+    "down=true,east=true,north=true,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/ned"
+    },
+    "down=true,east=true,north=false,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/sed"
+    },
+    "down=true,east=true,north=true,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/wood/nsed"
+    },
+    "down=true,east=false,north=false,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/wd"
+    },
+    "down=true,east=false,north=true,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/nwd"
+    },
+    "down=true,east=false,north=false,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/swd"
+    },
+    "down=true,east=false,north=true,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/nswd"
+    },
+    "down=true,east=true,north=false,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/ewd"
+    },
+    "down=true,east=true,north=true,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/newd"
+    },
+    "down=true,east=true,north=false,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/sewd"
+    },
+    "down=true,east=true,north=true,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/wood/nsewd"
+    },
+    "down=true,east=false,north=false,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/ud"
+    },
+    "down=true,east=false,north=true,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/nud"
+    },
+    "down=true,east=false,north=false,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/sud"
+    },
+    "down=true,east=false,north=true,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/nsud"
+    },
+    "down=true,east=true,north=false,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/eud"
+    },
+    "down=true,east=true,north=true,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/neud"
+    },
+    "down=true,east=true,north=false,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/seud"
+    },
+    "down=true,east=true,north=true,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/wood/nseud"
+    },
+    "down=true,east=false,north=false,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/wud"
+    },
+    "down=true,east=false,north=true,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/nwud"
+    },
+    "down=true,east=false,north=false,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/swud"
+    },
+    "down=true,east=false,north=true,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/nswud"
+    },
+    "down=true,east=true,north=false,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/ewud"
+    },
+    "down=true,east=true,north=true,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/newud"
+    },
+    "down=true,east=true,north=false,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/sewud"
+    },
+    "down=true,east=true,north=true,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/wood/nsewud"
+    }
+  }
+}

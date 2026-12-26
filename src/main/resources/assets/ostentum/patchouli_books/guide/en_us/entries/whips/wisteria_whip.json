@@ -1,0 +1,19 @@
+{
+  "name": "Wisteria Whip",
+  "category": "ostentum:whips",
+  "icon": "ostentum:wisteria_whip",
+  "sortnum": 4,
+  "flag": "mod:regions_unexplored",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "ostentum:wisteria_whip",
+      "title": "Wisteria Whip",
+      "text": "Three blossoming cords fan out wide, each striking its own target."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ostentum:wisteria_whip"
+    }
+  ]
+}

@@ -29,11 +29,11 @@ public final class RoyalSlimeWhip {
 
     private record Stacks(int count, long lastHit) {}
 
-    private static final Map<UUID, Stacks> STACKS = new ConcurrentHashMap<>();
+    private static final Map<ServerPlayer, Stacks> STACKS = new java.util.WeakHashMap<>();
 
     /** The player's current stacks (0 once three seconds pass without a hit). */
     public static int stacks(ServerPlayer player) {
-        Stacks s = STACKS.get(player.getUUID());
+        Stacks s = STACKS.get(player);
         return s == null || player.level().getGameTime() - s.lastHit() > WhipAbilities.get("royal_slime_whip", "stack_ticks", STACK_TICKS) ? 0 : s.count();
     }
 
@@ -48,7 +48,7 @@ public final class RoyalSlimeWhip {
                 public void swingStart(ServerPlayer player, ItemStack stack, WhipDefinition whip) {
                     int n = stacks(player);
                     if (n > 0) {
-                        player.getCooldowns().addCooldown(stack, Math.max(WhipAbilities.get("royal_slime_whip", "min_cooldown", 4), BASE_COOLDOWN - WhipAbilities.get("royal_slime_whip", "cooldown_per_stack", 2) * n));
+                        player.getCooldowns().addCooldown(stack, Math.max(WhipAbilities.get("royal_slime_whip", "min_cooldown", 4), whip.tuning.cooldownTicks() - WhipAbilities.get("royal_slime_whip", "cooldown_per_stack", 2) * n));
                     }
                 }
 
@@ -58,7 +58,7 @@ public final class RoyalSlimeWhip {
                         return;
                     }
                     long now = hit.player.level().getGameTime();
-                    STACKS.put(hit.player.getUUID(), new Stacks(Math.min(WhipAbilities.get("royal_slime_whip", "max_stacks", MAX_STACKS), stacks(hit.player) + 1), now));
+                    STACKS.put(hit.player, new Stacks(Math.min(WhipAbilities.get("royal_slime_whip", "max_stacks", MAX_STACKS), stacks(hit.player) + 1), now));
                     if (hit.living() != null) {
                         hit.living().push(0, WhipAbilities.get("royal_slime_whip", "lift", 0.35), 0);
                         hit.living().syncVelocity = true;

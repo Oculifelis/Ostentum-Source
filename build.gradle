@@ -25,7 +25,7 @@ repositories {
     }
     maven {
         name = 'Fundamentum (the shared core mod, local repo)'
-        url = 'repo'
+        url = uri(providers.gradleProperty('fundamentum_repo').getOrElse('repo'))
         content { includeGroup 'com.fundamentum' }
     }
     maven {
@@ -38,11 +38,18 @@ repositories {
         url = 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
     }
+    maven {
+        name = 'CurseMaven (Slowlight, a required dependency, for dev runs)'
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
 }
 
 // Ostentum shows off Fundamentum: mounts, summons, hooks, wings, moons and night events are Fundamentum's systems,
 // filled in with vanilla-themed data. Curios is Fundamentum's required dependency, so dev runs load it too.
 dependencies {
+    // Slowlight is required: its mosaic glasses are the elytra look templates (0.9.1 release jar)
+    localRuntime "curse.maven:slowlight-1786927:9553837"
     implementation "com.fundamentum:fundamentum-neoforge:${fundamentum_version}"
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
     localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
@@ -181,7 +188,31 @@ tasks.named('processResources') {
     }
 }
 
+// 26.3 loot modifiers and loot pools take one "condition" object. An old "conditions" list is silently ignored, so the
+// loot lands in every table: refuse to build with one.
+tasks.named('processResources') {
+    def lootData = fileTree('src/main/resources/data') { include '*/loot_modifiers/**/*.json', '*/loot_table/**/*.json' }
+    doFirst {
+        def old = lootData.files.findAll { it.text.contains('"conditions"') || (it.path.contains('loot_modifiers') && !it.text.contains('"condition"')) }
+        if (old) throw new GradleException("26.3 loot files with \"conditions\" or without a \"condition\": ${old*.name}")
+    }
+}
+
 // The licence texts and the credits ship in the jar.
 tasks.named('jar', Jar) {
     from(rootProject.file('..')) { include 'LICENSE', 'COPYING', 'CREDITS.md' }
+}
+
+// Release jar name, the same format for every mod and MC version: <modid>-<mc>-<version>.jar
+afterEvaluate {
+    def releaseVersion = project.version.toString().replaceFirst(/\+(?:mc)?\d+(?:\.\d+)*/, '').replaceFirst(/-(?:neoforge|forge|fabric)$/, '')
+    def releaseJar = ['remapJar', 'reobfJar', 'jar'].collect { tasks.findByName(it) }.find { it instanceof AbstractArchiveTask }
+    if (releaseJar != null) releaseJar.archiveFileName.set("${project.mod_id}-${project.minecraft_version}-${releaseVersion}.jar")
+}
+
+// Screenshot and steering fixtures run from the development classpath.
+tasks.named('jar', Jar) {
+    ['DevShot', 'MusicTest', 'NowPlayingShot', 'ShaderShot', 'SteerTest', 'ThrowShot', 'TooltipShot', 'VeilShot', 'WeaponShot', 'WhipShot', 'ZipShot'].each { name ->
+        exclude "com/ostentum/client/${name}.class", "com/ostentum/client/${name}\$*.class"
+    }
 }

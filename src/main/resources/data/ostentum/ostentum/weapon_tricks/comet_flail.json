@@ -1,0 +1,7 @@
+{
+  "item": "ostentum:comet_flail",
+  "min_charge": 0.95,
+  "damage_multiplier": 1.5,
+  "knockback": 1.2,
+  "lift": 0.35
+}

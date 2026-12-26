@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Ostentum guide pages for Regions Unexplored",
+    "min_format": [
+      97,
+      1
+    ],
+    "max_format": [
+      97,
+      1
+    ]
+  }
+}

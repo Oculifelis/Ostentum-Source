@@ -1,0 +1,12 @@
+{
+  "parent": "ostentum:block/crate_base",
+  "textures": {
+    "north": "ostentum:block/crate/wood/tr",
+    "south": "ostentum:block/crate/wood/tl",
+    "east": "ostentum:block/crate/wood/t",
+    "west": "ostentum:block/crate/wood/t",
+    "up": "ostentum:block/crate/wood/l",
+    "down": "ostentum:block/crate/wood/l",
+    "particle": "ostentum:block/crate/wood/tr"
+  }
+}

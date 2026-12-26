@@ -1,0 +1,13 @@
+{
+  "category": "beneficial",
+  "color": "#B84158",
+  "stacking": "amplify",
+  "max_amplifier": 4,
+  "attributes": [
+    {
+      "attribute": "minecraft:max_health",
+      "amount": 4,
+      "operation": "add_value"
+    }
+  ]
+}

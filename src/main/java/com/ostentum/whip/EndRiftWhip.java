@@ -30,6 +30,18 @@ public final class EndRiftWhip {
         if (!(event.getEntity() instanceof ItemEntity item) || !(item.level() instanceof ServerLevel level)) return;
         if (event.getDimension() != Level.END || !item.getItem().is(OstentumWhips.ENDER_WHIP.get()) || !inEndPortal(level, item)) return;
         event.setCanceled(true);
+        BlockPos nearest = null;
+        double distance = Double.MAX_VALUE;
+        BlockPos center = item.blockPosition();
+        for (BlockPos rim : BlockPos.betweenClosed(center.offset(-4, -1, -4), center.offset(4, 1, 4))) {
+            if (!level.getBlockState(rim).is(Blocks.END_PORTAL_FRAME) || !level.isEmptyBlock(rim.above())) continue;
+            double d = rim.distSqr(center);
+            if (d < distance) {
+                nearest = rim.immutable();
+                distance = d;
+            }
+        }
+        if (nearest != null) item.setPos(nearest.getX() + 0.5, nearest.getY() + 1.05, nearest.getZ() + 0.5);
         item.setItem(awaken(item.getItem()));
         item.setPortalCooldown();
         item.setDeltaMovement(0, 0.45, 0);

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_special_shielddecoration",
+  "banner": "#minecraft:banners",
+  "result": {
+    "id": "ostentum:slipstream_shield"
+  },
+  "target": "ostentum:slipstream_shield"
+}

@@ -1,0 +1,16 @@
+{
+  "entries": {
+    "borrowed_hearts": {
+      "type": "bool",
+      "default": false,
+      "side": "server",
+      "category": "combat"
+    },
+    "second_wind": {
+      "type": "bool",
+      "default": false,
+      "side": "server",
+      "category": "combat"
+    }
+  }
+}

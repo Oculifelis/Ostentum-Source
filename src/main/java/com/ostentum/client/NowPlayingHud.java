@@ -50,6 +50,15 @@ public final class NowPlayingHud {
     private static boolean worn;
     private static int tick;
     private static final Map<ResourceKey<JukeboxSong>, Item> DISCS = new HashMap<>();
+    @SubscribeEvent
+    public static void unload(net.neoforged.neoforge.event.level.LevelEvent.Unload event) {
+        if (event.getLevel() instanceof net.minecraft.client.multiplayer.ClientLevel) {
+            DISCS.clear();
+            discsFor = null;
+            worn = false;
+        }
+    }
+
     private static RegistryAccess discsFor;
 
     private NowPlayingHud() {
@@ -69,6 +78,10 @@ public final class NowPlayingHud {
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
+        if (!NowPlaying.ENABLED.get()) {
+            worn = false;
+            return;
+        }
         if (++tick % 10 != 0) {
             return;
         }
@@ -84,7 +97,7 @@ public final class NowPlayingHud {
 
     /** True when the HUD has a reason to show: the pendant is worn, or withoutPendant is on. */
     public static boolean active() {
-        return worn || NowPlaying.WITHOUT_PENDANT.get();
+        return NowPlaying.ENABLED.get() && (worn || NowPlaying.WITHOUT_PENDANT.get());
     }
 
     /** The track the HUD shows right now, or empty. */

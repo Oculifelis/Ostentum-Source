@@ -46,9 +46,20 @@ public final class WeaponTest {
         Language lang = Language.getInstance();
         long named = weaponItems().stream().filter(id -> lang.has("item.ostentum." + id) && lang.has("item.ostentum." + id + ".desc")).count();
         check.accept("all " + weaponItems().size() + " weapon items have a name and a tooltip (" + named + ")", named == weaponItems().size());
+        // 1.9.10: summon items explain themselves behind Shift (what, how many, how long, how it fights, cooldown)
+        long summons = com.ostentum.Ostentum.SUMMONS.stream().filter(id -> lang.has("item.ostentum." + id + ".desc")
+            && lang.has("item.ostentum." + id + ".desc2") && lang.has("item.ostentum." + id + ".desc3")).count();
+        check.accept("all " + com.ostentum.Ostentum.SUMMONS.size() + " summon items have three tooltip lines (" + summons + ")",
+            summons == com.ostentum.Ostentum.SUMMONS.size());
+        // 1.9.10: the Willow and Wisteria Whips exist only beside Biomes O' Plenty and Regions Unexplored
+        check.accept("compat whips are registered exactly when their mod is loaded",
+            (com.ostentum.whip.CompatWhips.WILLOW_WHIP != null) == com.ostentum.whip.CompatWhips.loaded(com.ostentum.whip.CompatWhips.BOP) && (com.ostentum.whip.CompatWhips.WISTERIA_WHIP != null) == com.ostentum.whip.CompatWhips.loaded(com.ostentum.whip.CompatWhips.RU));
 
         // 1.9.4: the Voidstring Bow (players, game rule, immune tag, kill teleport) and the Duelist's Saber guard
         BowsTest.run(level, player, at, check, skip);
+        // 2.0.0: the aged bows' own arrows and the Slowlight Hourglass
+        ArrowLooksTest.run(level, player, check);
+        HandModelsTest.run(check);
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 
         // Delver's Pick: the 1x3 line
@@ -136,7 +147,11 @@ public final class WeaponTest {
         // Frostbite Hatchet: still water under its path freezes
         level.setBlock(centre.offset(5, 0, 0), Blocks.WATER.defaultBlockState(), Block.UPDATE_ALL);
         FrostbiteHatchet.freezeWater(level, centre.offset(5, 1, 0));
-        check.accept("frostbite hatchet freezes water", level.getBlockState(centre.offset(5, 0, 0)).is(Blocks.FROSTED_ICE));
+        check.accept("frostbite hatchet freezes water", level.getBlockState(centre.offset(5, 0, 0)).is(FrostbiteIce.ICE.get()));
+        for (int step = 0; step < 4 && level.getBlockState(centre.offset(5, 0, 0)).is(FrostbiteIce.ICE.get()); step++) {
+            FrostbiteIce.ICE.get().tick(level.getBlockState(centre.offset(5, 0, 0)), level, centre.offset(5, 0, 0), level.getRandom());
+        }
+        check.accept("frostbite hatchet ice thaws back to water after four steps, in any light", level.getBlockState(centre.offset(5, 0, 0)).is(Blocks.WATER));
 
         // returning weapons go back to the slot they left (1.9.4), else the first free hotbar slot, else the inventory
         var inv = player.getInventory();
@@ -227,6 +242,20 @@ public final class WeaponTest {
         // Recall Chime: the XP cost, and a mark
         check.accept("recall chime costs 5 / 10 / 60 XP for 0 / 160 / 5000 blocks",
             RecallChime.cost(0) == 5 && RecallChime.cost(160) == 10 && RecallChime.cost(5000) == 60);
+        int savedLevel = player.experienceLevel;
+        float savedProgress = player.experienceProgress;
+        int savedTotal = player.totalExperience;
+        player.experienceLevel = 0;
+        player.experienceProgress = 0;
+        player.totalExperience = 0;
+        player.giveExperiencePoints(7);
+        player.giveExperienceLevels(-1);
+        check.accept("chime rejects XP already spent as levels", !RecallChime.canPay(player, 5));
+        player.giveExperiencePoints(5);
+        check.accept("chime accepts the exact five spendable points", RecallChime.canPay(player, 5));
+        player.experienceLevel = savedLevel;
+        player.experienceProgress = savedProgress;
+        player.totalExperience = savedTotal;
         ItemStack chime = new ItemStack(RecallChime.CHIME.get());
         RecallChime.mark(level, player, chime);
         check.accept("recall chime marks", Weapons.data(chime).contains("mark_dim"));
@@ -255,7 +284,8 @@ public final class WeaponTest {
         return List.of("weathervane_spear", "pathfinders_glaive", "duelists_saber", "hearthblade", "cold_hearthblade", "soul_hearthblade",
             "echo_blade", "resonant_hilt", "frostbite_hatchet", "bloom_bow", "voidstring_bow", "engineers_crossbow", "bastion_crossbow",
             "fisher_kings_trident", "coral_trident", "abyssal_trident", "quake_hammer", "recall_chime", "phantom_veil", "delvers_pick",
-            "dormant_delvers_pick", "rusted_delvers_head", "delvers_shovel", "dormant_delvers_shovel");
+            "dormant_delvers_pick", "rusted_delvers_head", "delvers_shovel", "dormant_delvers_shovel",
+            "rope_bolt", "spark_bolt", "frost_bolt", "slowlight_hourglass");
     }
 
     private static Mob mob(ServerLevel level, EntityType<? extends Mob> type, Vec3 at) {

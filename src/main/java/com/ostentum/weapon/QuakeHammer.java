@@ -38,9 +38,21 @@ import org.joml.Vector3f;
  * (shown, not broken), launching and hurting everything on the line.
  */
 public final class QuakeHammer {
-    public static final DeferredItem<Item> HAMMER = Weapons.item("quake_hammer", Item::new, p -> p.rarity(Rarity.EPIC).durability(500)
+    public static final DeferredItem<Item> HAMMER = Weapons.item("quake_hammer", Hammer::new, p -> p.rarity(Rarity.EPIC).durability(500)
         .component(DataComponents.TOOL, MaceItem.createToolProperties()).repairable(Items.BREEZE_ROD).attributes(MaceItem.createAttributes())
         .enchantable(15).component(DataComponents.WEAPON, new Weapon(1)));
+
+    private static final class Hammer extends Item {
+        Hammer(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public boolean supportsEnchantment(net.minecraft.world.item.ItemStack stack,
+                net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> enchantment) {
+            return !enchantment.is(net.minecraft.world.item.enchantment.Enchantments.DENSITY) && super.supportsEnchantment(stack, enchantment);
+        }
+    }
 
     public static final int LENGTH = 8;
     static final float DAMAGE = 6.0F;
@@ -110,7 +122,9 @@ public final class QuakeHammer {
 
     /** A copy of the block that rises half a block and settles back, then goes; the block itself never moves. */
     private static void lift(ServerLevel level, BlockPos pos, BlockState state) {
-        Display.BlockDisplay display = new Display.BlockDisplay(EntityTypes.BLOCK_DISPLAY, level);
+        Display.BlockDisplay display = new Display.BlockDisplay(EntityTypes.BLOCK_DISPLAY, level) {
+            @Override public boolean shouldBeSaved() { return false; }
+        };
         ((BlockDisplayAccess) display).ostentum$setBlockState(state);
         DisplayAccess access = (DisplayAccess) display;
         access.ostentum$setTransformation(new Transformation(new Vector3f(-0.005F, 0.0F, -0.005F), null, new Vector3f(1.01F, 1.01F, 1.01F), null));

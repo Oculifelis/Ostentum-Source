@@ -18,7 +18,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import org.joml.Vector3fc;
 
 /**
- * The client side of {@link OstentumFx}: one particle class, eight behaviours. Every kind is drawn on vanilla's
+ * The client side of {@link OstentumFx}: one particle class, nine behaviours. Every kind is drawn on vanilla's
  * TRANSLUCENT particle layer (alpha blended), which Iris shader packs render like vanilla's own particles; nothing
  * here uses additive blending or a custom pipeline. The glowing kinds are full-bright.
  */
@@ -26,7 +26,7 @@ import org.joml.Vector3fc;
 public final class SeaParticles {
     private static final int FULL_BRIGHT = 15728880;
 
-    enum Kind { MOTE, BUBBLE, CORAL, SPRAY, GLINT, FISH, RING, SHARD }
+    enum Kind { MOTE, BUBBLE, CORAL, SPRAY, GLINT, FISH, RING, SHARD, WILLOW }
 
     @SubscribeEvent
     public static void providers(RegisterParticleProvidersEvent event) {
@@ -38,6 +38,7 @@ public final class SeaParticles {
         event.registerSpriteSet(OstentumFx.FISH.get(), s -> provider(s, Kind.FISH));
         event.registerSpriteSet(OstentumFx.RING.get(), s -> provider(s, Kind.RING));
         event.registerSpriteSet(OstentumFx.SHARD.get(), s -> provider(s, Kind.SHARD));
+        event.registerSpriteSet(OstentumFx.WILLOW.get(), s -> provider(s, Kind.WILLOW));
     }
 
     private static ParticleProvider<ColorParticleOption> provider(SpriteSet sprites, Kind kind) {
@@ -105,6 +106,14 @@ public final class SeaParticles {
                     this.friction = 0.94F;
                     this.hasPhysics = true;
                 }
+                case WILLOW -> {
+                    // drifts down slowly, hung point down, swaying from side to side (sway in tick)
+                    life(70, 30, 0.09F, 0.04F);
+                    this.gravity = 0.025F;
+                    this.friction = 0.96F;
+                    this.hasPhysics = true;
+                    this.roll = this.oRoll = Mth.sin(phase) * 0.45F;
+                }
             }
             sprite();
         }
@@ -122,6 +131,7 @@ public final class SeaParticles {
                 case SPRAY -> setSprite(sprites.get(pick % 2, 1));
                 case FISH -> setSprite(sprites.get((age / 3) % 2, 1));
                 case SHARD -> setSprite(sprites.get(pick % 3, 2));
+                case WILLOW -> setSprite(sprites.get(pick, 3));
                 case RING -> setSprite(sprites.first());
             }
         }
@@ -159,6 +169,16 @@ public final class SeaParticles {
                 case GLINT -> roll += 0.2F;
                 case FISH -> alpha = 0.78F * Mth.clamp((1.0F - t) * 3.0F, 0.0F, 1.0F);
                 case RING -> alpha = Mth.clamp(1.0F - t * t, 0.0F, 1.0F);
+                case WILLOW -> {
+                    alpha = t < 0.8F ? 1.0F : Mth.clamp((1.0F - t) / 0.2F, 0.0F, 1.0F);
+                    if (!onGround) {
+                        float s = Mth.sin(age * 0.11F + phase);
+                        xd += s * 0.0016;
+                        zd += Mth.cos(age * 0.09F + phase) * 0.0012;
+                        yd = Math.max(yd, -0.035);
+                        roll = s * 0.45F;
+                    }
+                }
             }
         }
 

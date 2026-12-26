@@ -39,7 +39,7 @@ public final class Harvest {
     }
 
     /** Fully grown: every "age" property at its top value (blocks with no age, like melons, are always ripe). */
-    static boolean ripe(BlockState state) {
+    public static boolean ripe(BlockState state) {
         for (Property<?> property : state.getProperties()) {
             if (property instanceof IntegerProperty age && property.getName().equals("age")) {
                 int max = age.getPossibleValues().stream().mapToInt(Integer::intValue).max().orElse(0);

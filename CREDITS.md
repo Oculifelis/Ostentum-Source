@@ -3,7 +3,7 @@
 Copyright (C) 2026 Oculifelis.
 
 Ostentum's code and Oculifelis's own art and music are licensed under the **GNU Lesser General Public License,
-version 3 or (at your option) any later version** (`LGPL-3.0-or-later`). The LGPL text is in `LICENSE`. The GPL
+version 3 or any later version** (`LGPL-3.0-or-later`). The LGPL text is in `LICENSE`. The GPL
 text it builds on is in `COPYING`. Both files and this one ship inside the mod jar.
 
 Third-party art keeps its own licence, listed below. The LGPL does not cover it.
@@ -14,20 +14,19 @@ the glaive head, the hearthblade fire and glow layers, the whips, the relic mode
 Weathervane Spear's lightning is drawn the way Ultima Ratio draws its lightning.
 
 ## Malcolm Riley: Unused Textures
-- Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-- Source: https://github.com/malcolmriley/unused-textures
-- Used: `tool_greatsword_gold`, modified (recoloured and partly redrawn). It is the base of the Duelist's Saber, the
-  Hearthblade, the Soul Hearthblade, the Cold Hearthblade and the Resonant Hilt.
-- The modified textures stay under CC BY 4.0.
+Ostentum uses `tool_greatsword_gold` from https://github.com/malcolmriley/unused-textures, recoloured and partly
+redrawn. It is the base of the Duelist's Saber, the Hearthblade, the Soul Hearthblade, the Cold Hearthblade and the
+Resonant Hilt. The original and the modified textures are under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
 
 ## Rhodox: Painterly Pack
-- Licence: none public. Rhodox gave Oculifelis permission to use it in Oculifelis's own projects.
-- Used: the ornate iron pick, recoloured, with new gems. It is the head of the Delver's Pick, the Dormant Delver's
-  Pick and the Rusted Delver's Head, and the source of their glow layer.
-- These textures are **not** LGPL. Nobody else may reuse them in another mod or pack.
+The pack has no public licence. Rhodox gave Oculifelis permission to use it in Oculifelis's own projects. Its ornate
+iron pick, recoloured with new gems, is the head of the Delver's Pick, the Dormant Delver's Pick and the Rusted
+Delver's Head, and the source of their glow layer. These textures are **not** LGPL. Nobody else may reuse them in
+another mod or pack.
 
 ## iglee42: Create Quality of Life
-- Licence: MIT. Its notice, which covers the modified texture:
+The mod is under the MIT licence. Its notice covers the modified texture:
 
 ```
 MIT License
@@ -52,11 +51,24 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-- Used: `shadow_radiance_sword`, recoloured and animated. It is the blade of the Echo Blade.
+Its `shadow_radiance_sword`, recoloured and animated, is the blade of the Echo Blade.
 
 ## Ender IO team
-- Licence: CC0 (public domain).
-- Used: `dark_steel_sword`, recoloured. It is the guard and handle of the Echo Blade.
+Ender IO's `dark_steel_sword` is CC0 (public domain). Recoloured, it is the guard and handle of the Echo Blade.
+
+## Drift007_: Scythes Vanilla
+Scythes Vanilla 1.5.7 (https://modrinth.com/mod/scythes-vanilla) is MIT on its Modrinth page, and its jar says CC0
+1.0. Both notices are in `licenses/scythes_vanilla-LICENSE.txt`. Its iron scythe's sprite, in-hand texture and in-hand
+model (`models/item/scythe_in_hand.json`) came by way of Oculifelis's Arcana Varia and are recoloured per material for
+the Copper Scythe and its weathering stages, the Sniffer Scythe, the Amethyst Scythe and the Sea Scythe.
+
+## choup: Armageddon
+The Wooden Boomerang, Echorang, Slimarang and Shulkerang are recoloured from `wooden_boomerang` in Armageddon 3.1.2
+for 1.20.1 by choup (https://www.curseforge.com/minecraft/mc-mods/armageddon), under the Academic Free License 3.0
+(https://opensource.org/license/afl-3-0-php).
+
+## Artifacts (ochotonida, MIT)
+- The Breeze Gauntlets are the Artifacts `power_glove`, recoloured.
 
 ## Mojang: Minecraft
 - Many item and entity textures are recoloured or reworked from Minecraft's own: the tridents, bows, crossbows,

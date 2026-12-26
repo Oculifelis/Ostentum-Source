@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ostentum:item/elytra_look/hardlight_elytra"
+  }
+}

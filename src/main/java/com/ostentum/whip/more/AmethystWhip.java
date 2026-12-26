@@ -37,13 +37,17 @@ public final class AmethystWhip {
                     if (!hurt || !hit.tip || target == null) {
                         return;
                     }
-                    Vec3 on = target.position().subtract(hit.player.position());
-                    on = new Vec3(on.x, 0, on.z).lengthSqr() < 1.0E-4 ? hit.player.getLookAngle() : on.normalize();
-                    Vec3 from = hit.contact.add(on.scale(target.getBbWidth() * 0.6 + 0.2));
+                    Vec3 delta = target.position().subtract(hit.player.position());
+                    Vec3 on = new Vec3(delta.x, 0, delta.z).normalize();
+                    if (on.lengthSqr() < 1.0E-4) {
+                        on = net.minecraft.world.phys.Vec3.directionFromRotation(0, hit.player.getYRot());
+                    }
+                    double radius = target.getBbWidth() * 0.5 + 0.6;
+                    Vec3 from = target.getBoundingBox().getCenter().add(on.scale(radius / Math.max(Math.abs(on.x), Math.abs(on.z))));
                     for (int i = 0, n = WhipAbilities.get("amethyst_whip", "shards", 5); i < n; i++) {
                         double a = (i - (n - 1) / 2.0) * WhipAbilities.get("amethyst_whip", "spread", 0.35);
                         Vec3 dir = new Vec3(on.x * Math.cos(a) - on.z * Math.sin(a), 0.08, on.x * Math.sin(a) + on.z * Math.cos(a));
-                        WhipFx.bolt(hit.player, from, dir, null, WhipFx.BoltSpec.shard(WhipAbilities.get("amethyst_whip", "shard_speed", 3.0F), PURPLE), hit.whip.damage.make(hit.player, hit.stack), null);
+                        WhipFx.bolt(hit.player, from, dir, null, new WhipFx.BoltSpec(WhipAbilities.get("amethyst_whip", "shard_speed", 0.9), 0.0, 14, 3.0F, PURPLE, 0.16F, true), hit.whip.damage.make(hit.player, hit.stack), null);
                     }
                     hit.player.level().playSound(null, from.x, from.y, from.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1.0F, 1.2F);
                 }
