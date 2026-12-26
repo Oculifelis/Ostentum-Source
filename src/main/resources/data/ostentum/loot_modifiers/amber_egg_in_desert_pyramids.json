@@ -1,0 +1,12 @@
+{
+  "type": "ostentum:weapon_loot",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:archaeology/desert_pyramid"
+    }
+  ],
+  "item": "ostentum:amber_egg",
+  "chance": 0.04,
+  "replace": true
+}

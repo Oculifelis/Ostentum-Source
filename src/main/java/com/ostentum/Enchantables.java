@@ -30,7 +30,8 @@ public final class Enchantables {
 
     /** True when one of Ostentum's tagged items takes {@code enchantment} (on top of what its own class allows). */
     public static boolean allows(ItemStack stack, Enchantment enchantment) {
-        if (stack.isEmpty() || !"ostentum".equals(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem()).getNamespace())) {
+        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem());
+        if (stack.isEmpty() || id == null || !"ostentum".equals(id.getNamespace())) {
             return false;
         }
         EnchantmentCategory category = enchantment.category;

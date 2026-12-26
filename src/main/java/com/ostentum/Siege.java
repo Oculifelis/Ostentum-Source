@@ -44,6 +44,10 @@ final class Siege implements NightEvents.Listener {
     private Siege() {}
 
     static void init() {
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerStoppedEvent event) -> {
+            STATE.clear();
+            DEFENDERS.clear();
+        });
         NightEvents.addListener(new Siege());
     }
 
@@ -101,7 +105,6 @@ final class Siege implements NightEvents.Listener {
         }
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
         mob.addTag(TAG);
-        mob.setPersistenceRequired();
         mob.setTarget(player);
         level.addFreshEntity(mob);
     }

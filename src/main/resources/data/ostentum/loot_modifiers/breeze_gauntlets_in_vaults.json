@@ -1,0 +1,11 @@
+{
+  "type": "ostentum:weapon_loot",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/desert_pyramid"
+    }
+  ],
+  "item": "ostentum:breeze_gauntlets",
+  "chance": 0.05
+}

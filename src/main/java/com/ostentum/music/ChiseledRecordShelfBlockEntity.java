@@ -16,6 +16,28 @@ import net.minecraft.world.level.gameevent.GameEvent;
  * so hoppers can fill and empty it; the block drops the discs when it breaks.
  */
 public class ChiseledRecordShelfBlockEntity extends BlockEntity implements Container {
+    private net.minecraftforge.common.util.LazyOptional<net.minecraftforge.items.IItemHandler> handler =
+        net.minecraftforge.common.util.LazyOptional.of(() -> new net.minecraftforge.items.wrapper.InvWrapper(this));
+
+    @Override
+    public <T> net.minecraftforge.common.util.LazyOptional<T> getCapability(net.minecraftforge.common.capabilities.Capability<T> cap,
+            net.minecraft.core.Direction side) {
+        if (!isRemoved() && cap == net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER) return handler.cast();
+        return super.getCapability(cap, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        handler.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        handler = net.minecraftforge.common.util.LazyOptional.of(() -> new net.minecraftforge.items.wrapper.InvWrapper(this));
+    }
+
     public static final int SIZE = 6;
     private final NonNullList<ItemStack> items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
     private int lastSlot = -1;
@@ -34,13 +56,18 @@ public class ChiseledRecordShelfBlockEntity extends BlockEntity implements Conta
             return;
         }
         lastSlot = slot;
+        syncSlots();
+        level.gameEvent(GameEvent.BLOCK_CHANGE, worldPosition, GameEvent.Context.of(getBlockState()));
+        setChanged();
+    }
+
+    void syncSlots() {
+        if (level == null) return;
         BlockState state = getBlockState();
         for (int i = 0; i < SIZE; i++) {
             state = state.setValue(ChiseledRecordShelfBlock.SLOTS.get(i), !items.get(i).isEmpty());
         }
-        level.setBlock(worldPosition, state, 3);
-        level.gameEvent(GameEvent.BLOCK_CHANGE, worldPosition, GameEvent.Context.of(state));
-        setChanged();
+        if (state != getBlockState()) level.setBlock(worldPosition, state, 3);
     }
 
     @Override

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "ostentum:block/frostbite_ice_0"
+    },
+    "age=1": {
+      "model": "ostentum:block/frostbite_ice_1"
+    },
+    "age=2": {
+      "model": "ostentum:block/frostbite_ice_2"
+    },
+    "age=3": {
+      "model": "ostentum:block/frostbite_ice_3"
+    }
+  }
+}

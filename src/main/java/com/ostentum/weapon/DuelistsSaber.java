@@ -56,8 +56,21 @@ public final class DuelistsSaber {
     private static final Map<UUID, Boolean> CAUGHT = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> RIPOSTE_UNTIL = new ConcurrentHashMap<>();
 
+    static void clearState() {
+        GUARD.clear();
+        CAUGHT.clear();
+        RIPOSTE_UNTIL.clear();
+    }
+
     static void init() {
         MinecraftForge.EVENT_BUS.addListener(DuelistsSaber::incoming);
+        MinecraftForge.EVENT_BUS.addListener(DuelistsSaber::impact);
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) -> {
+            UUID id = event.getEntity().getUUID();
+            GUARD.remove(id);
+            CAUGHT.remove(id);
+            RIPOSTE_UNTIL.remove(id);
+        });
         MinecraftForge.EVENT_BUS.addListener(DuelistsSaber::riposte);
     }
 
@@ -159,6 +172,37 @@ public final class DuelistsSaber {
     }
 
     /** The defender's parry (1.20.1: LivingAttackEvent, before any damage is worked out). */
+    private static void impact(net.minecraftforge.event.entity.ProjectileImpactEvent event) {
+        Projectile projectile = event.getProjectile();
+        // a fishing hook belongs to its angler: a new owner leaves the angler unable to cast again
+        if (projectile instanceof net.minecraft.world.entity.projectile.FishingHook
+            || !(projectile.level() instanceof ServerLevel level)
+            || !(event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult hit)
+            || !(hit.getEntity() instanceof Player player) || !guarding(player) || !perfect(player, level.getGameTime())) return;
+        Vec3 towardSource = projectile.getDeltaMovement().scale(-1.0).multiply(1, 0, 1).normalize();
+        if (player.getLookAngle().multiply(1, 0, 1).normalize().dot(towardSource) <= 0.35) return;
+        event.setCanceled(true);
+        if (projectile instanceof net.minecraft.world.entity.projectile.AbstractHurtingProjectile fireball) {
+            fireball.xPower = -fireball.xPower;
+            fireball.yPower = -fireball.yPower;
+            fireball.zPower = -fireball.zPower;
+        }
+        projectile.setOwner(player);
+        projectile.setDeltaMovement(projectile.getDeltaMovement().scale(-1.0));
+        projectile.hurtMarked = true;
+        CAUGHT.put(player.getUUID(), true);
+        RIPOSTE_UNTIL.put(player.getUUID(), level.getGameTime() + RIPOSTE);
+        parryEffects(level, player, blade(player));
+    }
+
+    private static void parryEffects(ServerLevel level, Player player, Vec3 spark) {
+        ring(level, player, spark);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, spark.x, spark.y, spark.z, 10, 0.15, 0.15, 0.15, 0.2);
+        level.playSound(null, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.3F, 2.0F);
+        level.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 0.9F, 1.5F);
+        level.playSound(null, player.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.0F, 1.3F);
+    }
+
     private static void incoming(LivingAttackEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level)) {
             return;
@@ -192,11 +236,7 @@ public final class DuelistsSaber {
                 projectile.setOwner(player);
                 projectile.hurtMarked = true;
             }
-            ring(level, player, spark);
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, spark.x, spark.y, spark.z, 10, 0.15, 0.15, 0.15, 0.2);
-            level.playSound(null, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.3F, 2.0F);
-            level.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 0.9F, 1.5F);
-            level.playSound(null, player.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.0F, 1.3F);
+            parryEffects(level, player, spark);
             return;
         }
     }

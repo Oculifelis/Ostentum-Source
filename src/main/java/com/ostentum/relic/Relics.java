@@ -17,7 +17,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
@@ -63,12 +62,25 @@ public final class Relics {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MinecraftForge.EVENT_BUS.addListener(Relics::witherDrops);
-        MinecraftForge.EVENT_BUS.addListener(Relics::dragonDeath);
     }
 
     /** The Wither's, the Elder Guardian's and the Warden's relics fall with their drops. */
     private static void witherDrops(LivingDropsEvent event) {
         var boss = event.getEntity();
+        if (!(boss.level() instanceof ServerLevel level) || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT)) return;
+        if (boss instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon) {
+            var credit = event.getSource().getEntity() instanceof ServerPlayer direct ? direct : boss.getKillCredit();
+            ItemStack relic = new ItemStack(DRAGON_RELIC_ITEM.get());
+            if (credit instanceof ServerPlayer player) {
+                if (!player.getInventory().add(relic)) event.getDrops().add(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), relic));
+            } else {
+                int x = level.dimension() == net.minecraft.world.level.Level.END ? 5 : boss.blockPosition().getX();
+                int z = level.dimension() == net.minecraft.world.level.Level.END ? 0 : boss.blockPosition().getZ();
+                int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
+                event.getDrops().add(new ItemEntity(level, x + 0.5, y + 0.2, z + 0.5, relic));
+            }
+            return;
+        }
         ItemStack relic = boss.getType() == EntityType.WITHER ? new ItemStack(WITHER_RELIC_ITEM.get())
             : boss.getType() == EntityType.ELDER_GUARDIAN ? new ItemStack(ELDER_GUARDIAN_RELIC_ITEM.get())
             : boss.getType() == EntityType.WARDEN ? new ItemStack(WARDEN_RELIC_ITEM.get()) : ItemStack.EMPTY;
@@ -77,19 +89,4 @@ public final class Relics {
         }
     }
 
-    /** Fires once, on the killing blow (the death flight comes after). */
-    private static void dragonDeath(LivingDeathEvent event) {
-        var dragon = event.getEntity();
-        if (dragon.getType() != EntityType.ENDER_DRAGON || dragon.level().isClientSide()) {
-            return;
-        }
-        ItemStack relic = new ItemStack(DRAGON_RELIC_ITEM.get());
-        if (event.getSource().getEntity() instanceof ServerPlayer player) {
-            if (!player.getInventory().add(relic)) {
-                player.drop(relic, false);
-            }
-        } else {
-            dragon.spawnAtLocation(relic);
-        }
-    }
 }

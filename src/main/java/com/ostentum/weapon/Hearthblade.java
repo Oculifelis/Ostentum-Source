@@ -98,6 +98,7 @@ public final class Hearthblade {
         }
         boolean soul = blade.is(SOUL.get());
         boolean extra = false;
+        java.util.List<ItemEntity> overflow = new java.util.ArrayList<>();
         for (ItemEntity drop : event.getDrops()) {
             ItemStack cooked = cooked(level, drop.getItem());
             if (!cooked.isEmpty()) {
@@ -105,9 +106,13 @@ public final class Hearthblade {
                     cooked.grow(1);
                     extra = true;
                 }
+                while (cooked.getCount() > cooked.getMaxStackSize()) {
+                    overflow.add(new ItemEntity(level, drop.getX(), drop.getY(), drop.getZ(), cooked.split(cooked.getMaxStackSize())));
+                }
                 drop.setItem(cooked);
             }
         }
+        event.getDrops().addAll(overflow);
         Weapons.edit(blade, tag -> tag.putInt("embers", Math.min(MAX_EMBERS, tag.getInt("embers") + 1)));
         var dead = event.getEntity();
         level.sendParticles(soul ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, dead.getX(), dead.getY(0.5), dead.getZ(),

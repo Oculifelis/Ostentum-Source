@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " VV",
+    " SV",
+    "S  "
+  ],
+  "key": {
+    "V": {
+      "item": "biomesoplenty:willow_vine"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "ostentum:willow_whip"
+  }
+}

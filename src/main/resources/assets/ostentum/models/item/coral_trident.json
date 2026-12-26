@@ -1,5 +1,9 @@
 {
   "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/coral_trident"
+  },
   "base": {
     "parent": "ostentum:item/coral_trident_in_hand"
   },

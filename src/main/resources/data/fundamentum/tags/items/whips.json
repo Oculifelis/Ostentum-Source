@@ -19,6 +19,10 @@
     "ostentum:thunderstorm_whip",
     "ostentum:untamed_sea_whip",
     "ostentum:breeze_whip",
-    "ostentum:blaze_whip"
+    "ostentum:blaze_whip",
+    {
+      "id": "ostentum:willow_whip",
+      "required": false
+    }
   ]
 }

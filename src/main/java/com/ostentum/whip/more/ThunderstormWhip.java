@@ -74,7 +74,7 @@ public final class ThunderstormWhip {
                         }
                         Vec3 a = from.getBoundingBox().getCenter(), b = next.getBoundingBox().getCenter();
                         WhipFx.beam(level, a, b, ARC, 0.1F, 6, true);
-                        if (next.hurt(level.damageSources().lightningBolt(), damage)) {
+                        if (next.hurt(new net.minecraft.world.damagesource.DamageSource(level.damageSources().lightningBolt().typeHolder(), hit.player), damage)) {
                             next.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, WhipAbilities.get("thunderstorm_whip", "stun_ticks", 20), WhipAbilities.get("thunderstorm_whip", "stun_amplifier", 4)), hit.player);
                         }
                         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.x, b.y, b.z, 8, 0.2, 0.3, 0.2, 0.1);
@@ -97,6 +97,10 @@ public final class ThunderstormWhip {
     /** Lightning on a dropped Golden Heavy Whip charges it (the item is fire resistant, so it waits for the strike). */
     static void init() {
         MinecraftForge.EVENT_BUS.addListener((EntityStruckByLightningEvent e) -> {
+            if (e.getEntity() instanceof ItemEntity storm && storm.getItem().is(ITEM.get())) {
+                e.setCanceled(true);
+                return;
+            }
             if (e.getEntity() instanceof ItemEntity item && item.getItem().is(GoldenHeavyWhip.ITEM.get())) {
                 ItemStack charged = com.ostentum.Stacks.transmute(item.getItem(), ITEM.get());
                 item.setItem(charged);

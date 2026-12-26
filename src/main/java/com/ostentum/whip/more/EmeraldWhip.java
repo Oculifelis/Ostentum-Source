@@ -39,7 +39,7 @@ public final class EmeraldWhip {
                         LivingEntity target = near.isEmpty() ? null : near.get(i % near.size());
                         double a = (i - (n - 1) / 2.0) * WhipAbilities.get("emerald_whip", "spread", 0.6);
                         Vec3 dir = new Vec3(look.x * Math.cos(a) - look.z * Math.sin(a), look.y + 0.25, look.x * Math.sin(a) + look.z * Math.cos(a));
-                        WhipFx.bolt(player, tip, dir, target, WhipFx.BoltSpec.homing(WhipAbilities.get("emerald_whip", "bolt_speed", 4.0F), GREEN), whip.damage.make(player, stack), null);
+                        WhipFx.bolt(player, tip, dir, target, new WhipFx.BoltSpec(WhipAbilities.get("emerald_whip", "bolt_speed", 0.7), 0.18, 40, 4.0F, GREEN, 0.22F, true), whip.damage.make(player, stack), null);
                     }
                     player.level().playSound(null, tip.x, tip.y, tip.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 0.8F, 1.6F);
                 }

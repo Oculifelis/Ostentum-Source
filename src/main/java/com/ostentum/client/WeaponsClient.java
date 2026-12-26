@@ -78,6 +78,15 @@ public final class WeaponsClient {
         trident(event, CoralTrident.THROWN.get(), "coral_trident");
         event.registerEntityRenderer(AbyssalTrident.THROWN.get(), AbyssalRenderer::new);
         event.registerEntityRenderer(FrostbiteHatchet.THROWN.get(), HatchetRenderer::new);
+        arrow(event, com.ostentum.weapon.ArrowLooks.BLOOM.get(), "bloom_arrow");
+        arrow(event, com.ostentum.weapon.ArrowLooks.VOIDSTRING.get(), "voidstring_arrow");
+        arrow(event, com.ostentum.weapon.ArrowLooks.BASTION.get(), "bastion_bolt");
+    }
+
+    /** An aged bow's own arrow: Fundamentum's 3D arrow with the bow's texture (textures/entity/arrow). */
+    private static void arrow(EntityRenderersEvent.RegisterRenderers event, EntityType<com.ostentum.weapon.ArrowLooks.LookArrow> type, String name) {
+        ResourceLocation texture = Ostentum.id("textures/entity/arrow/" + name + ".png");
+        event.registerEntityRenderer(type, ctx -> com.fundamentum.arrow.Arrow3DRenderer.of(ctx, texture));
     }
 
     private static void trident(EntityRenderersEvent.RegisterRenderers event, EntityType<? extends ThrownTrident> type, String name) {
@@ -133,6 +142,9 @@ public final class WeaponsClient {
             // the saber's guard model: blade held across the chest while blocking
             ItemProperties.register(DuelistsSaber.SABER.get(), new ResourceLocation(Ostentum.MODID, "guarding"), (stack, level, entity, seed) ->
                 entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+            // copper gauntlets named PatinaName.NAME wear the verdigris hand model
+            ItemProperties.register(com.ostentum.weapon.OstentumGauntlets.COPPER.get(), new ResourceLocation(Ostentum.MODID, "patina"),
+                (stack, level, entity, seed) -> com.ostentum.weapon.PatinaName.matches(stack) ? 1.0F : 0.0F);
         });
     }
 
@@ -308,6 +320,13 @@ public final class WeaponsClient {
         }
     }
 
+    public static boolean shimmer(net.minecraft.world.entity.LivingEntity entity) {
+        var viewer = Minecraft.getInstance().player;
+        return entity instanceof net.minecraft.world.entity.player.Player player && viewer != null && player != viewer
+            && player.isCrouching() && PhantomVeil.wears(player)
+            && player.distanceToSqr(viewer) > PhantomVeil.SHIMMER_RANGE * PhantomVeil.SHIMMER_RANGE;
+    }
+
     static final class VeilLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
         private final VeilModel model;
 
@@ -319,7 +338,7 @@ public final class WeaponsClient {
         @Override
         public void render(PoseStack poseStack, MultiBufferSource buffers, int light, AbstractClientPlayer player, float limbSwing,
                 float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (!PhantomVeil.wears(player) || player.isInvisible()) {
+            if (!PhantomVeil.wears(player) || player.isInvisible() || shimmer(player)) {
                 return;
             }
             model.follow(getParentModel(), player, partialTicks);

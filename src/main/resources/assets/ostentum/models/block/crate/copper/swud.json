@@ -1,0 +1,12 @@
+{
+  "parent": "ostentum:block/crate_base",
+  "textures": {
+    "north": "ostentum:block/crate/copper/l",
+    "south": "ostentum:block/crate/copper/r",
+    "east": "ostentum:block/crate/copper/r",
+    "west": "ostentum:block/crate/copper/l",
+    "up": "ostentum:block/crate/copper/tr",
+    "down": "ostentum:block/crate/copper/br",
+    "particle": "ostentum:block/crate/copper/l"
+  }
+}

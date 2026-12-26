@@ -1,6 +1,21 @@
 {
-  "parent": "minecraft:item/generated",
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
   "textures": {
-    "layer0": "ostentum:item/recall_chime"
+    "particle": "ostentum:item/recall_chime"
+  },
+  "base": {
+    "parent": "ostentum:item/recall_chime_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ostentum:item/recall_chime_icon"
+    },
+    "ground": {
+      "parent": "ostentum:item/recall_chime_icon"
+    },
+    "fixed": {
+      "parent": "ostentum:item/recall_chime_icon"
+    }
   }
 }

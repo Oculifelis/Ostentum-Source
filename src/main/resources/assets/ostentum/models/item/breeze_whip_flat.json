@@ -1,5 +1,9 @@
 {
   "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/breeze_whip"
+  },
   "base": {
     "parent": "ostentum:item/breeze_whip_grip"
   },

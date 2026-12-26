@@ -3,6 +3,7 @@ package com.ostentum;
 
 import com.fundamentum.curios.Slots;
 import com.fundamentum.hook.Hooks;
+import com.fundamentum.shield.ShieldTypeItem;
 import com.ostentum.entity.ModEntities;
 import com.ostentum.relic.Relics;
 import com.ostentum.whip.OstentumWhips;
@@ -58,9 +59,14 @@ public final class Ostentum {
     public static final List<String> HOOKS = List.of("amethyst_hook", "diamond_hook", "netherite_hook", "ender_hook", "stillwind_hook");
     /** Summon items (fundamentum/summons), in the Curios summon slot. */
     public static final List<String> SUMMONS = List.of("bone_whistle", "golem_heart", "vex_charm", "allay_chime", "hive_charm", "snow_heart",
-        "bat_wing", "bottled_dragonling", "pink_pearl", "creeper_sprout", "guardian_totem");
+        "bat_wing", "bottled_dragonling", "pink_pearl", "creeper_sprout", "guardian_totem", "amber_egg");
 
     static {
+        ITEMS.register("slipstream_shield", () -> new ShieldTypeItem(
+            ShieldTypeItem.properties(new Item.Properties()).durability(480).rarity(Rarity.UNCOMMON)));
+        for (String crown : List.of("blood_regent", "gilded_wings", "rift_halo")) {
+            ITEMS.register(crown, CosmeticCrown::new);
+        }
         for (String mount : MOUNTS) {
             Props.simple(ITEMS, mount + "_saddle", p -> p.stacksTo(1));
         }
@@ -72,7 +78,7 @@ public final class Ostentum {
             });
         }
         for (String summon : SUMMONS) {
-            Props.simple(ITEMS, summon, p -> summon.equals("bottled_dragonling") || summon.equals("guardian_totem")
+            Props.simple(ITEMS, summon, p -> summon.equals("bottled_dragonling") || summon.equals("guardian_totem") || summon.equals("amber_egg")
                 ? p.stacksTo(1).rarity(Rarity.RARE) : p.stacksTo(1));
         }
     }
@@ -81,7 +87,7 @@ public final class Ostentum {
         .title(Component.translatable("itemGroup.ostentum"))
         .icon(() -> new ItemStack(com.ostentum.weapon.Hearthblade.HEARTHBLADE.get()))
         .displayItems((params, out) -> ITEMS.getEntries().forEach(item -> {
-            if (item != com.ostentum.whip.OstentumWhips.END_RIFT_WHIP) out.accept(item.get());     // hidden: see whip.EndRiftWhip
+            if (item != com.ostentum.whip.OstentumWhips.END_RIFT_WHIP && com.ostentum.crate.Crates.visible(item.get())) out.accept(item.get());     // hidden: see whip.EndRiftWhip; crate tiers of absent mods
         }))
         .build());
 
@@ -96,7 +102,7 @@ public final class Ostentum {
         ModEntities.init(modBus);
         Relics.init(modBus);
         OstentumWhips.init(modBus);
-        Harvest.init();
+        modBus.addListener(com.ostentum.whip.CompatWhips::packs);
         Glimmer.init();
         Minions.init();
         Siege.init();
@@ -106,7 +112,11 @@ public final class Ostentum {
         ElementsSetup.init();
         com.ostentum.music.RecordShelves.init(modBus);      // 1.9.4: record shelves and the Record Pendant
         com.ostentum.music.NowPlaying.init();
+        com.ostentum.crate.Crates.init(modBus);             // crate piles
+        ElytraLooks.init(modBus);                           // elytra looks (Slowlight mosaic glass smithing)
         MinecraftForge.EVENT_BUS.addListener(Ostentum::amethystHook);
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> LATCHED.remove(e.getEntity().getUUID()));
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerStoppedEvent e) -> LATCHED.clear());
     }
 
     public static ResourceLocation id(String path) {

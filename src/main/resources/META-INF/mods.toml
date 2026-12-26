@@ -46,8 +46,8 @@ Ostentum is mostly Fundamentum data. The mounts, hooks, summons, whips, moons, s
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="patchouli"
-    mandatory=false
-    versionRange="[1.20.1-80,)"
+    modId="slowlight"
+    mandatory=true
+    versionRange="[0.9.1,)"
     ordering="NONE"
     side="BOTH"

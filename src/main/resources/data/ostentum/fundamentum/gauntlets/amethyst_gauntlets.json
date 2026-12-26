@@ -1,0 +1,9 @@
+{
+  "item": "ostentum:amethyst_gauntlets",
+  "combo_length": 3,
+  "combo_window": 20,
+  "finisher": {
+    "damage_multiplier": 1.3,
+    "knockback": 0.3
+  }
+}

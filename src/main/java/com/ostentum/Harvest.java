@@ -1,9 +1,16 @@
 package com.ostentum;
 
+import net.minecraftforge.common.loot.LootModifier;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraftforge.common.loot.IGlobalLootModifier;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import com.fundamentum.moon.Moons;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
@@ -12,33 +19,30 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.level.BlockEvent;
 
-/**
- * The Harvest Moon (fundamentum/moons/harvest.json): ripe crops broken under it drop twice. 1.20.1 has no block drops
- * event, so the second set is rolled from the crop's loot table on break and popped beside the first.
- */
-public final class Harvest {
+/** The Harvest Moon duplicates the generated loot of ripe tagged crops. */
+public final class Harvest extends LootModifier {
+    public static final Codec<Harvest> CODEC =
+        RecordCodecBuilder.create(i -> codecStart(i).apply(i, Harvest::new));
+
+    private Harvest(LootItemCondition[] conditions) {
+        super(conditions);
+    }
+
+    @Override
+    public Codec<? extends IGlobalLootModifier> codec() {
+        return CODEC;
+    }
+
     public static final String MOON = "ostentum:harvest";
     public static final TagKey<Block> CROPS = TagKey.create(Registries.BLOCK, Ostentum.id("harvest_crops"));
 
-    private Harvest() {}
-
-    static void init() {
-        MinecraftForge.EVENT_BUS.addListener(Harvest::drops);
-    }
-
-    private static void drops(BlockEvent.BreakEvent event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || event.getPlayer().isCreative()) {
-            return;
-        }
-        BlockPos pos = event.getPos();
-        BlockState state = event.getState();
-        List<ItemStack> drops = Block.getDrops(state, level, pos, level.getBlockEntity(pos), event.getPlayer(), event.getPlayer().getMainHandItem());
-        for (ItemStack stack : extra(level, state, drops)) {
-            Block.popResource(level, pos, stack);
-        }
+    @Override
+    protected ObjectArrayList<ItemStack> doApply(
+            ObjectArrayList<ItemStack> loot, LootContext context) {
+        BlockState state = context.getParamOrNull(LootContextParams.BLOCK_STATE);
+        if (state != null) loot.addAll(extra(context.getLevel(), state, loot));
+        return loot;
     }
 
     /** The second set of drops a crop in {@code state} gets: copies of {@code drops} when ripe under the moon, else none. */
@@ -54,7 +58,7 @@ public final class Harvest {
     }
 
     /** Fully grown: every "age" property at its top value (blocks with no age, like melons, are always ripe). */
-    static boolean ripe(BlockState state) {
+    public static boolean ripe(BlockState state) {
         for (Property<?> property : state.getProperties()) {
             if (property instanceof IntegerProperty age && property.getName().equals("age")) {
                 int max = age.getPossibleValues().stream().mapToInt(Integer::intValue).max().orElse(0);

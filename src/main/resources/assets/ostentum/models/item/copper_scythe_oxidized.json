@@ -1,0 +1,21 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/copper_scythe_oxidized"
+  },
+  "base": {
+    "parent": "ostentum:item/copper_scythe_oxidized_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ostentum:item/copper_scythe_oxidized_icon"
+    },
+    "ground": {
+      "parent": "ostentum:item/copper_scythe_oxidized_icon"
+    },
+    "fixed": {
+      "parent": "ostentum:item/copper_scythe_oxidized_icon"
+    }
+  }
+}

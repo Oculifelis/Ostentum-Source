@@ -33,6 +33,9 @@ public final class OstentumFx {
     /** A glowing amethyst shard that tumbles and falls (Recall Chime). */
     public static final RegistryObject<ParticleType<ColorParticleOption>> SHARD = PARTICLES.register("chime_shard", () -> colored(false));
 
+    /** A long thin willow leaf that drifts down slowly, swaying, hung point down (Willow Whip). */
+    public static final RegistryObject<ParticleType<ColorParticleOption>> WILLOW = PARTICLES.register("willow_leaf", () -> colored(false));
+
     static void init(IEventBus modBus) {
         PARTICLES.register(modBus);
     }

@@ -22,16 +22,20 @@ public final class ModEntities {
         BiteBat::new, MobCategory.MISC, b -> b.sized(0.5F, 0.9F).clientTrackingRange(8).noSummon());
     public static final RegistryObject<EntityType<GuardianTotem>> GUARDIAN_TOTEM = ENTITIES.registerEntityType("guardian_totem",
         GuardianTotem::new, MobCategory.MISC, b -> b.sized(0.35F, 0.4F).clientTrackingRange(8).noSummon());
+    public static final RegistryObject<EntityType<Amberback>> AMBERBACK = ENTITIES.registerEntityType("amberback",
+        Amberback::new, MobCategory.MISC, b -> b.sized(0.6F, 0.9F).clientTrackingRange(8).noSummon());
     public static final RegistryObject<EntityType<Puff>> PUFF = ENTITIES.registerEntityType("puff",
         Puff::new, MobCategory.MISC, b -> b.sized(0.3F, 0.3F).clientTrackingRange(4).updateInterval(10).noSummon().noSave());
 
     public static void init(IEventBus modBus) {
+        PetData.init();
         ENTITIES.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(DRAGONLING.get(), FlyingMinion.attributes(20.0, 4.0).build());
             e.put(SKY_DOLPHIN.get(), FlyingMinion.attributes(16.0, 3.0).build());
             e.put(BITE_BAT.get(), Bat.createAttributes().add(Attributes.ATTACK_DAMAGE, 2.0).build());
             e.put(GUARDIAN_TOTEM.get(), GuardianTotem.attributes().build());
+            e.put(AMBERBACK.get(), Amberback.attributes().build());
         });
     }
 

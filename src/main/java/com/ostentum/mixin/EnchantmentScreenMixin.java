@@ -6,14 +6,15 @@ import net.minecraft.world.entity.player.Player;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 /** Under the Enchanted Moon the table's buttons draw as affordable whatever the player's level. */
 @Mixin(EnchantmentScreen.class)
 abstract class EnchantmentScreenMixin {
-    @Redirect(method = {"renderBg", "render"}, require = 0,
+    @WrapOperation(method = {"renderBg", "render"}, require = 2,
         at = @At(value = "FIELD", target = "Lnet/minecraft/client/player/LocalPlayer;experienceLevel:I", opcode = Opcodes.GETFIELD))
-    private int ostentum$levels(net.minecraft.client.player.LocalPlayer player) {
-        return ClientMoon.enchanted() ? Integer.MAX_VALUE : player.experienceLevel;
+    private int ostentum$levels(net.minecraft.client.player.LocalPlayer player, Operation<Integer> original) {
+        return ClientMoon.enchanted() ? Integer.MAX_VALUE : original.call(player);
     }
 }

@@ -1,0 +1,17 @@
+{
+  "loader": "forge:separate_transforms",
+  "textures": {
+    "particle": "ostentum:item/gilded_wings"
+  },
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "ostentum:item/gilded_wings"
+    }
+  },
+  "perspectives": {
+    "head": {
+      "parent": "ostentum:item/gilded_wings_worn"
+    }
+  }
+}

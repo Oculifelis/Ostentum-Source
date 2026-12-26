@@ -1,0 +1,21 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/copper_scythe_weathered"
+  },
+  "base": {
+    "parent": "ostentum:item/copper_scythe_weathered_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ostentum:item/copper_scythe_weathered_icon"
+    },
+    "ground": {
+      "parent": "ostentum:item/copper_scythe_weathered_icon"
+    },
+    "fixed": {
+      "parent": "ostentum:item/copper_scythe_weathered_icon"
+    }
+  }
+}

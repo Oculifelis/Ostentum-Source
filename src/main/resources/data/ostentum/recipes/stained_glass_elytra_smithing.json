@@ -1,0 +1,16 @@
+{
+  "type": "ostentum:elytra_look_smithing",
+  "template": {
+    "item": "slowlight:warped_mosaic_glass"
+  },
+  "base": {
+    "item": "minecraft:elytra"
+  },
+  "addition": {
+    "item": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "item": "minecraft:elytra"
+  },
+  "look": "ostentum:stained_glass_elytra"
+}

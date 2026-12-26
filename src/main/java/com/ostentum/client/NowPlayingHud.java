@@ -59,6 +59,10 @@ public final class NowPlayingHud {
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent event) {
+        if (!NowPlaying.ENABLED.get()) {
+            worn = false;
+            return;
+        }
         if (event.phase != TickEvent.Phase.END || ++tick % 10 != 0) {
             return;
         }
@@ -74,7 +78,7 @@ public final class NowPlayingHud {
 
     /** True when the HUD has a reason to show: the pendant is worn, or withoutPendant is on. */
     public static boolean active() {
-        return worn || NowPlaying.WITHOUT_PENDANT.get();
+        return NowPlaying.ENABLED.get() && (worn || NowPlaying.WITHOUT_PENDANT.get());
     }
 
     /** The track the HUD shows right now, or empty. */

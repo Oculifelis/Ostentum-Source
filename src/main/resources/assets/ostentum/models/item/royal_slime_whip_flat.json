@@ -1,5 +1,9 @@
 {
   "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/royal_slime_whip"
+  },
   "base": {
     "parent": "ostentum:item/royal_slime_whip_grip"
   },

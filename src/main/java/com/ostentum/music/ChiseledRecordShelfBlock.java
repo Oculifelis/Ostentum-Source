@@ -55,6 +55,17 @@ public class ChiseledRecordShelfBlock extends BaseEntityBlock {
         this.registerDefaultState(state);
     }
 
+    /** Whether a slot holds a disc. The contents live on the server; a client only knows the block state. */
+    private static boolean filled(Level level, BlockState state, ChiseledRecordShelfBlockEntity shelf, int slot) {
+        return level.isClientSide() ? state.getValue(SLOTS.get(slot)) : !shelf.getItem(slot).isEmpty();
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity by, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, by, stack);
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ChiseledRecordShelfBlockEntity shelf) shelf.syncSlots();
+    }
+
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
@@ -110,7 +121,7 @@ public class ChiseledRecordShelfBlock extends BaseEntityBlock {
             return InteractionResult.PASS;
         }
         ItemStack stack = player.getItemInHand(hand);
-        boolean filled = state.getValue(SLOTS.get(slot.getAsInt()));
+        boolean filled = filled(level, state, shelf, slot.getAsInt());
         if (RecordShelves.isDisc(stack) && !filled) {
             if (!level.isClientSide()) {
                 player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
@@ -149,16 +160,12 @@ public class ChiseledRecordShelfBlock extends BaseEntityBlock {
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock())) {
-            boolean had = false;
             if (level.getBlockEntity(pos) instanceof ChiseledRecordShelfBlockEntity shelf && !shelf.isEmpty()) {
                 Containers.dropContents(level, pos, shelf);
                 shelf.clearContent();
-                had = true;
             }
             super.onRemove(state, level, pos, newState, moved);
-            if (had) {
-                level.updateNeighbourForOutputSignal(pos, this);
-            }
+            level.updateNeighbourForOutputSignal(pos, this);
         }
     }
 

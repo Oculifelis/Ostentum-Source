@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ostentum:item/copper_scythe_exposed"
+  }
+}

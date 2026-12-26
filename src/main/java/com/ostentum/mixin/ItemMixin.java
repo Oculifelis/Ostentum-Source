@@ -27,6 +27,26 @@ public abstract class ItemMixin {
         Props.remember((Item) (Object) this, properties);
     }
 
+    @Inject(method = "hurtEnemy", at = @At("HEAD"), cancellable = true)
+    private void ostentum$hit(ItemStack stack, net.minecraft.world.entity.LivingEntity target,
+            net.minecraft.world.entity.LivingEntity attacker, CallbackInfoReturnable<Boolean> cir) {
+        int wear = Props.hitWear(stack.getItem());
+        if (wear > 0) {
+            stack.hurtAndBreak(wear, attacker, e -> e.broadcastBreakEvent(net.minecraft.world.entity.EquipmentSlot.MAINHAND));
+            cir.setReturnValue(true);
+        }
+    }
+
+    @Inject(method = "mineBlock", at = @At("HEAD"), cancellable = true)
+    private void ostentum$mine(ItemStack stack, net.minecraft.world.level.Level level, BlockState state,
+            net.minecraft.core.BlockPos pos, net.minecraft.world.entity.LivingEntity miner, CallbackInfoReturnable<Boolean> cir) {
+        int wear = Props.mineWear(stack.getItem());
+        if (wear > 0 && !level.isClientSide && state.getDestroySpeed(level, pos) != 0) {
+            stack.hurtAndBreak(wear, miner, e -> e.broadcastBreakEvent(net.minecraft.world.entity.EquipmentSlot.MAINHAND));
+            cir.setReturnValue(true);
+        }
+    }
+
     @Inject(method = "getEnchantmentValue", at = @At("HEAD"), cancellable = true)
     private void ostentum$enchantable(CallbackInfoReturnable<Integer> cir) {
         int value = Props.enchantable((Item) (Object) this);

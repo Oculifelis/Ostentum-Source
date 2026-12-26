@@ -11,7 +11,7 @@
       "tag": "minecraft:planks"
     },
     "K": {
-      "tag": "c:dyes/black"
+      "tag": "forge:dyes/black"
     },
     "N": {
       "item": "minecraft:note_block"

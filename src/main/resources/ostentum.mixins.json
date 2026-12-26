@@ -10,6 +10,7 @@
     "BlockDisplayAccess",
     "DisplayAccess",
     "ItemDisplayAccess",
+    "FishingHookAccess",
     "ThrownTridentAccess",
     "ItemMixin",
     "ItemSubclassMixin",
@@ -22,6 +23,7 @@
   },
   "client": [
     "EnchantmentScreenMixin",
+    "ElytraLayerMixin",
     "LivingEntityRendererMixin",
     "MinecraftMusicMixin",
     "MusicManagerAccess",

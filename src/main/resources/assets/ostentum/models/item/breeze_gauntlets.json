@@ -1,0 +1,21 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/breeze_gauntlets"
+  },
+  "base": {
+    "parent": "ostentum:item/breeze_gauntlets_worn"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ostentum:item/breeze_gauntlets_icon"
+    },
+    "ground": {
+      "parent": "ostentum:item/breeze_gauntlets_icon"
+    },
+    "fixed": {
+      "parent": "ostentum:item/breeze_gauntlets_icon"
+    }
+  }
+}

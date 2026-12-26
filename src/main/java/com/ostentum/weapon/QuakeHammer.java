@@ -35,7 +35,7 @@ import org.joml.Vector3f;
  */
 public final class QuakeHammer {
     /** 1.20.1: no mace, so the mace's numbers by hand (6 damage, -3.4 speed), repaired with blaze rods (no breeze rods). */
-    public static final RegistryObject<Item> HAMMER = Weapons.item("quake_hammer", Item::new, p -> p.rarity(Rarity.EPIC).durability(500)
+    public static final RegistryObject<Item> HAMMER = Weapons.item("quake_hammer", Item::new, p -> p.rarity(Rarity.EPIC).wear(1, 0).durability(500)
         .repairable(Items.BLAZE_ROD).attack(5.0F, -3.4F).enchantable(15));
 
     public static final int LENGTH = 8;
@@ -106,7 +106,9 @@ public final class QuakeHammer {
 
     /** A copy of the block that rises half a block and settles back, then goes; the block itself never moves. */
     private static void lift(ServerLevel level, BlockPos pos, BlockState state) {
-        Display.BlockDisplay display = new Display.BlockDisplay(EntityType.BLOCK_DISPLAY, level);
+        Display.BlockDisplay display = new Display.BlockDisplay(EntityType.BLOCK_DISPLAY, level) {
+            @Override public boolean shouldBeSaved() { return false; }
+        };
         ((BlockDisplayAccess) display).ostentum$setBlockState(state);
         DisplayAccess access = (DisplayAccess) display;
         access.ostentum$setTransformation(new Transformation(new Vector3f(-0.005F, 0.0F, -0.005F), null, new Vector3f(1.01F, 1.01F, 1.01F), null));
