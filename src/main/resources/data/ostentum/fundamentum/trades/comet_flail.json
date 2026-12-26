@@ -1,0 +1,8 @@
+{
+  "profession": "minecraft:wandering_trader",
+  "rare": true,
+  "wants": {"item": "minecraft:emerald", "count": 32},
+  "gives": {"item": "ostentum:comet_flail"},
+  "max_uses": 1,
+  "price_multiplier": 0.05
+}

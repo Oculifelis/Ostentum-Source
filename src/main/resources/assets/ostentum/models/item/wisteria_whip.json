@@ -1,0 +1,29 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/wisteria_whip"
+  },
+  "base": {
+    "parent": "ostentum:item/wisteria_whip_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ostentum:item/wisteria_whip_icon"
+    },
+    "ground": {
+      "parent": "ostentum:item/wisteria_whip_icon"
+    },
+    "fixed": {
+      "parent": "ostentum:item/wisteria_whip_icon"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fundamentum:whip_flat_handles": 1
+      },
+      "model": "ostentum:item/wisteria_whip_flat"
+    }
+  ]
+}

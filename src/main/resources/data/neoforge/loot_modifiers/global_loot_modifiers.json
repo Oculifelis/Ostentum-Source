@@ -10,8 +10,17 @@
     "ostentum:resonant_hilt_in_ancient_cities",
     "ostentum:rusted_delvers_head_deep_in_mineshafts",
     "ostentum:rusted_delvers_head_in_mineshafts",
+    "ostentum:sea_scythe_in_shipwreck_treasure",
+    "ostentum:sea_scythe_in_underwater_ruin_big",
+    "ostentum:sea_scythe_in_underwater_ruin_small",
     "ostentum:stillwind_hook_in_ominous_vaults",
     "ostentum:stillwind_hook_in_vaults",
-    "ostentum:weathervane_spear_in_vaults"
+    "ostentum:weathervane_spear_in_vaults",
+    "ostentum:amber_egg_in_desert_pyramids",
+    "ostentum:amber_egg_in_desert_wells",
+    "ostentum:breeze_gauntlets_in_ominous_vaults",
+    "ostentum:breeze_gauntlets_in_vaults",
+    "ostentum:golem_fists_in_ominous_vaults",
+    "ostentum:golem_fists_in_vaults"
   ]
 }

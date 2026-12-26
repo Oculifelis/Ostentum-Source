@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "ostentum:slipstream_shield",
     "ostentum:bloom_bow",
     "ostentum:voidstring_bow",
     "ostentum:engineers_crossbow",

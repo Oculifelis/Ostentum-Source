@@ -67,6 +67,7 @@ public final class DelversPick {
         }
         Direction face = face(player, level, event.getPos());
         ItemStack pick = player.getMainHandItem();
+        float centerHardness = event.getState().getDestroySpeed(level, event.getPos());
         mining = true;
         try {
             for (BlockPos pos : line(event.getPos(), face, player.getDirection())) {
@@ -74,7 +75,8 @@ public final class DelversPick {
                 if (state.isAir() || state.getDestroySpeed(level, pos) < 0 || !pick.isCorrectToolForDrops(state) || pick.isEmpty()) {
                     continue;
                 }
-                player.gameMode.destroyBlock(pos);
+                if (pick.getMaxDamage() - pick.getDamageValue() <= 1) break;
+                if (state.getDestroySpeed(level, pos) <= centerHardness) player.gameMode.destroyBlock(pos);
             }
         } finally {
             mining = false;

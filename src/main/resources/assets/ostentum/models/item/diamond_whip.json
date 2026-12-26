@@ -1,5 +1,9 @@
 {
   "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/diamond_whip"
+  },
   "base": {
     "parent": "ostentum:item/diamond_whip_held"
   },

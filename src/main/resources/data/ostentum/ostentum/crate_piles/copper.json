@@ -1,0 +1,10 @@
+{
+  "blocks": [
+    "ostentum:copper_crate"
+  ],
+  "slots_per_crate": 27,
+  "max_crates": 125,
+  "random_slots": true,
+  "reshuffle": true,
+  "reshuffle_cooldown": 0
+}

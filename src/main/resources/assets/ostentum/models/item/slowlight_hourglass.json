@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ostentum:item/slowlight_hourglass_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "ostentum:item/slowlight_hourglass_1"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "ostentum:item/slowlight_hourglass_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "ostentum:item/slowlight_hourglass_3"
+    }
+  ]
+}

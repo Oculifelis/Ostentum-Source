@@ -22,8 +22,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -31,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Voidstring Bow (shulker shells, end rods, an ender pearl). Its arrows ignore gravity and curve gently toward the
- * nearest mob ahead, shulker-bullet style; a hit gives a second of Levitation. A fully drawn arrow that hits swaps your
+ * nearest mob ahead, shulker-bullet style, trailing ender-pearl particles ({@link VoidFx}); a hit gives a second of Levitation. A fully drawn arrow that hits swaps your
  * place with the target ({@link #SWAP_COOLDOWN} ticks' cooldown, one extra durability); one that kills moves you to
  * where it fell. Never into blocks: each end lands on the nearest spot its box fits.
  *
@@ -58,6 +60,7 @@ public final class VoidstringBow {
     static void init() {
         NeoForge.EVENT_BUS.addListener(VoidstringBow::steer);
         NeoForge.EVENT_BUS.addListener(VoidstringBow::hit);
+        NeoForge.EVENT_BUS.addListener(VoidstringBow::impact);
     }
 
     static final class Bow extends BowItem {
@@ -110,7 +113,7 @@ public final class VoidstringBow {
             if (arrow.isCritArrow()) {
                 arrow.addTag(FULL);
             }
-            return arrow;
+            return ArrowLooks.look(arrow, ArrowLooks.VOIDSTRING);
         }
     }
 
@@ -154,12 +157,11 @@ public final class VoidstringBow {
             return;
         }
         if (arrow.tickCount > 200) {
+            VoidFx.burst(level, arrow.position(), motion);
             arrow.discard();
             return;
         }
-        if (arrow.tickCount % 2 == 0) {
-            level.sendParticles(ParticleTypes.END_ROD, arrow.getX(), arrow.getY(), arrow.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
-        }
+        VoidFx.trail(level, arrow);
         Vec3 heading = motion.normalize();
         Mob target = level.getEntitiesOfClass(Mob.class, arrow.getBoundingBox().inflate(SEEK),
                 m -> m.isAlive() && m != arrow.getOwner() && heading.dot(m.getBoundingBox().getCenter().subtract(arrow.position()).normalize()) > 0.6)
@@ -168,6 +170,14 @@ public final class VoidstringBow {
             Vec3 to = target.getBoundingBox().getCenter().subtract(arrow.position()).normalize();
             arrow.setDeltaMovement(heading.lerp(to, 0.12).normalize().scale(motion.length()));
             arrow.hasImpulse = true;
+        }
+    }
+
+    /** Where a shot lands, block or mob, the pearl burst (1.9.10). */
+    private static void impact(ProjectileImpactEvent event) {
+        if (event.getProjectile() instanceof AbstractArrow arrow && arrow.level() instanceof ServerLevel level && arrow.getTags().contains(TAG)) {
+            Vec3 at = event.getRayTraceResult() instanceof BlockHitResult block ? block.getLocation() : arrow.position();
+            VoidFx.burst(level, at, arrow.getDeltaMovement());
         }
     }
 
@@ -221,6 +231,7 @@ public final class VoidstringBow {
         }
         player.stopRiding();
         player.teleportTo(playerTo.x, playerTo.y, playerTo.z);
+        player.resetFallDistance();
         target.teleportTo(targetTo.x, targetTo.y, targetTo.z);
         spent(level, player, hand, mine, theirs);
         return true;

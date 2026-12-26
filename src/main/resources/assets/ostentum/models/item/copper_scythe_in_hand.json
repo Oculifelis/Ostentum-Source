@@ -1,0 +1,7 @@
+{
+  "parent": "ostentum:item/scythe_in_hand",
+  "textures": {
+    "0": "ostentum:item/copper_scythe_in_hand",
+    "particle": "ostentum:item/copper_scythe_in_hand"
+  }
+}

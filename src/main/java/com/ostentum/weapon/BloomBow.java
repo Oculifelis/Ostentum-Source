@@ -42,7 +42,7 @@ public final class BloomBow {
         @Override
         public AbstractArrow customArrow(AbstractArrow arrow, ItemStack projectileStack, ItemStack weaponStack) {
             arrow.addTag(TAG);
-            return arrow;
+            return ArrowLooks.look(arrow, ArrowLooks.BLOOM);
         }
     }
 

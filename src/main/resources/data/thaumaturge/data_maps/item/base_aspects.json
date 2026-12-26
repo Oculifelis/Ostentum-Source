@@ -1,0 +1,1550 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "values": {
+    "ostentum:breeze_gauntlets": [
+      {"aspect": "thaumaturge:aversio", "amount": 5},
+      {"aspect": "thaumaturge:aer", "amount": 5},
+      {"aspect": "thaumaturge:motus", "amount": 3}
+    ],
+    "ostentum:golem_fists": [
+      {"aspect": "thaumaturge:aversio", "amount": 6},
+      {"aspect": "thaumaturge:metallum", "amount": 6},
+      {"aspect": "thaumaturge:potentia", "amount": 2}
+    ],
+    "ostentum:studded_leather_gloves": [
+      {"aspect": "thaumaturge:aversio", "amount": 3},
+      {"aspect": "thaumaturge:bestia", "amount": 3},
+      {"aspect": "thaumaturge:fabrico", "amount": 2}
+    ],
+    "ostentum:slime_gauntlets": [
+      {"aspect": "thaumaturge:aversio", "amount": 3},
+      {"aspect": "thaumaturge:victus", "amount": 4},
+      {"aspect": "thaumaturge:motus", "amount": 2}
+    ],
+    "ostentum:copper_gauntlets": [
+      {"aspect": "thaumaturge:aversio", "amount": 4},
+      {"aspect": "thaumaturge:metallum", "amount": 4},
+      {"aspect": "thaumaturge:potentia", "amount": 3}
+    ],
+    "ostentum:amethyst_gauntlets": [
+      {"aspect": "thaumaturge:aversio", "amount": 4},
+      {"aspect": "thaumaturge:vitreus", "amount": 4},
+      {"aspect": "thaumaturge:sensus", "amount": 2}
+    ],
+    "ostentum:rope_bolt": [
+      {"aspect": "thaumaturge:aversio", "amount": 1},
+      {"aspect": "thaumaturge:vinculum", "amount": 2}
+    ],
+    "ostentum:spark_bolt": [
+      {"aspect": "thaumaturge:aversio", "amount": 1},
+      {"aspect": "thaumaturge:potentia", "amount": 2}
+    ],
+    "ostentum:slowlight_hourglass": [
+      {"aspect": "thaumaturge:metallum", "amount": 3},
+      {"aspect": "thaumaturge:vitreus", "amount": 2},
+      {"aspect": "thaumaturge:victus", "amount": 3}
+    ],
+    "ostentum:frost_bolt": [
+      {"aspect": "thaumaturge:aversio", "amount": 1},
+      {"aspect": "thaumaturge:gelum", "amount": 2}
+    ],
+    "ostentum:slipstream_shield": [
+      {"aspect": "thaumaturge:praemunio", "amount": 8},
+      {"aspect": "thaumaturge:aer", "amount": 5},
+      {"aspect": "thaumaturge:motus", "amount": 3}
+    ],
+    "ostentum:abyssal_trident": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 4
+      }
+    ],
+    "ostentum:adamantine_crate": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 9
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 3
+      }
+    ],
+    "ostentum:allay_chime": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 4
+      }
+    ],
+    "ostentum:amber_egg": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 2
+      }
+    ],
+    "ostentum:amethyst_hook": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
+      }
+    ],
+    "ostentum:amethyst_scythe": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "ostentum:amethyst_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "ostentum:bastion_crossbow": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 2
+      }
+    ],
+    "ostentum:bat_wing": [
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "ostentum:blaze_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 6
+      }
+    ],
+    "ostentum:bloom_bow": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      }
+    ],
+    "ostentum:bone_whistle": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      }
+    ],
+    "ostentum:bottled_dragonling": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "ostentum:breeze_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 6
+      }
+    ],
+    "ostentum:bronze_crate": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 7
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      }
+    ],
+    "ostentum:camel_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 2
+      }
+    ],
+    "ostentum:chain_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      }
+    ],
+    "ostentum:chiseled_record_shelf": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      }
+    ],
+    "ostentum:cold_hearthblade": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      }
+    ],
+    "ostentum:comet_flail": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 3
+      }
+    ],
+    "ostentum:copper_crate": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      }
+    ],
+    "ostentum:copper_scythe": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      }
+    ],
+    "ostentum:coral_trident": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      }
+    ],
+    "ostentum:crate": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      }
+    ],
+    "ostentum:creeper_sprout": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      }
+    ],
+    "ostentum:delvers_pick": [
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      }
+    ],
+    "ostentum:delvers_shovel": [
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      }
+    ],
+    "ostentum:destruction_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 6
+      }
+    ],
+    "ostentum:diamond_hook": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 4
+      }
+    ],
+    "ostentum:diamond_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 4
+      }
+    ],
+    "ostentum:dolphin_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 3
+      }
+    ],
+    "ostentum:donkey_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      }
+    ],
+    "ostentum:dormant_delvers_pick": [
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      }
+    ],
+    "ostentum:dormant_delvers_shovel": [
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      }
+    ],
+    "ostentum:dragon_relic": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 6
+      }
+    ],
+    "ostentum:dragon_relic_frame": [
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 4
+      }
+    ],
+    "ostentum:duelists_saber": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      }
+    ],
+    "ostentum:echo_blade": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 4
+      }
+    ],
+    "ostentum:echorang": [
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 4
+      }
+    ],
+    "ostentum:elder_guardian_relic": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 6
+      }
+    ],
+    "ostentum:emerald_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 5
+      }
+    ],
+    "ostentum:end_rift_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 6
+      }
+    ],
+    "ostentum:ender_hook": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      }
+    ],
+    "ostentum:ender_shuriken": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      }
+    ],
+    "ostentum:ender_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      }
+    ],
+    "ostentum:engineers_crossbow": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 3
+      }
+    ],
+    "ostentum:fisher_kings_trident": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 3
+      }
+    ],
+    "ostentum:frostbite_hatchet": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 2
+      }
+    ],
+    "ostentum:frostbite_ice": [
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 2
+      }
+    ],
+    "ostentum:glow_berry_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 3
+      }
+    ],
+    "ostentum:golden_heavy_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 4
+      }
+    ],
+    "ostentum:golem_heart": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 2
+      }
+    ],
+    "ostentum:guardian_totem": [
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      }
+    ],
+    "ostentum:happy_ghast_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 4
+      }
+    ],
+    "ostentum:hearthblade": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      }
+    ],
+    "ostentum:hive_charm": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 3
+      }
+    ],
+    "ostentum:horse_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      }
+    ],
+    "ostentum:iron_crate": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 7
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      }
+    ],
+    "ostentum:leather_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      }
+    ],
+    "ostentum:llama_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      }
+    ],
+    "ostentum:mithril_crate": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ],
+    "ostentum:mule_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      }
+    ],
+    "ostentum:music_disc_enchanted_moon": [
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      }
+    ],
+    "ostentum:music_disc_fundamentum": [
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 4
+      }
+    ],
+    "ostentum:music_disc_glimmer_moon": [
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 4
+      }
+    ],
+    "ostentum:music_disc_harvest_moon": [
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      }
+    ],
+    "ostentum:nautilus_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 3
+      }
+    ],
+    "ostentum:netherite_hook": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      }
+    ],
+    "ostentum:pathfinders_glaive": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 3
+      }
+    ],
+    "ostentum:phantom_veil": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 3
+      }
+    ],
+    "ostentum:pig_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 2
+      }
+    ],
+    "ostentum:pink_pearl": [
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 6
+      }
+    ],
+    "ostentum:prismarine_throwing_knives": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      }
+    ],
+    "ostentum:quake_hammer": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 3
+      }
+    ],
+    "ostentum:recall_chime": [
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 2
+      }
+    ],
+    "ostentum:record_pendant": [
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 2
+      }
+    ],
+    "ostentum:record_shelf": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 2
+      }
+    ],
+    "ostentum:resonant_hilt": [
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ],
+    "ostentum:royal_slime_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      }
+    ],
+    "ostentum:rusted_delvers_head": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 2
+      }
+    ],
+    "ostentum:sea_scythe": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 4
+      }
+    ],
+    "ostentum:shulkerang": [
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      }
+    ],
+    "ostentum:silk_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 3
+      }
+    ],
+    "ostentum:skeleton_horse_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      }
+    ],
+    "ostentum:slimarang": [
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 3
+      }
+    ],
+    "ostentum:sniffer_scythe": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 3
+      }
+    ],
+    "ostentum:snow_heart": [
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      }
+    ],
+    "ostentum:soul_hearthblade": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 4
+      }
+    ],
+    "ostentum:steel_crate": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 5
+      }
+    ],
+    "ostentum:stillwind_hook": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 6
+      }
+    ],
+    "ostentum:strider_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 3
+      }
+    ],
+    "ostentum:thaumium_crate": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      }
+    ],
+    "ostentum:thunderstorm_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 6
+      }
+    ],
+    "ostentum:twisting_vine_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "ostentum:untamed_sea_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 6
+      }
+    ],
+    "ostentum:vex_charm": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 2
+      }
+    ],
+    "ostentum:vine_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      }
+    ],
+    "ostentum:void_metal_crate": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 3
+      }
+    ],
+    "ostentum:voidstring_bow": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 5
+      }
+    ],
+    "ostentum:warden_relic": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 6
+      }
+    ],
+    "ostentum:waxed_copper_scythe": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      }
+    ],
+    "ostentum:weathervane_spear": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 3
+      }
+    ],
+    "ostentum:weeping_vine_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "ostentum:willow_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      }
+    ],
+    "ostentum:wisteria_whip": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      }
+    ],
+    "ostentum:wither_relic": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 6
+      }
+    ],
+    "ostentum:wooden_boomerang": [
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      }
+    ],
+    "ostentum:zombie_horse_saddle": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      }
+    ]
+  }
+}

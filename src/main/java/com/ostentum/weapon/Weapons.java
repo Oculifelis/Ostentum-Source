@@ -10,6 +10,7 @@ import java.util.function.UnaryOperator;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -39,10 +40,14 @@ public final class Weapons {
         Hearthblade.init();
         EchoBlade.init();
         FrostbiteHatchet.init();
+        FrostbiteIce.init(modBus);
         BloomBow.init();
         VoidstringBow.init();
         EngineersCrossbow.init();
+        CrossbowBolts.init();
         BastionCrossbow.init();
+        ArrowLooks.init();
+        SlowlightHourglass.init();
         FisherKingsTrident.init();
         CoralTrident.init();
         AbyssalTrident.init();
@@ -50,12 +55,26 @@ public final class Weapons {
         DelversPick.init();
         RecallChime.init();
         PhantomVeil.init();
+        WeaponTricks.init();
+        SnifferScythe.init();
+        CopperScythe.init();
+        AmethystScythe.init();
+        CometFlail.init();
+        PrismarineKnives.init();
+        EnderShuriken.init();
+        WoodenBoomerang.init();
+        SeaScythe.init();
+        EchoBoomerang.init();
+        SlimeBoomerang.init();
+        ShulkerBoomerang.init();
+        OstentumGauntlets.init(modBus);
         OstentumFx.init(modBus);
         SeaFx.init();
         ENTITIES.register(modBus);
         LOOT.register("weapon_loot", () -> WeaponLoot.CODEC);
         LOOT.register(modBus);
         NeoForge.EVENT_BUS.addListener(Weapons::tick);
+        NeoForge.EVENT_BUS.addListener(Weapons::stopped);
         modBus.addListener(SpearArcs::register);
     }
 
@@ -92,6 +111,16 @@ public final class Weapons {
         TASKS.add(new Task(level, level.getGameTime() + ticks, run));
     }
 
+    private static void stopped(ServerStoppedEvent event) {
+        TASKS.removeIf(task -> task.level.getServer() == event.getServer());
+        RecallChime.stopped(event.getServer());
+        AbyssalTrident.clearState();
+        CoralTrident.clearState();
+        DuelistsSaber.clearState();
+        EngineersCrossbow.clearState();
+        WeathervaneSpear.clearState();
+    }
+
     private static void tick(ServerTickEvent.Post event) {
         if (TASKS.isEmpty()) {
             return;
@@ -99,7 +128,7 @@ public final class Weapons {
         List<Task> due = new ArrayList<>();
         for (Iterator<Task> it = TASKS.iterator(); it.hasNext(); ) {
             Task task = it.next();
-            if (task.level.getGameTime() >= task.at) {
+            if (task.level.getServer() == event.getServer() && task.level.getGameTime() >= task.at) {
                 due.add(task);
                 it.remove();
             }

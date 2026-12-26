@@ -3,7 +3,8 @@
   "loader": "neoforge:item_layers",
   "textures": {
     "layer0": "ostentum:item/pathfinders_glaive_in_hand",
-    "layer1": "ostentum:item/pathfinders_glaive_in_hand_glow"
+    "layer1": "ostentum:item/pathfinders_glaive_in_hand_glow",
+    "particle": "ostentum:item/pathfinders_glaive_in_hand"
   },
   "neoforge_data": {
     "layers": {

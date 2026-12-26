@@ -25,6 +25,8 @@ abstract class ZiplineArmsMixin {
         model.leftArm.yRot = 0.0F;
         model.leftArm.zRot = -0.12F;
         float sway = ageInTicks * 0.1F;
+        model.rightLeg.yRot = 0;
+        model.leftLeg.yRot = 0;
         model.rightLeg.xRot = 0.12F + (float) Math.sin(sway) * 0.06F;
         model.leftLeg.xRot = -0.05F - (float) Math.sin(sway) * 0.06F;
         model.rightLeg.zRot = 0.03F;

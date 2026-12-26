@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " AB",
+    " SC",
+    "S  "
+  ],
+  "key": {
+    "A": {
+      "item": "regions_unexplored:lavender_wisteria_vines"
+    },
+    "B": {
+      "item": "regions_unexplored:salmon_wisteria_vines"
+    },
+    "C": {
+      "item": "regions_unexplored:sky_wisteria_vines"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "ostentum:wisteria_whip",
+    "count": 1
+  }
+}

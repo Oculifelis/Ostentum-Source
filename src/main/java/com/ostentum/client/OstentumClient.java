@@ -33,6 +33,7 @@ public final class OstentumClient {
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(DRAGONLING, DragonlingModel::createBodyLayer);
+        event.registerLayerDefinition(AmberbackRenderer.LAYER, AmberbackModel::createBodyLayer);
         event.registerLayerDefinition(RelicRenderer.BASE_1, RelicModels::base1);
         event.registerLayerDefinition(RelicRenderer.BASE_3, RelicModels::base3);
         event.registerLayerDefinition(RelicRenderer.WITHER, RelicModels::wither);
@@ -53,9 +54,16 @@ public final class OstentumClient {
         WhipGlow.register();
         WhipShards.register();
         EndRiftStyle.register();
+        if (com.ostentum.whip.CompatWhips.WILLOW_WHIP != null) {
+            WillowStyle.register();
+        }
+        if (com.ostentum.whip.CompatWhips.WISTERIA_WHIP != null) {
+            WisteriaStyle.register();
+        }
         event.registerEntityRenderer(ModEntities.SKY_DOLPHIN.get(), SkyDolphinRenderer::new);
         event.registerEntityRenderer(ModEntities.BITE_BAT.get(), BatRenderer::new);
         event.registerEntityRenderer(ModEntities.GUARDIAN_TOTEM.get(), TotemRenderer::new);
+        event.registerEntityRenderer(ModEntities.AMBERBACK.get(), AmberbackRenderer::new);
         event.registerEntityRenderer(ModEntities.PUFF.get(), NoopRenderer::new);
         event.registerBlockEntityRenderer(Relics.RELIC.get(), RelicRenderer::new);
     }

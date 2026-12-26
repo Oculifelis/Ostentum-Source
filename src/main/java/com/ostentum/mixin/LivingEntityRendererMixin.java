@@ -18,10 +18,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LivingEntityRendererMixin {
     @Inject(method = "isBodyVisible", at = @At("HEAD"), cancellable = true)
     private void ostentum$veilShimmer(LivingEntity entity, CallbackInfoReturnable<Boolean> cir) {
-        Player viewer = Minecraft.getInstance().player;
-        if (entity instanceof Player player && player != viewer && viewer != null && player.isCrouching() && PhantomVeil.wears(player)
-            && player.distanceToSqr(viewer) > PhantomVeil.SHIMMER_RANGE * PhantomVeil.SHIMMER_RANGE) {
-            cir.setReturnValue(false);
-        }
+        if (com.ostentum.client.WeaponsClient.shimmer(entity)) cir.setReturnValue(false);
+    }
+
+    @Inject(method = "shouldShowName(Lnet/minecraft/world/entity/LivingEntity;)Z", at = @At("HEAD"), cancellable = true)
+    private void ostentum$veilName(LivingEntity entity, CallbackInfoReturnable<Boolean> cir) {
+        if (com.ostentum.client.WeaponsClient.shimmer(entity)) cir.setReturnValue(false);
     }
 }

@@ -17,6 +17,22 @@ public abstract class ItemMixin {
         Props.remember((Item) (Object) this, properties);
     }
 
+    @Inject(method = "hurtEnemy", at = @At("HEAD"), cancellable = true)
+    private void ostentum$hit(ItemStack stack, net.minecraft.world.entity.LivingEntity target,
+            net.minecraft.world.entity.LivingEntity attacker, CallbackInfoReturnable<Boolean> cir) {
+        int wear = Props.hitWear(stack.getItem());
+        if (wear > 0) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    @Inject(method = "postHurtEnemy", at = @At("TAIL"))
+    private void ostentum$applyWear(ItemStack stack, net.minecraft.world.entity.LivingEntity target,
+            net.minecraft.world.entity.LivingEntity attacker, CallbackInfo ci) {
+        int wear = Props.hitWear(stack.getItem());
+        if (wear > 0) stack.hurtAndBreak(wear, attacker, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+    }
+
     @Inject(method = "getEnchantmentValue", at = @At("HEAD"), cancellable = true)
     private void ostentum$enchantable(CallbackInfoReturnable<Integer> cir) {
         int value = Props.enchantable((Item) (Object) this);

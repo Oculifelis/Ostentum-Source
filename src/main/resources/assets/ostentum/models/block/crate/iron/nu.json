@@ -1,0 +1,12 @@
+{
+  "parent": "ostentum:block/crate_base",
+  "textures": {
+    "north": "ostentum:block/crate/iron/blr",
+    "south": "ostentum:block/crate/iron/blr",
+    "east": "ostentum:block/crate/iron/bl",
+    "west": "ostentum:block/crate/iron/br",
+    "up": "ostentum:block/crate/iron/blr",
+    "down": "ostentum:block/crate/iron/tlr",
+    "particle": "ostentum:block/crate/iron/blr"
+  }
+}

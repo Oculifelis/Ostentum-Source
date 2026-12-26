@@ -33,7 +33,26 @@ import org.jetbrains.annotations.Nullable;
  * ({@code mixin/ItemMixin}), and its enchantment value and repair item are read from here.
  */
 public final class Props extends Item.Properties {
-    private static final Map<Item, Props> ITEMS = new WeakHashMap<>();
+    private static final Map<Item, Props> ITEMS = java.util.Collections.synchronizedMap(new WeakHashMap<>());
+
+    private int hitWear;
+    private int mineWear;
+
+    public Props wear(int hit, int mine) {
+        hitWear = hit;
+        mineWear = mine;
+        return this;
+    }
+
+    public static int hitWear(Item item) {
+        Props props = ITEMS.get(item);
+        return props == null ? 0 : props.hitWear;
+    }
+
+    public static int mineWear(Item item) {
+        Props props = ITEMS.get(item);
+        return props == null ? 0 : props.mineWear;
+    }
 
     private int enchantable;
     private @Nullable Predicate<ItemStack> repair;
@@ -83,6 +102,7 @@ public final class Props extends Item.Properties {
 
     /** A sword of {@code tier}: its durability, enchantability, repair item, attack and the sword's mining. */
     public Props sword(Tier tier, float damage, float speed) {
+        wear(1, 2);
         durability(tier.getUses());
         enchantable(tier.getEnchantmentValue());
         repair = tier.getRepairIngredient();
@@ -100,6 +120,7 @@ public final class Props extends Item.Properties {
     }
 
     private Props digger(Tier tier, TagKey<Block> mines, float damage, float speed) {
+        wear(2, 1);
         durability(tier.getUses());
         enchantable(tier.getEnchantmentValue());
         repair = tier.getRepairIngredient();
@@ -114,6 +135,7 @@ public final class Props extends Item.Properties {
      * longer. The other spear numbers (charge times, lunge speeds) have nothing to drive.
      */
     public Props spear(Tier tier, float... ignored) {
+        wear(1, 0);
         durability(tier.getUses());
         enchantable(tier.getEnchantmentValue());
         repair = tier.getRepairIngredient();

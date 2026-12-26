@@ -1,0 +1,41 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/copper_scythe"
+  },
+  "base": {
+    "parent": "ostentum:item/copper_scythe_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ostentum:item/copper_scythe_icon"
+    },
+    "ground": {
+      "parent": "ostentum:item/copper_scythe_icon"
+    },
+    "fixed": {
+      "parent": "ostentum:item/copper_scythe_icon"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "ostentum:item/copper_scythe_exposed"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "ostentum:item/copper_scythe_weathered"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "ostentum:item/copper_scythe_oxidized"
+    }
+  ]
+}

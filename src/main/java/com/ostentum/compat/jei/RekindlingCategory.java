@@ -23,7 +23,7 @@ final class RekindlingCategory implements IRecipeCategory<RekindlingCategory.Rek
     record Rekindling(Item campfire, Item result) {}
 
     static final RecipeType<Rekindling> TYPE = RecipeType.create(Ostentum.MODID, "rekindling", Rekindling.class);
-    private static final int WIDTH = 96, HEIGHT = 44, TEXT = 0xFF404040;
+    private static final int WIDTH = 150, HEIGHT = 44, TEXT = 0xFF404040;
 
     private final IDrawable icon;
     private final IDrawableStatic arrow;
@@ -43,7 +43,7 @@ final class RekindlingCategory implements IRecipeCategory<RekindlingCategory.Rek
     public void setRecipe(IRecipeLayoutBuilder b, Rekindling r, IFocusGroup focuses) {
         b.addSlot(RecipeIngredientRole.INPUT, 8, 4).setStandardSlotBackground().addItemLike(Hearthblade.COLD.get());
         b.addSlot(RecipeIngredientRole.CATALYST, 8, 24).addItemLike(r.campfire());
-        b.addSlot(RecipeIngredientRole.OUTPUT, 70, 4).setOutputSlotBackground().addItemLike(r.result());
+        b.addSlot(RecipeIngredientRole.OUTPUT, 70, 6).setOutputSlotBackground().addItemLike(r.result());
     }
 
     @Override

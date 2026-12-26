@@ -52,5 +52,8 @@ public final class RecordShelves {
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) ->
+            event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                CHISELED_RECORD_SHELF_BE.get(), (shelf, side) -> new net.neoforged.neoforge.items.wrapper.InvWrapper(shelf)));
     }
 }

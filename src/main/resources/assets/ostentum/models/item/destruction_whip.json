@@ -1,5 +1,9 @@
 {
   "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/destruction_whip"
+  },
   "base": {
     "parent": "ostentum:item/destruction_whip_held"
   },

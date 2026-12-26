@@ -1,0 +1,12 @@
+{
+  "parent": "ostentum:block/crate_base",
+  "textures": {
+    "north": "ostentum:block/crate/thaumium/none",
+    "south": "ostentum:block/crate/thaumium/none",
+    "east": "ostentum:block/crate/thaumium/r",
+    "west": "ostentum:block/crate/thaumium/l",
+    "up": "ostentum:block/crate/thaumium/t",
+    "down": "ostentum:block/crate/thaumium/b",
+    "particle": "ostentum:block/crate/thaumium/none"
+  }
+}

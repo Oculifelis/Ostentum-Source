@@ -1,0 +1,17 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "textures": {
+    "particle": "ostentum:item/rift_halo"
+  },
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "ostentum:item/rift_halo"
+    }
+  },
+  "perspectives": {
+    "head": {
+      "parent": "ostentum:item/rift_halo_worn"
+    }
+  }
+}

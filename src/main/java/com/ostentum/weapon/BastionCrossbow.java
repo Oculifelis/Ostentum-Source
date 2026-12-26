@@ -44,7 +44,10 @@ public final class BastionCrossbow {
         .rarity(Rarity.RARE));
 
     public static final int BOLTS = 3;
-    static final int LOAD = 12;
+    /** Ticks a load takes (was 12; 10 since 1.9.10, about 17% quicker; vanilla is 25). */
+    static final int LOAD = 10;
+    /** Degrees each side bolt flies off the middle one (was 10, vanilla Multishot's fan; halved 1.9.10). */
+    static final float SPREAD = 5.0F;
     static final String BOLT_TAG = "ostentum_bastion";
     static final String FLAME_TAG = "ostentum_flame_bolt";
     static final String PATCH_TAG = "ostentum_soul_patch";
@@ -100,7 +103,7 @@ public final class BastionCrossbow {
                 stack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY);
                 stack.remove(DataComponents.CUSTOM_MODEL_DATA);
                 float power = charged.contains(Items.FIREWORK_ROCKET) ? 1.6F : 3.15F;
-                fire(server, player, hand, stack, charged.getItems(), power, new float[] {0.0F, -10.0F, 10.0F});
+                fire(server, player, hand, stack, charged.getItems(), power, new float[] {0.0F, -SPREAD, SPREAD});
             }
             return InteractionResultHolder.consume(player.getItemInHand(hand));
         }
@@ -114,6 +117,9 @@ public final class BastionCrossbow {
                 return flame;
             }
             Projectile shot = super.createProjectile(level, shooter, heldItem, projectile, isCrit);
+            if (shot instanceof AbstractArrow arrow) {
+                shot = ArrowLooks.look(arrow, ArrowLooks.BASTION);
+            }
             shot.addTag(BOLT_TAG);
             return shot;
         }
@@ -134,13 +140,16 @@ public final class BastionCrossbow {
 
     /** Lights what the flame bolt hit: campfires and candles, TNT (primed). Portal frames light from the fire it leaves. */
     public static boolean light(ServerLevel level, BlockPos pos, LivingEntity owner) {
+        if (owner instanceof Player player && (!level.mayInteract(player, pos) || !player.mayBuild())) return false;
         BlockState state = level.getBlockState(pos);
         if (state.getBlock() instanceof TntBlock) {
             TntBlock.explode(level, pos);
             level.removeBlock(pos, false);
             return true;
         }
-        if (state.hasProperty(BlockStateProperties.LIT) && !state.getValue(BlockStateProperties.LIT)
+        if ((state.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock
+            || state.getBlock() instanceof net.minecraft.world.level.block.AbstractCandleBlock)
+            && state.hasProperty(BlockStateProperties.LIT) && !state.getValue(BlockStateProperties.LIT)
             && !(state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED))) {
             level.setBlock(pos, state.setValue(BlockStateProperties.LIT, true), Block.UPDATE_ALL_IMMEDIATE);
             level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);

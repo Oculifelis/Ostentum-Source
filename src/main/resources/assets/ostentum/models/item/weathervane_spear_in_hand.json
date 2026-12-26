@@ -1,6 +1,7 @@
 {
   "parent": "ostentum:item/handheld_large",
   "textures": {
-    "layer0": "ostentum:item/weathervane_spear_in_hand"
+    "layer0": "ostentum:item/weathervane_spear_in_hand",
+    "particle": "ostentum:item/weathervane_spear_in_hand"
   }
 }

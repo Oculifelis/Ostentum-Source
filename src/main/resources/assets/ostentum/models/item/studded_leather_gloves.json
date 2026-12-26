@@ -1,0 +1,21 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/studded_leather_gloves"
+  },
+  "base": {
+    "parent": "ostentum:item/studded_leather_gloves_worn"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ostentum:item/studded_leather_gloves_icon"
+    },
+    "ground": {
+      "parent": "ostentum:item/studded_leather_gloves_icon"
+    },
+    "fixed": {
+      "parent": "ostentum:item/studded_leather_gloves_icon"
+    }
+  }
+}

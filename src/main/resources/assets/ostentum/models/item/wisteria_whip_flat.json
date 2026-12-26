@@ -1,0 +1,21 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/wisteria_whip"
+  },
+  "base": {
+    "parent": "ostentum:item/wisteria_whip_grip"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ostentum:item/wisteria_whip_icon"
+    },
+    "ground": {
+      "parent": "ostentum:item/wisteria_whip_icon"
+    },
+    "fixed": {
+      "parent": "ostentum:item/wisteria_whip_icon"
+    }
+  }
+}

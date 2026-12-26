@@ -1,0 +1,12 @@
+{
+  "parent": "ostentum:block/crate_base",
+  "textures": {
+    "north": "ostentum:block/crate/mithril/b",
+    "south": "ostentum:block/crate/mithril/b",
+    "east": "ostentum:block/crate/mithril/blr",
+    "west": "ostentum:block/crate/mithril/blr",
+    "up": "ostentum:block/crate/mithril/tb",
+    "down": "ostentum:block/crate/mithril/tb",
+    "particle": "ostentum:block/crate/mithril/b"
+  }
+}

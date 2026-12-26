@@ -1,0 +1,29 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "ostentum:item/copper_gauntlets"
+  },
+  "base": {
+    "parent": "ostentum:item/copper_gauntlets_worn"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ostentum:item/copper_gauntlets_icon"
+    },
+    "ground": {
+      "parent": "ostentum:item/copper_gauntlets_icon"
+    },
+    "fixed": {
+      "parent": "ostentum:item/copper_gauntlets_icon"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "ostentum:patina": 1
+      },
+      "model": "ostentum:item/copper_gauntlets_patina"
+    }
+  ]
+}
