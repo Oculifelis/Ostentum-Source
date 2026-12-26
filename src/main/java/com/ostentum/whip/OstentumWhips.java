@@ -60,6 +60,7 @@ public final class OstentumWhips {
         register("end_rift_whip", endRift());
         EndRiftWhip.init();
         com.ostentum.whip.more.MoreWhips.init();
+        CompatWhips.init();
     }
 
     /**

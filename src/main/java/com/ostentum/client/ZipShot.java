@@ -75,6 +75,13 @@ public final class ZipShot {
 
     /** -Dostentum.zipshot.hudonly=true: skip the rides and shoot only the HUD (Fundamentum's item HUD). */
     private static final boolean HUD_ONLY = Boolean.getBoolean("ostentum.zipshot.hudonly");
+    /**
+     * -Dostentum.zipshot.flow=true (gradlew runClient -Pzipflow, 1.9.10): skip the rides and the HUD and play rope mode the
+     * way a player does: two real bolts fired at two posts string the rope, the unloaded crossbow used while aimed at it
+     * grabs it from the ground, a player in the air under it catches it, and a rope too low to hang from is refused.
+     */
+    private static final boolean FLOW = Boolean.getBoolean("ostentum.zipshot.flow");
+    private static Zipline flowRope;
     private static final String[] STYLES = {"text"};
     private static final int[] SCALES = HUD_ONLY ? new int[] {2, 3} : new int[] {2, 3, 4};
 
@@ -149,6 +156,10 @@ public final class ZipShot {
             if (ticks == 60) {
                 origin = p.position();
                 server.execute(() -> build(server));
+            }
+            if (FLOW && ticks > 60) {
+                flow(mc, server, p);
+                return;
             }
             if (ticks == 90) {
                 if (HUD_ONLY) {
@@ -284,6 +295,142 @@ public final class ZipShot {
                 hud = perStyle * STYLES.length - 1;
                 ticks = -100000;
             }
+        }
+    }
+
+    private static ServerPlayer sp(MinecraftServer server) {
+        return server.getPlayerList().getPlayers().get(0);
+    }
+
+    /** A rope-mode crossbow in the main hand, loaded with {@code bolts} anchor bolts. */
+    private static ItemStack ropeBow(ServerPlayer sp, int bolts) {
+        ItemStack bow = sp.getMainHandItem().is(EngineersCrossbow.CROSSBOW.get()) ? sp.getMainHandItem() : new ItemStack(EngineersCrossbow.CROSSBOW.get());
+        CustomData.update(DataComponents.CUSTOM_DATA, bow, tag -> tag.putBoolean("rope", true));
+        if (bolts > 0) {
+            bow.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.ofNonEmpty(java.util.Collections.nCopies(bolts, new ItemStack(Items.ARROW))));
+        } else {
+            bow.remove(DataComponents.CHARGED_PROJECTILES);
+        }
+        sp.setItemInHand(InteractionHand.MAIN_HAND, bow);
+        return bow;
+    }
+
+    /** Stands {@code sp} at {@code at} (feet), looking at {@code target}, and uses the crossbow as a right click does. */
+    private static void useAt(ServerPlayer sp, Vec3 at, Vec3 target) {
+        sp.teleportTo(at.x, at.y, at.z);
+        sp.setDeltaMovement(Vec3.ZERO);
+        sp.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, target);
+        sp.getMainHandItem().use(sp.level(), sp, InteractionHand.MAIN_HAND);
+    }
+
+    private static List<Zipline> ropes(ServerPlayer sp) {
+        return sp.level().getEntitiesOfClass(Zipline.class, sp.getBoundingBox().inflate(40), Zipline::isAlive);
+    }
+
+    /** The rope-mode play-through: one step every few ticks, each a PASS or FAIL line. */
+    private static void flow(Minecraft mc, MinecraftServer server, LocalPlayer p) {
+        int f = ticks - 60;
+        Vec3 postA = origin.add(-6, 0, 8);
+        Vec3 postB = origin.add(6, 0, 8);
+        if (f == 1) {
+            server.execute(() -> {
+                ServerPlayer sp = sp(server);
+                ServerLevel level = (ServerLevel) sp.level();
+                for (Vec3 post : List.of(postA, postB)) {
+                    for (int y = 0; y <= 6; y++) {
+                        level.setBlock(BlockPos.containing(post).above(y), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+                    }
+                }
+                // a rope only 1.5 blocks above the ground, off to the side
+                Vec3 la = origin.add(-4, 1.5, -10);
+                Vec3 lb = origin.add(4, 1.5, -10);
+                level.setBlock(BlockPos.containing(la), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+                level.setBlock(BlockPos.containing(lb), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+                EngineersCrossbow.string(level, sp.getUUID(), la, BlockPos.containing(la), lb, BlockPos.containing(lb));
+                ropeBow(sp, 1);
+                useAt(sp, origin, Vec3.atCenterOf(BlockPos.containing(postA).above(4)).add(0, 0.6, -0.5));
+                say("fired the first anchor bolt at post A");
+            });
+        }
+        if (f == 30) {
+            server.execute(() -> {
+                ServerPlayer sp = sp(server);
+                say((EngineersCrossbow.anchored(sp.getMainHandItem()) ? "PASS" : "FAIL") + " the first bolt set anchor 1 (HUD: Anchor 1 set)");
+                ropeBow(sp, 1);
+                useAt(sp, origin, Vec3.atCenterOf(BlockPos.containing(postB).above(4)).add(0, 0.6, -0.5));
+                say("fired the second anchor bolt at post B");
+            });
+        }
+        if (f == 60) {
+            server.execute(() -> {
+                ServerPlayer sp = sp(server);
+                List<Zipline> all = ropes(sp);
+                flowRope = all.stream().filter(z -> z.a().distanceTo(postA) < 6 || z.b().distanceTo(postA) < 6).findFirst().orElse(null);
+                // a player keeps at most MAX_ROPES ropes and this run has strung four already, so the oldest goes: look for the new one, not a count
+                say((flowRope != null ? "PASS" : "FAIL") + " the second bolt strung a rope between the posts"
+                    + (flowRope == null ? "" : String.format(Locale.ROOT, " (%.1f blocks, middle %.1f above the ground)", flowRope.length(),
+                    flowRope.point(0.5).y - origin.y)));
+                say((!EngineersCrossbow.anchored(sp.getMainHandItem()) ? "PASS" : "FAIL") + " the anchor is cleared once the rope is strung");
+                if (flowRope != null) {
+                    // the crossbow is unloaded after the shot: use it while aiming at the rope from the ground
+                    ropeBow(sp, 0);
+                    Vec3 mid = flowRope.point(0.5);
+                    useAt(sp, new Vec3(mid.x, origin.y, mid.z - 2.5), mid);
+                }
+            });
+        }
+        if (f == 66) {
+            server.execute(() -> {
+                ServerPlayer sp = sp(server);
+                say((sp.getVehicle() instanceof Zipline.Rider ? "PASS" : "FAIL") + " the unloaded crossbow used on the rope from the ground grabs it");
+            });
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        }
+        if (f == 72) {
+            Screenshot.grab(mc.gameDirectory, "zipshot-flow-grabbed.png", mc.getMainRenderTarget(), 1, msg -> { });
+            server.execute(() -> {
+                ServerPlayer sp = sp(server);
+                if (sp.getVehicle() instanceof Zipline.Rider rider) {
+                    rider.letGo((ServerLevel) sp.level(), false);
+                }
+            });
+        }
+        if (f == 100 && flowRope != null) {
+            // a player in the air with their hands just under the rope catches it (as at the top of a jump)
+            server.execute(() -> {
+                ServerPlayer sp = sp(server);
+                Vec3 at = flowRope.point(0.4).subtract(0, Zipline.HANG + 0.6, 0);
+                sp.teleportTo(at.x, at.y, at.z);
+                sp.setDeltaMovement(0, 0.1, 0);
+                sp.setShiftKeyDown(false);
+            });
+        }
+        if (f == 104) {
+            server.execute(() -> {
+                ServerPlayer sp = sp(server);
+                say((sp.getVehicle() instanceof Zipline.Rider ? "PASS" : "FAIL") + " a player in the air under the rope catches it");
+                if (sp.getVehicle() instanceof Zipline.Rider rider) {
+                    rider.letGo((ServerLevel) sp.level(), false);
+                }
+            });
+        }
+        if (f == 130) {
+            server.execute(() -> {
+                ServerPlayer sp = sp(server);
+                Vec3 mid = origin.add(0, 1.5, -10);
+                useAt(sp, origin.add(0, 0, -7.5), mid);
+            });
+        }
+        if (f == 136) {
+            server.execute(() -> {
+                ServerPlayer sp = sp(server);
+                say((!(sp.getVehicle() instanceof Zipline.Rider) ? "PASS" : "FAIL") + " a rope 1.5 blocks up is refused (too low to hang from)");
+                say("DONE failed=" + failed);
+            });
+        }
+        if (f == 145) {
+            mc.stop();
+            ticks = -100000;
         }
     }
 

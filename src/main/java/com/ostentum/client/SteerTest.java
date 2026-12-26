@@ -218,7 +218,7 @@ public final class SteerTest {
     // ------------------------------------------------------------------------------------------------------ the script
     private static void build() {
         server("build the arena", SteerTest::arena);
-        // the Curios checks a FakePlayer cannot run (no slots), on this real player; they print OSTENTUM TEST lines
+        // the Curios checks a FakePlayer cannot run (no slots), on this real player; they print OSTENTUM SELFTEST lines
         server("mounts, hooks, wings and summons in use", server -> com.ostentum.SelfTest.curios(server.getPlayerList().getPlayers().get(0)));
         // a horse is steered by vanilla: Fundamentum must not mark it, and the rider must control it
         mount("horse", 0.5, 0, 1.5, 0);

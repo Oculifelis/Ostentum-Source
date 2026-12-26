@@ -38,7 +38,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Engineer's Crossbow (netherite upgrade of a crossbow). Sneak + use while unloaded switches its mode.
  * <ul>
- *   <li>Combat: a {@link #MAGAZINE}-bolt magazine with a slow load; each use fires one bolt.</li>
+ *   <li>Combat: a {@link #MAGAZINE}-bolt magazine with a slow load; each use fires one bolt. Besides arrows it loads
+ *   the Rope, Spark and Frost Bolts ({@link CrossbowBolts}), which no other bow or crossbow takes.</li>
  *   <li>Rope (1.9.4): each load is one anchor bolt. The first bolt that lands in a block sets the first anchor, the
  *   second strings a {@link Zipline} between the two (at most {@link Zipline#MAX_LENGTH} blocks; a longer one makes
  *   the second the new first anchor). Holding the crossbow, jump up to a rope to catch it and ride it.</li>
@@ -64,9 +65,15 @@ public final class EngineersCrossbow {
     static final int RECATCH = 10;
     /** How far from the hands a rope can be caught. */
     static final double REACH = 1.3;
+    /** How far off a rope the unloaded rope-mode crossbow grabs it when used while aiming at it (1.9.10). */
+    static final double GRAB = 6.0;
     static final String ROPE_TAG = "ostentum_rope:";
 
     private static final Map<UUID, Long> DROPPED = new ConcurrentHashMap<>();
+
+    static void clearState() {
+        DROPPED.clear();
+    }
 
     static void init() {
         NeoForge.EVENT_BUS.addListener(EngineersCrossbow::landed);
@@ -86,6 +93,24 @@ public final class EngineersCrossbow {
     public static final class Crossbow extends WeaponCrossbow {
         Crossbow(Properties properties) {
             super(properties);
+        }
+
+        /** Arrows and the three special bolts ({@link CrossbowBolts}); a firework only from the hand, as vanilla. */
+        @Override
+        public java.util.function.Predicate<ItemStack> getAllSupportedProjectiles() {
+            return ARROW_ONLY.or(CrossbowBolts.BOLTS);
+        }
+
+        @Override
+        public java.util.function.Predicate<ItemStack> getSupportedHeldProjectiles() {
+            return ARROW_OR_FIREWORK.or(CrossbowBolts.BOLTS);
+        }
+
+        @Override
+        protected Projectile createProjectile(Level level, LivingEntity shooter, ItemStack heldItem, ItemStack projectile, boolean isCrit) {
+            Projectile shot = super.createProjectile(level, shooter, heldItem, projectile, isCrit);
+            CrossbowBolts.tag(shot, projectile);
+            return shot;
         }
 
         @Override
@@ -112,6 +137,15 @@ public final class EngineersCrossbow {
                 level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 0.6F, 1.6F);
                 return InteractionResult.SUCCESS;
             }
+            if (charged.isEmpty() && ropeMode(stack) && !player.isPassenger()) {
+                Zipline.Catch aimed = Zipline.aimed(level, player, GRAB);
+                if (aimed != null) {
+                    if (level instanceof ServerLevel server) {
+                        grab(server, player, aimed);
+                    }
+                    return InteractionResult.SUCCESS;
+                }
+            }
             if (charged.isEmpty()) {
                 return super.use(level, player, hand);
             }
@@ -119,15 +153,15 @@ public final class EngineersCrossbow {
                 List<ItemStack> bolts = new ArrayList<>(charged.itemCopies());
                 ItemStack first = bolts.remove(0);
                 stack.set(DataComponents.CHARGED_PROJECTILES, bolts.isEmpty() ? ChargedProjectiles.EMPTY : ChargedProjectiles.ofNonEmpty(bolts));
-                fire(server, player, hand, stack, List.of(first), 3.15F, new float[] {0.0F});
                 player.getCooldowns().addCooldown(stack, 6);
+                fire(server, player, hand, stack, List.of(first), first.is(net.minecraft.world.item.Items.FIREWORK_ROCKET) ? 1.6F : 3.15F, new float[] {0.0F});
             }
             return InteractionResult.CONSUME;
         }
 
         @Override
-        void shotFired(ServerLevel level, LivingEntity shooter, Projectile shot, int index) {
-            if (shot instanceof AbstractArrow arrow && ropeMode(shooter.getMainHandItem().is(this) ? shooter.getMainHandItem() : shooter.getOffhandItem())) {
+        void shotFired(ServerLevel level, LivingEntity shooter, ItemStack crossbow, Projectile shot, int index) {
+            if (shot instanceof AbstractArrow arrow && ropeMode(crossbow)) {
                 arrow.addTag(ROPE_TAG + shooter.getUUID());
             }
         }
@@ -219,7 +253,7 @@ public final class EngineersCrossbow {
             return null;
         }
         List<Zipline> mine = new ArrayList<>(level.getEntities(ZIPLINE.get(), z -> z.isAlive() && owner.equals(z.owner())));
-        mine.sort(Comparator.comparingInt(z -> -z.tickCount));
+        mine.sort(Comparator.comparingInt(z -> -z.age()));
         for (int i = 0; i < mine.size() - MAX_ROPES; i++) {
             mine.get(i).snap(level, false);
         }
@@ -245,8 +279,24 @@ public final class EngineersCrossbow {
         Vec3 hands = player.position().add(0, Zipline.HANG, 0);
         Zipline.Catch c = Zipline.reach(level, hands, REACH);
         if (c != null) {
-            Zipline.attach(level, player, c.line(), c.t());
+            grab(level, player, c);
         }
+    }
+
+    /**
+     * {@code player} takes hold of the rope at {@code c}, if there is room to hang under it; a rope strung lower than
+     * {@link Zipline#HANG} blocks above the ground would put their feet in it, so they are told instead (1.9.10: before,
+     * they were seated with their feet in the ground and the rider could not move).
+     */
+    static boolean grab(ServerLevel level, Player player, Zipline.Catch c) {
+        if (!Zipline.room(player, c)) {
+            if (player instanceof ServerPlayer sp) {
+                sp.sendOverlayMessage(Component.translatable("item.ostentum.engineers_crossbow.too_low"));
+            }
+            dropped(player, level.getGameTime());
+            return false;
+        }
+        return Zipline.attach(level, player, c.line(), c.t()) != null;
     }
 
     /** A rider who logs out lets go first, so the seat is never saved with them. */
@@ -254,6 +304,7 @@ public final class EngineersCrossbow {
         if (event.getEntity().getVehicle() instanceof Zipline.Rider rider && rider.level() instanceof ServerLevel level) {
             rider.letGo(level, false);
         }
+        DROPPED.remove(event.getEntity().getUUID());
     }
 
     private EngineersCrossbow() {}

@@ -1,0 +1,9 @@
+{
+  "item": "ostentum:slime_gauntlets",
+  "combo_length": 3,
+  "combo_window": 20,
+  "finisher": {
+    "damage_multiplier": 1.2,
+    "knockback": 0.2
+  }
+}

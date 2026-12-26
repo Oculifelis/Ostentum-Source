@@ -1,0 +1,10 @@
+{
+  "item": "ostentum:slimarang",
+  "returns": {
+    "range": 48,
+    "bounces": 5,
+    "bounce_speedup": 1.15
+  },
+  "pierce": -1,
+  "damage": 3
+}

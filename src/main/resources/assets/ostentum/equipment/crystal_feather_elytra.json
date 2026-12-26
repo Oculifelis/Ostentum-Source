@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "wings": [
+      {
+        "texture": "ostentum:crystal_feather_elytra",
+        "use_player_texture": false
+      }
+    ]
+  }
+}

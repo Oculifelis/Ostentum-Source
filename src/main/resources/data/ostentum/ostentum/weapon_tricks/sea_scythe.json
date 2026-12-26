@@ -1,0 +1,8 @@
+{
+  "item": "ostentum:sea_scythe",
+  "soak_ticks": 200,
+  "slow_amplifier": 0,
+  "impaling_per_level": 2.5,
+  "wave_knockback": 1.0,
+  "wave_lift": 0.3
+}

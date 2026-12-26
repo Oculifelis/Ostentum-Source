@@ -45,7 +45,7 @@ public class BiteBat extends Bat {
         this.zza = 0.5F;
         if (this.biteCooldown > 0) {
             this.biteCooldown--;
-        } else if (target != null && this.getBoundingBox().inflate(0.3).intersects(target.getBoundingBox())) {
+        } else if (target != null && target.isAlive() && this.getBoundingBox().inflate(0.3).intersects(target.getBoundingBox())) {
             this.doHurtTarget(level, target);
             this.biteCooldown = 20;
         }

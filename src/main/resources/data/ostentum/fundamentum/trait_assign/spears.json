@@ -1,0 +1,9 @@
+{
+  "items": [
+    "ostentum:weathervane_spear",
+    "ostentum:pathfinders_glaive"
+  ],
+  "traits": {
+    "fundamentum:mounted_charge": 1
+  }
+}

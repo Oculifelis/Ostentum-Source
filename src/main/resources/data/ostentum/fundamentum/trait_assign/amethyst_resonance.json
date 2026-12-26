@@ -1,0 +1,9 @@
+{
+  "items": [
+    "ostentum:amethyst_scythe",
+    "ostentum:amethyst_whip"
+  ],
+  "traits": {
+    "ostentum:resonance": 1
+  }
+}

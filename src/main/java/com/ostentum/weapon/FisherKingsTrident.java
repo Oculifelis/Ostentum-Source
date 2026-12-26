@@ -59,10 +59,16 @@ public final class FisherKingsTrident {
     /** One roll of the fishing table at {@code at}, thrown toward {@code owner}; returns the catch. */
     public static List<ItemStack> fish(ServerLevel level, Entity at, ItemStack tool, LivingEntity owner) {
         int luck = EnchantmentHelper.getFishingLuckBonus(level, tool, owner);
+        var hook = new net.minecraft.world.entity.projectile.FishingHook(net.minecraft.world.entity.EntityType.FISHING_BOBBER, level) {
+            @Override public boolean isOpenWaterFishing() {
+                return ((com.ostentum.mixin.FishingHookAccess) (Object) this).ostentum$openWater(blockPosition());
+            }
+        };
+        hook.setPos(at.position());
         LootParams params = new LootParams.Builder(level)
             .withParameter(LootContextParams.ORIGIN, at.position())
             .withParameter(LootContextParams.TOOL, tool)
-            .withParameter(LootContextParams.THIS_ENTITY, at)
+            .withParameter(LootContextParams.THIS_ENTITY, hook)
             .withParameter(LootContextParams.ATTACKING_ENTITY, owner)
             .withLuck(luck + (owner instanceof net.minecraft.world.entity.player.Player p ? p.getLuck() : 0))
             .create(LootContextParamSets.FISHING);

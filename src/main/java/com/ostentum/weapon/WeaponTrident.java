@@ -90,6 +90,22 @@ public abstract class WeaponTrident {
         /** The inventory slot its thrower threw it from ({@link ReturnSlot}); picked up or returning, it goes back there. */
         int origin = ReturnSlot.NONE;
 
+        @Override
+        public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput tag) {
+            super.addAdditionalSaveData(tag);
+            tag.putInt("origin", origin);
+            tag.putBoolean("landed", landed);
+            tag.putBoolean("wet", wet);
+        }
+
+        @Override
+        public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput tag) {
+            super.readAdditionalSaveData(tag);
+            origin = tag.getIntOr("origin", ReturnSlot.NONE);
+            landed = tag.getBooleanOr("landed", isInGround());
+            wet = tag.getBooleanOr("wet", isInGround());
+        }
+
         Thrown(EntityType<? extends Thrown> type, Level level) {
             super(type, level);
         }

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#fundamentum:boomerangs",
+    "ostentum:frostbite_hatchet",
+    "ostentum:fisher_kings_trident",
+    "ostentum:coral_trident",
+    "ostentum:abyssal_trident"
+  ]
+}

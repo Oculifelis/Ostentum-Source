@@ -52,16 +52,12 @@ public final class WhipShot {
      * vine whip coiled at rest, Fieldframe's electric whips without white sparks, and one whip of each other mod.
      */
     private static final List<Shot> SHOTS = List.of(
+        new Shot("willow-front", "ostentum:willow_whip", CameraType.THIRD_PERSON_FRONT, false),
+        new Shot("willow-1st", "ostentum:willow_whip", CameraType.FIRST_PERSON, false),
+        new Shot("wisteria-front", "ostentum:wisteria_whip", CameraType.THIRD_PERSON_FRONT, false),
+        new Shot("wisteria-1st", "ostentum:wisteria_whip", CameraType.FIRST_PERSON, false),
         new Shot("vine-front", "ostentum:vine_whip", CameraType.THIRD_PERSON_FRONT, false),
-        new Shot("vine-1st", "ostentum:vine_whip", CameraType.FIRST_PERSON, false),
-        new Shot("thunderstorm-front", "ostentum:thunderstorm_whip", CameraType.THIRD_PERSON_FRONT, false),
-        new Shot("am-pampinus-front", "arsmoriendi:pampinus_sponsae", CameraType.THIRD_PERSON_FRONT, false),
-        new Shot("am-pampinus-1st", "arsmoriendi:pampinus_sponsae", CameraType.FIRST_PERSON, false),
-        new Shot("ff-arc-front", "fieldframe:arc_whip", CameraType.THIRD_PERSON_FRONT, false),
-        new Shot("ff-tesla-1st", "fieldframe:tesla_whip", CameraType.FIRST_PERSON, false),
-        new Shot("av-elemental-front", "arcanavaria:elemental_whip", CameraType.THIRD_PERSON_FRONT, false),
-        new Shot("flora-moonwisp-front", "floraferox:moonwisp_whip", CameraType.THIRD_PERSON_FRONT, false),
-        new Shot("ur-crimlash-front", "ultimaratio:crimlash", CameraType.THIRD_PERSON_FRONT, false));
+        new Shot("silk-front", "ostentum:silk_whip", CameraType.THIRD_PERSON_FRONT, false));
 
     private static boolean started;
     private static boolean hidden;
@@ -86,6 +82,7 @@ public final class WhipShot {
             hidden = true;
             GLFW.glfwSetWindowPos(mc.getWindow().handle(), -4000, -4000);
         }
+        mc.mouseHandler.releaseMouse();                     // never lock the cursor to this hidden window
         if (mc.level == null || mc.player == null) {
             if (!started && mc.screen instanceof TitleScreen) {
                 started = true;

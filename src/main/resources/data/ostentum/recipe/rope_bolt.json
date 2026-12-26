@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AAA",
+    "AXA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:arrow",
+    "X": "minecraft:lead"
+  },
+  "result": {
+    "id": "ostentum:rope_bolt",
+    "count": 8
+  }
+}

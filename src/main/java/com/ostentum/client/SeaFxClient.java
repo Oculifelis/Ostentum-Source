@@ -19,6 +19,7 @@ public final class SeaFxClient {
             return;
         }
         for (Player p : mc.level.players()) {
+            if (p.isInvisible() || p.isSpectator()) continue;
             if (p.distanceToSqr(mc.gameRenderer.getMainCamera().position()) > 48 * 48) {
                 continue;
             }

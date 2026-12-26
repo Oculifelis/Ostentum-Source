@@ -1,0 +1,14 @@
+{
+  "colour": "#B38EF3",
+  "tiers": [
+    [
+      {
+        "type": "run_function",
+        "function": "ostentum:trait/resonance",
+        "conditions": {
+          "type": "crit"
+        }
+      }
+    ]
+  ]
+}

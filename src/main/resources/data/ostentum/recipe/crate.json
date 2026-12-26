@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PSP",
+    "S S",
+    "PSP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "ostentum:crate",
+    "count": 1
+  }
+}

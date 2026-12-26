@@ -25,7 +25,7 @@ repositories {
     }
     maven {
         name = 'Fundamentum (the shared core mod, local repo)'
-        url = 'repo'
+        url = uri(providers.gradleProperty('fundamentum_repo').getOrElse('repo'))
         content { includeGroup 'com.fundamentum' }
     }
     maven {
@@ -38,17 +38,29 @@ repositories {
         url = 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
     }
+    maven {
+        name = 'CurseMaven (Slowlight, a required dependency, for dev runs)'
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
 }
 
 // Ostentum shows off Fundamentum: mounts, summons, hooks, wings, moons and night events are Fundamentum's systems,
 // filled in with vanilla-themed data. Curios is Fundamentum's required dependency, so dev runs load it too.
 dependencies {
+    // Slowlight is required: its mosaic glasses are the elytra look templates (0.9.1 release jar)
+    localRuntime "curse.maven:slowlight-1786927:9553835"
     implementation "com.fundamentum:fundamentum-neoforge:${fundamentum_version}"
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
     localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     // JEI is optional: compiled against its API only (the rekindling category in compat/jei)
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    // -Pwiththaum: dev runs load Thaumaturge, so the server self-test checks the aspect data map
+    if (project.hasProperty('withthaum')) {
+        localRuntime files(project.findProperty('thaumjar'),
+            project.findProperty('lithojar'))
+    }
     // -Pcompatserver: the dedicated-server sweep loads every optional compat (JEI's full jar and Jade)
     if (project.hasProperty('compatserver')) {
         localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
@@ -82,6 +94,8 @@ neoForge {
             // dev only, -Pwhipshot: WhipShot screenshots each whip at rest and mid-swing, then closes
             if (project.hasProperty('whipshot')) {
                 systemProperty 'ostentum.whipshot', 'true'
+                // the Willow and Wisteria Whips register without their mods, for the shots only
+                systemProperty 'ostentum.compatwhips', 'true'
             }
             // dev only, -Pweaponshot: WeaponShot screenshots the 1.9.0 weapons held, worn and thrown, then closes
             if (project.hasProperty('weaponshot')) {
@@ -112,6 +126,11 @@ neoForge {
             // dev only, -Pzipshot: ZipShot films zipline rides (down, up, flat) and shoots the crossbow HUD at GUI scale 2-4, then closes
             if (project.hasProperty('zipshot')) {
                 systemProperty 'ostentum.zipshot', 'true'
+            }
+            // dev only, -Pzipflow: ZipShot plays rope mode as a player does (two bolts string a rope, grab it, catch it, a low rope refused)
+            if (project.hasProperty('zipflow')) {
+                systemProperty 'ostentum.zipshot', 'true'
+                systemProperty 'ostentum.zipshot.flow', 'true'
             }
             // dev only, -Pziphud: ZipShot skips the rides and shoots only the crossbow HUD
             if (project.hasProperty('ziphud')) {
@@ -188,4 +207,18 @@ tasks.named('processResources') {
 // The licence texts and the credits ship in the jar.
 tasks.named('jar', Jar) {
     from(rootProject.file('..')) { include 'LICENSE', 'COPYING', 'CREDITS.md' }
+}
+
+// Release jar name, the same format for every mod and MC version: <modid>-<mc>-<version>.jar
+afterEvaluate {
+    def releaseVersion = project.version.toString().replaceFirst(/\+(?:mc)?\d+(?:\.\d+)*/, '').replaceFirst(/-(?:neoforge|forge|fabric)$/, '')
+    def releaseJar = ['remapJar', 'reobfJar', 'jar'].collect { tasks.findByName(it) }.find { it instanceof AbstractArchiveTask }
+    if (releaseJar != null) releaseJar.archiveFileName.set("${project.mod_id}-${project.minecraft_version}-${releaseVersion}.jar")
+}
+
+// Screenshot and steering fixtures run from the development classpath.
+tasks.named('jar', Jar) {
+    ['DevShot', 'MusicTest', 'NowPlayingShot', 'ShaderShot', 'SteerTest', 'ThrowShot', 'TooltipShot', 'VeilShot', 'WeaponShot', 'WhipShot', 'ZipShot'].each { name ->
+        exclude "com/ostentum/client/${name}.class", "com/ostentum/client/${name}\$*.class"
+    }
 }

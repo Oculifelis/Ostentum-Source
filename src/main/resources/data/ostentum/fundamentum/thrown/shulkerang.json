@@ -1,0 +1,10 @@
+{
+  "item": "ostentum:shulkerang",
+  "returns": {
+    "range": 20,
+    "seek": 12,
+    "seek_turn": 0.2
+  },
+  "pierce": 0,
+  "damage": 5
+}

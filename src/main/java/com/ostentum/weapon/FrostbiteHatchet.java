@@ -34,7 +34,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
  * Frostbite Hatchet (diamond + blue ice): a diamond axe that use throws as a returning boomerang. Still water under its
- * path freezes to frosted ice (which melts again, as Frost Walker's does), and mobs it hits start freezing as in powder
+ * path freezes to frosted ice that melts back to water over time, in any light ({@link FrostbiteIce}), and mobs it hits start freezing as in powder
  * snow. It flies out for {@link #OUT} ticks or until it hits a block, then turns home through anything in its way.
  */
 public final class FrostbiteHatchet {
@@ -212,7 +212,7 @@ public final class FrostbiteHatchet {
         }
     }
 
-    /** Still water just under the hatchet (up to 3 blocks down, 3x3) freezes to frosted ice. */
+    /** Still water just under the hatchet (up to 3 blocks down, 3x3) freezes to {@link FrostbiteIce}, which thaws back to water. */
     static void freezeWater(ServerLevel level, BlockPos at) {
         for (int down = 0; down <= 3; down++) {
             for (int dx = -1; dx <= 1; dx++) {
@@ -220,8 +220,8 @@ public final class FrostbiteHatchet {
                     BlockPos pos = at.offset(dx, -down, dz);
                     if (level.getFluidState(pos).is(Fluids.WATER) && level.getBlockState(pos).is(Blocks.WATER)
                         && level.getBlockState(pos.above()).isAir()) {
-                        level.setBlockAndUpdate(pos, Blocks.FROSTED_ICE.defaultBlockState());
-                        level.scheduleTick(pos, Blocks.FROSTED_ICE, Mth.nextInt(level.getRandom(), 60, 120));
+                        level.setBlockAndUpdate(pos, FrostbiteIce.ICE.get().defaultBlockState());
+                        level.scheduleTick(pos, FrostbiteIce.ICE.get(), FrostbiteIce.hold(level.getRandom()));
                     }
                 }
             }

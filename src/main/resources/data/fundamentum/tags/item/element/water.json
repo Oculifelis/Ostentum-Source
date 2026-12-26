@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "minecraft:trident"
+    "minecraft:trident",
+    "ostentum:sea_scythe",
+    "ostentum:untamed_sea_whip",
+    "ostentum:fisher_kings_trident",
+    "ostentum:coral_trident",
+    "ostentum:abyssal_trident",
+    "ostentum:prismarine_throwing_knives"
   ]
 }

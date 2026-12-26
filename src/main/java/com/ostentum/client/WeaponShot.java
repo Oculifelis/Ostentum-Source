@@ -83,6 +83,7 @@ public final class WeaponShot {
         new Shot("hatchet", "ostentum:frostbite_hatchet"),
         new Shot("bloom", "ostentum:bloom_bow"),
         new Shot("voidstring", "ostentum:voidstring_bow"),
+        new Shot("voidstring-fx", "ostentum:voidstring_bow", CameraType.THIRD_PERSON_FRONT, p -> voidShots(p)),
         new Shot("engineers", "ostentum:engineers_crossbow"),
         new Shot("bastion", "ostentum:bastion_crossbow"),
         new Shot("fisher-king", "ostentum:fisher_kings_trident"),
@@ -91,6 +92,10 @@ public final class WeaponShot {
         new Shot("quake", "ostentum:quake_hammer"),
         new Shot("delver", "ostentum:delvers_pick"),
         new Shot("chime", "ostentum:recall_chime"),
+        new Shot("chime-side", "ostentum:recall_chime", CameraType.THIRD_PERSON_FRONT, p -> {}, false, false, -90.0F),
+        new Shot("chime-1st", "ostentum:recall_chime", CameraType.FIRST_PERSON, p -> {}),
+        new Shot("chime-ring-1st", "ostentum:recall_chime", CameraType.FIRST_PERSON, p -> {}),
+        new Shot("chime-ring-side", "ostentum:recall_chime", CameraType.THIRD_PERSON_FRONT, p -> {}, false, false, -90.0F),
         new Shot("veil-front", "minecraft:air", CameraType.THIRD_PERSON_FRONT, p -> veil(p, true)),
         new Shot("veil-back", "minecraft:air", CameraType.THIRD_PERSON_BACK, p -> veil(p, true)),
         new Shot("veil-sneak-back", "minecraft:air", CameraType.THIRD_PERSON_BACK, p -> p.setShiftKeyDown(true)),
@@ -135,6 +140,30 @@ public final class WeaponShot {
     }
 
     /** The three tridents thrown ahead of the player, side by side, so their entity renderers show. */
+    /**
+     * 1.9.10 Voidstring look: one shot drifts slowly across in front of the player trailing its pearl particles, a second
+     * drops into the ground beside them for the landing burst. Both carry the bow's own tag, so the bow's own code draws them.
+     */
+    private static void voidShots(ServerPlayer p) {
+        net.minecraft.server.level.ServerLevel level = p.level();
+        net.minecraft.world.entity.projectile.arrow.Arrow across = net.minecraft.world.entity.EntityType.ARROW.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        net.minecraft.world.entity.projectile.arrow.Arrow down = net.minecraft.world.entity.EntityType.ARROW.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        if (across == null || down == null) {
+            say("FAIL voidstring arrows not made");
+            return;
+        }
+        across.setPos(p.getX() - 4, p.getY() + 1.3, p.getZ() + 1.6);
+        across.setDeltaMovement(0.25, 0, 0);
+        across.setNoGravity(true);
+        down.setPos(p.getX() + 1.6, p.getY() + 2.5, p.getZ() + 2.2);
+        down.setDeltaMovement(0, -0.5, 0);
+        for (net.minecraft.world.entity.projectile.arrow.Arrow a : List.of(across, down)) {
+            a.addTag("ostentum_void");
+            a.pickup = net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup.DISALLOWED;
+            level.addFreshEntity(a);
+        }
+    }
+
     private static void throwAll(ServerPlayer p) {
         String[] names = {"fisher_kings_trident", "coral_trident", "abyssal_trident"};
         for (int i = 0; i < names.length; i++) {
@@ -219,6 +248,19 @@ public final class WeaponShot {
             mc.player.setXRot(10.0F);
             mc.options.keyUse.setDown(shot.block);
             next(2);
+        } else if (step == 2 && shot.label.startsWith("chime-ring") && ticks >= 20) {
+            // rings the chime once (a use marks it in this fresh world) and grabs the bell mid-swing
+            if (shot.turn != 0.0F) {
+                turn(mc, shot.turn);
+            }
+            if (ticks == 20) {
+                mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
+            } else if (ticks == 23 || ticks == 25 || ticks == 27) {
+                grab(mc, shot.label + "-" + (ticks - 20));
+            } else if (ticks == 28) {
+                index++;
+                next(1);
+            }
         } else if (step == 2 && shot.turn != 0.0F && ticks < 30) {
             turn(mc, shot.turn);
         } else if (step == 2 && ticks == (shot.label.equals("tridents-thrown") ? 6 : 30)) {

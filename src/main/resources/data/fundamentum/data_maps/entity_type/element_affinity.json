@@ -1,0 +1,22 @@
+{
+  "values": {
+    "ostentum:dragonling": {
+      "resist": {
+        "#fundamentum:element/fire": 0.5,
+        "#fundamentum:element/ice": -0.5
+      }
+    },
+    "ostentum:sky_dolphin": {
+      "resist": {
+        "#fundamentum:element/electric": -0.5,
+        "#fundamentum:element/water": 0.5
+      }
+    },
+    "ostentum:bite_bat": {
+      "resist": {
+        "#fundamentum:element/shadow": 0.5,
+        "#fundamentum:element/holy": -0.5
+      }
+    }
+  }
+}

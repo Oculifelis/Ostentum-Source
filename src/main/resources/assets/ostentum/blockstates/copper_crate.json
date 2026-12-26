@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "down=false,east=false,north=false,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/solo"
+    },
+    "down=false,east=false,north=true,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/n"
+    },
+    "down=false,east=false,north=false,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/s"
+    },
+    "down=false,east=false,north=true,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/ns"
+    },
+    "down=false,east=true,north=false,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/e"
+    },
+    "down=false,east=true,north=true,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/ne"
+    },
+    "down=false,east=true,north=false,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/se"
+    },
+    "down=false,east=true,north=true,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/nse"
+    },
+    "down=false,east=false,north=false,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/w"
+    },
+    "down=false,east=false,north=true,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/nw"
+    },
+    "down=false,east=false,north=false,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/sw"
+    },
+    "down=false,east=false,north=true,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/nsw"
+    },
+    "down=false,east=true,north=false,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/ew"
+    },
+    "down=false,east=true,north=true,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/new"
+    },
+    "down=false,east=true,north=false,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/sew"
+    },
+    "down=false,east=true,north=true,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/nsew"
+    },
+    "down=false,east=false,north=false,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/u"
+    },
+    "down=false,east=false,north=true,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/nu"
+    },
+    "down=false,east=false,north=false,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/su"
+    },
+    "down=false,east=false,north=true,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/nsu"
+    },
+    "down=false,east=true,north=false,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/eu"
+    },
+    "down=false,east=true,north=true,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/neu"
+    },
+    "down=false,east=true,north=false,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/seu"
+    },
+    "down=false,east=true,north=true,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/nseu"
+    },
+    "down=false,east=false,north=false,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/wu"
+    },
+    "down=false,east=false,north=true,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/nwu"
+    },
+    "down=false,east=false,north=false,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/swu"
+    },
+    "down=false,east=false,north=true,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/nswu"
+    },
+    "down=false,east=true,north=false,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/ewu"
+    },
+    "down=false,east=true,north=true,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/newu"
+    },
+    "down=false,east=true,north=false,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/sewu"
+    },
+    "down=false,east=true,north=true,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/nsewu"
+    },
+    "down=true,east=false,north=false,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/d"
+    },
+    "down=true,east=false,north=true,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/nd"
+    },
+    "down=true,east=false,north=false,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/sd"
+    },
+    "down=true,east=false,north=true,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/nsd"
+    },
+    "down=true,east=true,north=false,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/ed"
+    },
+    "down=true,east=true,north=true,south=false,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/ned"
+    },
+    "down=true,east=true,north=false,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/sed"
+    },
+    "down=true,east=true,north=true,south=true,up=false,west=false": {
+      "model": "ostentum:block/crate/copper/nsed"
+    },
+    "down=true,east=false,north=false,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/wd"
+    },
+    "down=true,east=false,north=true,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/nwd"
+    },
+    "down=true,east=false,north=false,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/swd"
+    },
+    "down=true,east=false,north=true,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/nswd"
+    },
+    "down=true,east=true,north=false,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/ewd"
+    },
+    "down=true,east=true,north=true,south=false,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/newd"
+    },
+    "down=true,east=true,north=false,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/sewd"
+    },
+    "down=true,east=true,north=true,south=true,up=false,west=true": {
+      "model": "ostentum:block/crate/copper/nsewd"
+    },
+    "down=true,east=false,north=false,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/ud"
+    },
+    "down=true,east=false,north=true,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/nud"
+    },
+    "down=true,east=false,north=false,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/sud"
+    },
+    "down=true,east=false,north=true,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/nsud"
+    },
+    "down=true,east=true,north=false,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/eud"
+    },
+    "down=true,east=true,north=true,south=false,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/neud"
+    },
+    "down=true,east=true,north=false,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/seud"
+    },
+    "down=true,east=true,north=true,south=true,up=true,west=false": {
+      "model": "ostentum:block/crate/copper/nseud"
+    },
+    "down=true,east=false,north=false,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/wud"
+    },
+    "down=true,east=false,north=true,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/nwud"
+    },
+    "down=true,east=false,north=false,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/swud"
+    },
+    "down=true,east=false,north=true,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/nswud"
+    },
+    "down=true,east=true,north=false,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/ewud"
+    },
+    "down=true,east=true,north=true,south=false,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/newud"
+    },
+    "down=true,east=true,north=false,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/sewud"
+    },
+    "down=true,east=true,north=true,south=true,up=true,west=true": {
+      "model": "ostentum:block/crate/copper/nsewud"
+    }
+  }
+}

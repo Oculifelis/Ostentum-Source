@@ -1,0 +1,9 @@
+{
+  "items": [
+    "ostentum:duelists_saber"
+  ],
+  "traits": {
+    "fundamentum:backstab": 1,
+    "fundamentum:duelist": 1
+  }
+}

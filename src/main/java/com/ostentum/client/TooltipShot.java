@@ -44,6 +44,9 @@ public final class TooltipShot {
     private record Case(String item, boolean folds) {}
 
     private static final List<Case> CASES = List.of(
+        new Case("ostentum:bone_whistle", true),
+        new Case("ostentum:hive_charm", true),
+        new Case("ostentum:golem_heart", true),
         new Case("ostentum:blaze_whip", true),
         new Case("ostentum:netherite_hook", true),
         new Case("ostentum:duelists_saber", true),

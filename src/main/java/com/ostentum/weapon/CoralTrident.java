@@ -45,6 +45,10 @@ public final class CoralTrident {
 
     private static final List<Whirlpool> WHIRLPOOLS = new ArrayList<>();
 
+    static void clearState() {
+        WHIRLPOOLS.clear();
+    }
+
     static void init() {
         NeoForge.EVENT_BUS.addListener(CoralTrident::whirl);
     }
@@ -118,12 +122,7 @@ public final class CoralTrident {
                 continue;
             }
             BlockState copy = state;
-            if (!state.is(BlockTags.CORAL_BLOCKS)) {
-                // plants and fans need a block under them; set them on the floor beside
-                if (!level.getBlockState(next.below()).isFaceSturdy(level, next.below(), Direction.UP) || state.is(BlockTags.WALL_CORALS)) {
-                    continue;
-                }
-            }
+            if (!copy.canSurvive(level, next)) continue;
             if (copy.hasProperty(BlockStateProperties.WATERLOGGED)) {
                 copy = copy.setValue(BlockStateProperties.WATERLOGGED, true);
             }

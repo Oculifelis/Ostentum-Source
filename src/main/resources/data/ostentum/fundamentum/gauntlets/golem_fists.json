@@ -1,0 +1,11 @@
+{
+  "item": "ostentum:golem_fists",
+  "combo_length": 2,
+  "combo_window": 24,
+  "finisher": {
+    "damage_multiplier": 1.8,
+    "effect": "minecraft:slowness",
+    "effect_duration": 40,
+    "knockback": 0.3
+  }
+}

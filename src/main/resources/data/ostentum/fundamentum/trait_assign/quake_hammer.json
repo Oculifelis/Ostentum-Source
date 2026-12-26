@@ -1,0 +1,10 @@
+{
+  "items": [
+    "ostentum:quake_hammer"
+  ],
+  "traits": {
+    "fundamentum:concussive": 1,
+    "fundamentum:shield_breaker": 1,
+    "fundamentum:weight": 1
+  }
+}

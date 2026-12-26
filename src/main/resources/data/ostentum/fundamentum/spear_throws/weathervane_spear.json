@@ -1,0 +1,7 @@
+{
+  "item": "ostentum:weathervane_spear",
+  "damage": 8,
+  "velocity": 2.6,
+  "charge_ticks": 10,
+  "sneak": true
+}

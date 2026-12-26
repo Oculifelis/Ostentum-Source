@@ -1,0 +1,25 @@
+{
+  "arms": "staff",
+  "main": [
+    -60,
+    0,
+    0
+  ],
+  "cues": {
+    "ring": "recall_chime_ring"
+  },
+  "first_person": {
+    "arm": "grip",
+    "grip": [
+      -4,
+      9.3,
+      -1
+    ],
+    "angles": [
+      18,
+      30,
+      0
+    ],
+    "swing": false
+  }
+}

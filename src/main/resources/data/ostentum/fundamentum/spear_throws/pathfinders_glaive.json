@@ -1,0 +1,7 @@
+{
+  "item": "ostentum:pathfinders_glaive",
+  "damage": 7,
+  "velocity": 2.5,
+  "charge_ticks": 10,
+  "sneak": true
+}

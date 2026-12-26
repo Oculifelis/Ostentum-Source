@@ -1,0 +1,14 @@
+{
+  "name": "Amber Egg",
+  "category": "ostentum:summons",
+  "icon": "ostentum:amber_egg",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "ostentum:amber_egg",
+      "title": "Amber Egg",
+      "text": "Hatches an Amberback, a small sauropod pet. It trots after its player, sits down when left standing and naps when its player sleeps. It never fights and cannot be hurt.$(br2)Found only by brushing suspicious sand at desert pyramids and desert wells."
+    }
+  ]
+}

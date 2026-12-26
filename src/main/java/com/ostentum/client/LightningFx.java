@@ -33,6 +33,11 @@ public final class LightningFx {
     private static final List<Live> LIVE = new ArrayList<>();
     private static final RandomSource SEEDS = RandomSource.create();
 
+    @SubscribeEvent
+    public static void unload(net.neoforged.neoforge.event.level.LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ClientLevel) LIVE.clear();
+    }
+
     private LightningFx() {}
 
     /** A bolt from the server ({@link SpearArcs}). */
@@ -55,7 +60,7 @@ public final class LightningFx {
         double now = level.getGameTime() + pt;
         Vec3 cam = event.getLevelRenderState().cameraRenderState.pos;
         Bolts mesh = new Bolts(cam);
-        LIVE.removeIf(l -> now - l.start > Bolts.life(l.kind) || now < l.start - 40);
+        LIVE.removeIf(l -> now - l.start > Bolts.life(l.kind) || now < l.start);
         for (Live l : LIVE) {
             mesh.strike(l.from, l.to, l.kind, (float) (now - l.start), l.seed);
         }

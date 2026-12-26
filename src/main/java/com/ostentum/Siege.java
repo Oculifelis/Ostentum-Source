@@ -44,6 +44,10 @@ final class Siege implements NightEvents.Listener {
     private Siege() {}
 
     static void init() {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent event) -> {
+            STATE.clear();
+            DEFENDERS.clear();
+        });
         NightEvents.addListener(new Siege());
     }
 
@@ -101,7 +105,6 @@ final class Siege implements NightEvents.Listener {
         }
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
         mob.addTag(TAG);
-        mob.setPersistenceRequired();
         mob.setTarget(player);
         level.addFreshEntity(mob);
     }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "slowlight:magma_mosaic_glass",
+  "base": "minecraft:elytra",
+  "addition": "minecraft:amethyst_shard",
+  "result": {
+    "id": "minecraft:elytra",
+    "components": {
+      "minecraft:equippable": {
+        "slot": "chest",
+        "equip_sound": "minecraft:item.armor.equip_elytra",
+        "asset_id": "ostentum:shattered_mirror_elytra",
+        "damage_on_hurt": false
+      },
+      "minecraft:item_model": "ostentum:elytra_look/shattered_mirror_elytra"
+    }
+  }
+}

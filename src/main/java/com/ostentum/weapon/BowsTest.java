@@ -169,8 +169,10 @@ final class BowsTest {
         arrow.setOwner(skeleton);
         arrow.setDeltaMovement(0, 0, -1.5);
         level.addFreshEntity(arrow);
+        var impact = new net.neoforged.neoforge.event.entity.ProjectileImpactEvent(arrow, new net.minecraft.world.phys.EntityHitResult(player));
+        NeoForge.EVENT_BUS.post(impact);
         check.accept("perfect parry: a skeleton's arrow is cancelled and bounces back as the player's",
-            post(player, level.damageSources().arrow(arrow, skeleton), 4.0F, amount) && arrow.getDeltaMovement().z > 0 && arrow.getOwner() == player);
+            impact.isCanceled() && arrow.getDeltaMovement().z > 0 && arrow.getOwner() == player);
         FakePlayer duelist = other(level, "Duelist");
         duelist.snapTo(base.x, base.y, base.z + 1.5, 180.0F, 0.0F);
         duelist.removeAllEffects();
@@ -257,6 +259,42 @@ final class BowsTest {
         }
         check.accept("a FakePlayer is not seated by attach (it never rides; the rest hangs a zombie)", Zipline.attach(level, player, down, 0.2) == null
             && !player.isPassenger());
+        // 1.9.10: a rope too low to hang from is refused (before, the player was seated with their feet in the ground and
+        // could not move); one 2+ blocks up is taken, and the unloaded crossbow grabs a rope it is aimed at
+        for (int x = -6; x <= 6; x++) {
+            level.setBlock(BlockPos.containing(base.add(x, -4, 4)), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+        Zipline low = rope(level, player, base.add(-5, -1.5, 4), base.add(5, -1.5, 4));
+        Zipline high = rope(level, player, base.add(-5, 0.5, 3), base.add(5, 0.5, 3));
+        if (low != null && high != null) {
+            check.accept("a rope " + String.format("%.1f", low.point(0.5).y - (base.y - 3)) + " blocks above the ground is too low to hang from",
+                !Zipline.room(player, new Zipline.Catch(low, 0.5, 0)));
+            check.accept("a rope " + String.format("%.1f", high.point(0.5).y - (base.y - 3)) + " blocks above the ground has room to hang from",
+                Zipline.room(player, new Zipline.Catch(high, 0.5, 0)));
+            low.discard();
+            high.discard();
+        } else {
+            check.accept("the low and high test ropes are strung", false);
+        }
+        Vec3 was = player.position();
+        float yaw = player.getYRot();
+        float pitch = player.getXRot();
+        Vec3 eye = down.point(0.5).add(0, 0, -4);
+        player.setPos(eye.x, eye.y - player.getEyeHeight(), eye.z);
+        player.setYRot(0.0F);
+        player.setXRot(0.0F);
+        if (level.getEntitiesOfClass(Zipline.class, down.getBoundingBox().inflate(1)).isEmpty()) {
+            skip.accept("aiming the unloaded crossbow at a rope 4 blocks off finds it", "entity searches see no entities in the test chunk (its entity sections are not loaded)");
+        } else {
+            Zipline.Catch aimed = Zipline.aimed(level, player, EngineersCrossbow.GRAB);
+            check.accept("aiming the unloaded crossbow at a rope 4 blocks off finds it" + (aimed == null ? "" : " (t " + String.format("%.2f", aimed.t()) + ")"),
+                aimed != null && aimed.line() == down && Math.abs(aimed.t() - 0.5) < 0.1);
+            player.setXRot(-60.0F);
+            check.accept("aiming well above it finds nothing", Zipline.aimed(level, player, EngineersCrossbow.GRAB) == null);
+        }
+        player.setPos(was.x, was.y, was.z);
+        player.setYRot(yaw);
+        player.setXRot(pitch);
         skip.accept("logging out while riding lets go", "a FakePlayer cannot ride, so it cannot log out from a rope (EngineersCrossbow.loggedOut calls the same letGo)");
 
         Mob hanger = hanger(level, hands.subtract(0, Zipline.HANG, 0));

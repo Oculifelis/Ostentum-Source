@@ -2,6 +2,14 @@ package com.ostentum;
 
 import com.fundamentum.creature.CreatureTypes;
 import com.fundamentum.hook.Hooks;
+import com.fundamentum.config.FConfig;
+import com.fundamentum.effect.Effects;
+import com.fundamentum.event.Events;
+import com.fundamentum.event.FEvents;
+import com.fundamentum.port.FId;
+import com.fundamentum.port.FVanilla;
+import com.fundamentum.shield.ShieldStats;
+import com.fundamentum.shield.Shields;
 import com.fundamentum.moon.Moon;
 import com.fundamentum.moon.Moons;
 import com.fundamentum.moon.NightEvents;
@@ -46,7 +54,7 @@ import top.theillusivec4.curios.api.CuriosApi;
 
 /**
  * Dev-only quick test, run by the dev server when -Dostentum.selftest=true (see build.gradle). Prints one
- * "OSTENTUM TEST" line per check, then stops the server. Never runs in a player's game.
+ * "OSTENTUM SELFTEST" line per check, then stops the server. Never runs in a player's game.
  */
 public final class SelfTest {
     private SelfTest() {}
@@ -92,11 +100,21 @@ public final class SelfTest {
         }
         return new double[] {damage, speed};
     }
+    /** The guide pages ship as Fundamentum guide files: they all parse, and every item they name exists. */
     private static void check(String what, boolean ok) {
         if (!ok) {
             failed++;
         }
-        System.out.println("OSTENTUM TEST " + (ok ? "PASS " : "FAIL ") + what);
+        System.out.println("OSTENTUM SELFTEST " + (ok ? "PASS " : "FAIL ") + what);
+    }
+
+    /** A check that needs the ostentum_test world pack (the dev self-test world has it); skipped in a world without it. */
+    private static void packCheck(MinecraftServer server, String what, boolean ok) {
+        if (server.getPackRepository().getSelectedIds().contains("file/ostentum_test")) {
+            check(what, ok);
+        } else {
+            skip(what, "the ostentum_test world pack is not loaded");
+        }
     }
 
     private static int skipped;
@@ -104,7 +122,7 @@ public final class SelfTest {
     /** A check this headless test cannot make, with the reason; counted apart, so DONE stays honest. */
     private static void skip(String what, String why) {
         skipped++;
-        System.out.println("OSTENTUM TEST SKIP " + what + " (" + why + ")");
+        System.out.println("OSTENTUM SELFTEST SKIP " + what + " (" + why + ")");
     }
 
     /** Boss relics: the 3x3 places its frame and clears it, a frame breaks the relic, both bosses give one. */
@@ -136,6 +154,38 @@ public final class SelfTest {
 
         // the bosses are killed for real (vanilla death and loot path), not handed a hand-made event: a posted event
         // only proves the handler, not that the game ever calls it the way the check assumes
+        // crates: Better Storage style random slots, switched by "random_slots" in the pile data
+        BlockPos crateAt = centre.above(20);
+        net.minecraft.server.level.ServerLevel crateLevel = (net.minecraft.server.level.ServerLevel) level;
+        net.minecraft.world.level.block.Block wood = com.ostentum.crate.Crates.BLOCKS_BY_TIER.get("crate").get();
+        crateLevel.setBlock(crateAt, wood.defaultBlockState(), 3);
+        crateLevel.setBlock(crateAt.east(), wood.defaultBlockState(), 3);
+        com.ostentum.crate.CratePiles.Pile crates = com.ostentum.crate.CratePiles.pileAt(crateLevel, crateAt);
+        check("crates keep random slots by data", com.ostentum.crate.Crates.settings(wood).randomSlots());
+        if (crates != null) {
+            com.ostentum.crate.CratePiles.insert(crates, new ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 64));
+            com.ostentum.crate.CratePiles.insert(crates, new ItemStack(net.minecraft.world.item.Items.DIRT, 32));
+            java.util.Set<Integer> spots = new java.util.HashSet<>();
+            for (int n = 0; n < 8; n++) {
+                com.ostentum.crate.CratePiles.compact(crates);
+                for (int i = 0; i < crates.getContainerSize(); i++) {
+                    if (crates.getItem(i).is(net.minecraft.world.item.Items.COBBLESTONE)) {
+                        spots.add(i);
+                    }
+                }
+            }
+            int kept = 0;
+            for (int i = 0; i < crates.getContainerSize(); i++) {
+                kept += crates.getItem(i).getCount();
+            }
+            check("opening a pile scatters its stacks (" + spots.size() + " spots in 8 opens, " + kept + " of 96 kept, "
+                + crates.getContainerSize() + " slots)", spots.size() > 1 && kept == 96);
+        } else {
+            check("two crates make a pile", false);
+        }
+        crateLevel.removeBlock(crateAt.east(), false);
+        crateLevel.removeBlock(crateAt, false);
+
         BlockPos sky = centre.above(8);
         var wither = EntityType.WITHER.create(level, EntitySpawnReason.COMMAND);
         wither.snapTo(sky, 0, 0);
@@ -178,12 +228,471 @@ public final class SelfTest {
         dragon.discard();
     }
 
+    /** Crate piles (1.10.0): touching crates of one kind share one storage sized from data, and split when broken. */
+    private static void crates(ServerLevel level) {
+        int tiers = com.ostentum.crate.Crates.PILE_DATA.rawEntries().size();
+        check("crate pile data ships " + tiers + " tiers", tiers == 9);
+        Block wood = com.ostentum.crate.Crates.BLOCKS_BY_TIER.get("crate").get();
+        Block copper = com.ostentum.crate.Crates.BLOCKS_BY_TIER.get("copper_crate").get();
+        com.ostentum.crate.Crates.Settings ws = com.ostentum.crate.Crates.settings(wood);
+        com.ostentum.crate.Crates.Settings cs = com.ostentum.crate.Crates.settings(copper);
+        check("crate settings from data (wood " + ws.slotsPerCrate() + "/" + ws.maxCrates() + ", copper " + cs.slotsPerCrate() + ")",
+            ws.slotsPerCrate() == 18 && ws.maxCrates() == 125 && cs.slotsPerCrate() == 27 && !ws.key().equals(cs.key()));
+        BlockPos a = new BlockPos(24, 230, 24);
+        BlockPos b = a.east();
+        BlockPos c = b.east();
+        BlockPos d = c.east();
+        level.setBlock(a, wood.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(c, wood.defaultBlockState(), Block.UPDATE_ALL);
+        var pa = com.ostentum.crate.CratePiles.pileAt(level, a);
+        var pc = com.ostentum.crate.CratePiles.pileAt(level, c);
+        check("two crates apart are two piles", pa != null && pc != null && pa != pc);
+        level.setBlock(b, wood.defaultBlockState(), Block.UPDATE_ALL);
+        var joined = com.ostentum.crate.CratePiles.pileAt(level, b);
+        check("a crate between them joins all three (" + (joined == null ? "none" : joined.crates() + " crates, " + joined.capacity() + " slots") + ")",
+            joined != null && joined == com.ostentum.crate.CratePiles.pileAt(level, a) && joined == com.ostentum.crate.CratePiles.pileAt(level, c)
+                && joined.crates() == 3 && joined.capacity() == 54);
+        check("a joined crate shows the join on its side", level.getBlockState(b).getValue(com.ostentum.crate.CrateBlock.SIDES.get(net.minecraft.core.Direction.EAST)));
+        level.setBlock(d, copper.defaultBlockState(), Block.UPDATE_ALL);
+        var pd = com.ostentum.crate.CratePiles.pileAt(level, d);
+        check("a copper crate does not join wood crates", pd != null && pd != joined && pd.crates() == 1 && pd.capacity() == 27);
+        if (joined != null) {
+            ItemStack left = com.ostentum.crate.CratePiles.insert(joined, new ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 64));
+            check("the pile takes items", left.isEmpty() && !joined.isEmpty());
+            check("every crate of the pile shows the same storage", level.getBlockEntity(a) instanceof com.ostentum.crate.CrateBlockEntity ca
+                && level.getBlockEntity(c) instanceof com.ostentum.crate.CrateBlockEntity cc && !ca.isEmpty() && !cc.isEmpty());
+        }
+        level.setBlock(b, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        var na = com.ostentum.crate.CratePiles.pileAt(level, a);
+        var nc = com.ostentum.crate.CratePiles.pileAt(level, c);
+        check("breaking the middle crate splits the pile", na != null && nc != null && na != nc && na.crates() == 1 && nc.crates() == 1);
+        long cobble = 0;
+        for (var p : new com.ostentum.crate.CratePiles.Pile[] {na, nc}) {
+            if (p != null) {
+                for (int i = 0; i < p.getContainerSize(); i++) {
+                    if (p.getItem(i).is(net.minecraft.world.item.Items.COBBLESTONE)) {
+                        cobble += p.getItem(i).getCount();
+                    }
+                }
+            }
+        }
+        long dropped = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(b).inflate(3)).stream()
+            .filter(e -> e.getItem().is(net.minecraft.world.item.Items.COBBLESTONE)).mapToLong(e -> e.getItem().getCount()).sum();
+        check("no items lost in the split (" + cobble + " kept, " + dropped + " dropped)", cobble + dropped == 64);
+        for (BlockPos p : List.of(a, c, d)) {
+            level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(b).inflate(4)).forEach(e -> e.discard());
+    }
+
+    /**
+     * Crates reroll on every open: a four-crate pile (two pages) is opened 200 times through the block's own use path,
+     * and every slot must take an item, fall empty and change between opens, with nothing lost or added.
+     */
+    private static void crateReroll(ServerLevel level, FakePlayer player, BlockPos at) {
+        Block wood = com.ostentum.crate.Crates.BLOCKS_BY_TIER.get("crate").get();
+        List<BlockPos> line = List.of(at, at.east(), at.east(2), at.east(3));
+        for (BlockPos p : line) {
+            level.setBlock(p, wood.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        com.ostentum.crate.CratePiles.Pile pile = com.ostentum.crate.CratePiles.pileAt(level, at);
+        if (pile == null || pile.crates() != 4) {
+            check("four crates make one pile for the reroll test", false);
+            return;
+        }
+        pile.clearContent();
+        Item[] kinds = {Items.COBBLESTONE, Items.DIRT, Items.STONE, Items.OAK_LOG, Items.OAK_PLANKS, Items.SAND, Items.GRAVEL,
+            Items.GLASS, Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.COAL, Items.REDSTONE, Items.BONE, Items.STRING,
+            Items.FEATHER, Items.GUNPOWDER, Items.WHEAT, Items.PAPER, Items.BRICK};
+        java.util.Map<Item, Integer> want = new java.util.HashMap<>();
+        for (int k = 0; k < kinds.length; k++) {
+            com.ostentum.crate.CratePiles.insert(pile, new ItemStack(kinds[k], k + 1));
+            want.put(kinds[k], k + 1);
+        }
+        int size = pile.getContainerSize();
+        boolean[] held = new boolean[size];
+        boolean[] empty = new boolean[size];
+        boolean[] changed = new boolean[size];
+        Item[] last = null;
+        int opens = 200;
+        int badTotals = 0;
+        int viewOff = 0;
+        for (int n = 0; n < opens; n++) {
+            BlockPos crate = line.get(n % line.size());
+            level.getBlockState(crate).useWithoutItem(level, player,
+                new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(crate), net.minecraft.core.Direction.UP, crate, false));
+            Item[] now = new Item[size];
+            java.util.Map<Item, Integer> got = new java.util.HashMap<>();
+            for (int i = 0; i < size; i++) {
+                ItemStack stack = pile.getItem(i);
+                now[i] = stack.isEmpty() ? Items.AIR : stack.getItem();
+                if (stack.isEmpty()) {
+                    empty[i] = true;
+                } else {
+                    held[i] = true;
+                    got.merge(stack.getItem(), stack.getCount(), Integer::sum);
+                }
+                if (last != null && last[i] != now[i]) {
+                    changed[i] = true;
+                }
+            }
+            if (!got.equals(want)) {
+                badTotals++;
+            }
+            if (n == 0 && level.getBlockEntity(crate) instanceof com.ostentum.crate.CrateBlockEntity be) {
+                com.ostentum.crate.CrateMenu menu = new com.ostentum.crate.CrateMenu(0, player.getInventory(), be);
+                for (int i = 0; i < com.ostentum.crate.CrateMenu.PAGE; i++) {
+                    if (!ItemStack.matches(menu.getSlot(i).getItem(), pile.getItem(i))) {
+                        viewOff++;
+                    }
+                }
+            }
+            last = now;
+        }
+        int neverHeld = 0, neverEmpty = 0, neverChanged = 0, secondPage = 0;
+        for (int i = 0; i < size; i++) {
+            neverHeld += held[i] ? 0 : 1;
+            neverEmpty += empty[i] ? 0 : 1;
+            neverChanged += changed[i] ? 0 : 1;
+            secondPage += i >= com.ostentum.crate.CrateMenu.PAGE && held[i] ? 1 : 0;
+        }
+        check("a crate pile has " + size + " slots over two pages", size == 72);
+        check("every crate slot takes an item across " + opens + " opens (" + neverHeld + " never did)", neverHeld == 0);
+        check("every crate slot falls empty across " + opens + " opens (" + neverEmpty + " never did)", neverEmpty == 0);
+        check("every crate slot changes between opens (" + neverChanged + " never did)", neverChanged == 0);
+        check("the second page gets items too (" + secondPage + " of " + (size - com.ostentum.crate.CrateMenu.PAGE) + " slots)",
+            secondPage == size - com.ostentum.crate.CrateMenu.PAGE);
+        check("rerolling keeps every stored item (" + badTotals + " of " + opens + " opens lost or added some)", badTotals == 0);
+        check("the crate screen shows the rerolled slots (" + viewOff + " of " + com.ostentum.crate.CrateMenu.PAGE + " off)", viewOff == 0);
+        player.closeContainer();
+        pile.clearContent();
+        for (BlockPos p : line) {
+            level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+    }
+
+    /**
+     * The data limits on reshuffling: shipped files keep it on with no cooldown, "reshuffle": false keeps a pile's order
+     * across opens, and "reshuffle_cooldown" keeps it inside the window and lets it reshuffle once the window has passed.
+     */
+    private static void crateReshuffleLimits(ServerLevel level, BlockPos at) {
+        Block wood = com.ostentum.crate.Crates.BLOCKS_BY_TIER.get("crate").get();
+        List<BlockPos> line = List.of(at, at.east());
+        for (BlockPos p : line) {
+            level.setBlock(p, wood.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        com.ostentum.crate.CratePiles.Pile pile = com.ostentum.crate.CratePiles.pileAt(level, at);
+        if (pile == null || pile.crates() != 2) {
+            check("two crates make one pile for the reshuffle limit test", false);
+            return;
+        }
+        com.ostentum.crate.Crates.Settings shipped = com.ostentum.crate.Crates.settings(wood);
+        check("shipped crate data reshuffles on open with no cooldown (" + shipped.reshuffle() + ", "
+            + shipped.reshuffleCooldown() + ")", shipped.reshuffle() && shipped.reshuffleCooldown() == 0);
+        com.ostentum.crate.Crates.Settings bare = com.ostentum.crate.Crates.fromJson("ostentum_test:bare",
+            com.google.gson.JsonParser.parseString("{}").getAsJsonObject());
+        check("crate data without the fields defaults to reshuffle on, cooldown 0",
+            bare.reshuffle() && bare.reshuffleCooldown() == 0);
+        pile.clearContent();
+        Item[] kinds = {Items.COBBLESTONE, Items.DIRT, Items.STONE, Items.OAK_LOG, Items.SAND, Items.GRAVEL, Items.GLASS,
+            Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.COAL, Items.REDSTONE, Items.BONE, Items.STRING};
+        for (int k = 0; k < kinds.length; k++) {
+            com.ostentum.crate.CratePiles.insert(pile, new ItemStack(kinds[k], k + 1));
+        }
+
+        com.ostentum.crate.Crates.Settings off = com.ostentum.crate.Crates.fromJson("ostentum_test:off",
+            com.google.gson.JsonParser.parseString("{\"reshuffle\": false}").getAsJsonObject());
+        check("\"reshuffle\": false reads as off", !off.reshuffle());
+        List<ItemStack> before = slots(pile);
+        int offShuffled = 0, offMoved = 0;
+        for (int n = 0; n < 50; n++) {
+            offShuffled += com.ostentum.crate.CratePiles.opened(pile, off, 1000L + n * 200L) ? 1 : 0;
+            offMoved += sameSlots(before, slots(pile)) ? 0 : 1;
+        }
+        check("with reshuffle off, 50 opens keep every slot in place (" + offShuffled + " reshuffled, " + offMoved
+            + " moved)", offShuffled == 0 && offMoved == 0);
+
+        com.ostentum.crate.Crates.Settings cool = com.ostentum.crate.Crates.fromJson("ostentum_test:cool",
+            com.google.gson.JsonParser.parseString("{\"reshuffle_cooldown\": 100}").getAsJsonObject());
+        check("\"reshuffle_cooldown\": 100 reads as 100 ticks", cool.reshuffle() && cool.reshuffleCooldown() == 100);
+        long t0 = 50_000L;
+        boolean first = com.ostentum.crate.CratePiles.opened(pile, cool, t0);
+        check("the first open of a pile with a cooldown reshuffles it", first);
+        List<ItemStack> held = slots(pile);
+        int inside = 0, insideMoved = 0;
+        for (long dt = 1; dt < 100; dt += 7) {
+            inside += com.ostentum.crate.CratePiles.opened(pile, cool, t0 + dt) ? 1 : 0;
+            insideMoved += sameSlots(held, slots(pile)) ? 0 : 1;
+        }
+        inside += com.ostentum.crate.CratePiles.opened(pile, cool, t0 + 99) ? 1 : 0;
+        insideMoved += sameSlots(held, slots(pile)) ? 0 : 1;
+        check("opens inside the 100 tick cooldown keep the last order (" + inside + " reshuffled, " + insideMoved
+            + " moved)", inside == 0 && insideMoved == 0);
+        boolean after = com.ostentum.crate.CratePiles.opened(pile, cool, t0 + 100);
+        int changedAfter = sameSlots(held, slots(pile)) ? 0 : 1;
+        long t = t0 + 100;
+        for (int n = 0; n < 5; n++) {
+            t += 100;
+            List<ItemStack> was = slots(pile);
+            after &= com.ostentum.crate.CratePiles.opened(pile, cool, t);
+            changedAfter += sameSlots(was, slots(pile)) ? 0 : 1;
+        }
+        check("opens once the cooldown has passed reshuffle again (" + changedAfter + " of 6 changed the order)",
+            after && changedAfter >= 5);
+        boolean blocked = !com.ostentum.crate.CratePiles.opened(pile, cool, t + 1);
+        check("a reshuffle after the window starts a new cooldown", blocked);
+        int total = 0;
+        for (ItemStack stack : slots(pile)) {
+            total += stack.getCount();
+        }
+        check("the reshuffle limits keep every stored item (" + total + " of 105)", total == 105);
+
+        pile.clearContent();
+        for (BlockPos p : line) {
+            level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+    }
+
+    private static List<ItemStack> slots(net.minecraft.world.Container container) {
+        List<ItemStack> out = new ArrayList<>();
+        for (int i = 0; i < container.getContainerSize(); i++) {
+            out.add(container.getItem(i).copy());
+        }
+        return out;
+    }
+
+    private static boolean sameSlots(List<ItemStack> a, List<ItemStack> b) {
+        if (a.size() != b.size()) {
+            return false;
+        }
+        for (int i = 0; i < a.size(); i++) {
+            if (!ItemStack.matches(a.get(i), b.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static int frames(ServerLevel level, BlockPos centre) {
         int n = 0;
         for (BlockPos p : BlockPos.betweenClosed(centre.offset(-1, 0, -1), centre.offset(1, 0, 1))) {
             n += level.getBlockState(p).is(Relics.DRAGON_RELIC_FRAME.get()) ? 1 : 0;
         }
         return n;
+    }
+
+    private static void guidePages(java.nio.file.Path dir, java.util.Map<com.fundamentum.port.FId, String> pages) throws java.io.IOException {
+        try (var files = java.nio.file.Files.walk(dir)) {
+            for (java.nio.file.Path f : (Iterable<java.nio.file.Path>) files.filter(p -> p.toString().endsWith(".md"))::iterator) {
+                String rel = dir.relativize(f).toString().replace(java.io.File.separatorChar, '/');
+                pages.put(com.fundamentum.port.FId.tryOf("ostentum:" + rel.substring(0, rel.length() - 3)), java.nio.file.Files.readString(f));
+            }
+        }
+    }
+
+    /** The guide: every page parses on Fundamentum's guide reader with no problems, the book is there, and every item it shows is registered. */
+    private static void guide() {
+        String root = "assets/ostentum/fundamentum/guide";
+        java.util.Map<com.fundamentum.port.FId, String> pages = new java.util.TreeMap<>();
+        String chapters = null;
+        try {
+            java.net.URL url = SelfTest.class.getClassLoader().getResource(root + "/chapters.json");
+            java.nio.file.Path dir = java.nio.file.Path.of(url.toURI()).getParent();
+            chapters = java.nio.file.Files.readString(dir.resolve("chapters.json"));
+            guidePages(dir, pages);
+            // a compat whip's page ships in resourcepacks/<modid>, which CompatWhips.packs offers only while the whip is registered
+            java.util.Map<String, Boolean> packs = java.util.Map.of(com.ostentum.whip.CompatWhips.BOP, com.ostentum.whip.CompatWhips.WILLOW_WHIP != null,
+                com.ostentum.whip.CompatWhips.RU, com.ostentum.whip.CompatWhips.WISTERIA_WHIP != null);
+            for (java.util.Map.Entry<String, Boolean> pack : packs.entrySet()) {
+                java.net.URL meta = SelfTest.class.getClassLoader().getResource("resourcepacks/" + pack.getKey() + "/pack.mcmeta");
+                check("guide pack for " + pack.getKey() + " ships", meta != null);
+                if (meta != null && pack.getValue())
+                    guidePages(java.nio.file.Path.of(meta.toURI()).getParent().resolve(root), pages);
+            }
+        } catch (Exception e) {
+            check("guide files readable (" + e + ")", false);
+            return;
+        }
+        com.fundamentum.guide.Guides.Library lib = com.fundamentum.guide.Guides.build(pages, java.util.Map.of("ostentum", chapters));
+        check("guide parses with no problems " + lib.problems(), lib.problems().isEmpty());
+        com.fundamentum.guide.Guides.Book book = lib.books().get("ostentum");
+        check("guide book has " + (book == null ? 0 : book.chapters().size()) + " chapters, " + lib.pages().size() + " pages",
+            book != null && book.chapters().size() >= 8 && lib.pages().size() >= 60);
+        java.util.Set<String> known = new java.util.HashSet<>();
+        BuiltInRegistries.ITEM.keySet().forEach(k -> known.add(k.toString()));
+        java.util.Set<String> missing = new java.util.TreeSet<>();
+        for (com.fundamentum.guide.GuidePage page : lib.pages().values()) {
+            java.util.List<com.fundamentum.port.FId> shown = new java.util.ArrayList<>(page.items());
+            if (page.icon() != null) shown.add(page.icon());
+            for (com.fundamentum.guide.GuidePage.Block b : page.blocks())
+                if (b instanceof com.fundamentum.guide.GuidePage.ItemEmbed embed) shown.addAll(embed.items());
+            for (com.fundamentum.port.FId id : shown) if (!known.contains(id.toString())) missing.add(page.id() + " " + id);
+        }
+        if (book != null) for (com.fundamentum.guide.Guides.Chapter c : book.chapters())
+            if (c.icon() != null && !known.contains(c.icon().toString())) missing.add("chapter " + c.id() + " " + c.icon());
+        check("guide items all registered " + missing, missing.isEmpty());
+    }
+
+    // Thaumaturge aspects ship as its base_aspects data map, loaded only with Thaumaturge: every Ostentum item has some
+    /** Data pass 2: elements, mob affinities, weapon traits, damage classes, spear throws, Better Combat files. */
+    private static void fundamentumPass(MinecraftServer server, ServerLevel level) {
+        java.util.function.Function<String, ItemStack> item = id -> new ItemStack(BuiltInRegistries.ITEM.getValue(Ostentum.id(id)));
+        java.util.function.Function<String, TagKey<Item>> ftag = p -> TagKey.create(Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("fundamentum", p));
+        String[][] elements = {{"element/fire", "hearthblade", "blaze_whip", "comet_flail"}, {"element/soul_fire", "soul_hearthblade"},
+            {"soul_fire_weapons", "soul_hearthblade"}, {"element/ice", "frostbite_hatchet"}, {"element/electric", "weathervane_spear", "thunderstorm_whip"},
+            {"element/earth", "quake_hammer"}, {"element/shadow", "voidstring_bow", "echo_blade"},
+            {"element/water", "sea_scythe", "untamed_sea_whip", "fisher_kings_trident", "coral_trident", "abyssal_trident", "prismarine_throwing_knives"},
+            {"element/air", "breeze_whip"}, {"element/prismatic", "amethyst_scythe", "amethyst_whip"}, {"element/arcane", "ender_shuriken", "ender_whip", "end_rift_whip"},
+            {"weapon/hammer", "quake_hammer"}, {"weapon/bow", "bloom_bow", "voidstring_bow"}, {"weapon/crossbow", "bastion_crossbow", "engineers_crossbow"},
+            {"weapon/dagger", "prismarine_throwing_knives"}, {"weapon/parrying", "duelists_saber"}, {"weapon/thrown", "frostbite_hatchet", "echorang", "coral_trident"},
+            {"weapon/spear", "fisher_kings_trident"}, {"class/thrower", "wooden_boomerang", "shulkerang", "frostbite_hatchet", "ender_shuriken"},
+            {"class/ranger", "bloom_bow", "voidstring_bow", "bastion_crossbow", "engineers_crossbow"}};
+        for (String[] row : elements) {
+            List<String> missing = new ArrayList<>();
+            for (int i = 1; i < row.length; i++) {
+                if (!item.apply(row[i]).is(ftag.apply(row[0]))) {
+                    missing.add(row[i]);
+                }
+            }
+            check("#fundamentum:" + row[0] + " holds " + (row.length - 1) + " Ostentum items" + (missing.isEmpty() ? "" : ", missing " + missing), missing.isEmpty());
+        }
+        check("the Hearthblade is not soul fire", !item.apply("hearthblade").is(ftag.apply("element/soul_fire")));
+
+        // mob affinities: data/ostentum/data_maps/entity_type/element_affinity.json
+        var sources = level.damageSources();
+        Object[][] affinities = {{com.ostentum.entity.ModEntities.DRAGONLING.get(), sources.onFire(), 0.5f}, {com.ostentum.entity.ModEntities.DRAGONLING.get(), sources.freeze(), -0.5f},
+            {com.ostentum.entity.ModEntities.SKY_DOLPHIN.get(), sources.lightningBolt(), -0.5f}, {com.ostentum.entity.ModEntities.SKY_DOLPHIN.get(), new net.minecraft.world.damagesource.DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(net.minecraft.resources.ResourceKey.create(Registries.DAMAGE_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("fundamentum", "water")))), 0.5f},
+            {com.ostentum.entity.ModEntities.BITE_BAT.get(), sources.wither(), 0.5f}};
+        for (Object[] row : affinities) {
+            EntityType<?> type = (EntityType<?>) row[0];
+            Entity e = type.create(level, EntitySpawnReason.COMMAND);
+            float got = e instanceof LivingEntity living ? com.fundamentum.element.ElementAffinities.resolve(living, (net.minecraft.world.damagesource.DamageSource) row[1]).resistance() : Float.NaN;
+            check(BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath() + " affinity to " + ((net.minecraft.world.damagesource.DamageSource) row[1]).getMsgId() + " is " + got,
+                Math.abs(got - (float) row[2]) < 1e-4);
+            if (e != null) {
+                e.discard();
+            }
+        }
+
+        // weapon traits: data/ostentum/fundamentum/trait_assign and the Resonance trait
+        String[][] traits = {{"duelists_saber", "fundamentum:backstab", "fundamentum:duelist"}, {"prismarine_throwing_knives", "fundamentum:bleed"},
+            {"sea_scythe", "fundamentum:sweeping"}, {"bastion_crossbow", "fundamentum:piercing"},
+            {"quake_hammer", "fundamentum:concussive", "fundamentum:shield_breaker", "fundamentum:weight"}, {"frostbite_hatchet", "fundamentum:shield_breaker"},
+            {"weathervane_spear", "fundamentum:mounted_charge"}, {"pathfinders_glaive", "fundamentum:mounted_charge"}, {"comet_flail", "fundamentum:concussive"},
+            {"echo_blade", "fundamentum:armour_piercing"}, {"amethyst_scythe", "ostentum:resonance"}, {"amethyst_whip", "ostentum:resonance"}};
+        for (String[] row : traits) {
+            List<String> missing = new ArrayList<>();
+            for (int i = 1; i < row.length; i++) {
+                if (com.fundamentum.trait.Traits.active(item.apply(row[0]), net.minecraft.resources.Identifier.parse(row[i])) == null) {
+                    missing.add(row[i]);
+                }
+            }
+            check(row[0] + " has " + (row.length - 1) + " traits" + (missing.isEmpty() ? "" : ", missing " + missing), missing.isEmpty());
+        }
+        check("the Resonance trait's function loads", server.getFunctions().get(Ostentum.id("trait/resonance")).isPresent());
+
+        // thrown spears: data/ostentum/fundamentum/spear_throws
+        for (String spear : List.of("weathervane_spear", "pathfinders_glaive")) {
+            var def = com.fundamentum.spear.Spears.THROWS.get(Ostentum.id(spear));
+            check(spear + " can be thrown" + (def == null ? "" : " (" + def.damage() + " damage, sneak " + def.sneak() + ")"), def != null && def.damage() > 0 && def.sneak());
+        }
+
+        // Better Combat attack files ship for every melee weapon that had none
+        List<String> noFile = new ArrayList<>();
+        for (String w : List.of("quake_hammer", "duelists_saber", "frostbite_hatchet", "prismarine_throwing_knives", "weathervane_spear", "pathfinders_glaive",
+                "fisher_kings_trident", "coral_trident", "abyssal_trident", "amethyst_scythe", "comet_flail")) {
+            if (server.getResourceManager().getResource(Ostentum.id("weapon_attributes/" + w + ".json")).isEmpty()) {
+                noFile.add(w);
+            }
+        }
+        check("Better Combat weapon_attributes ship" + (noFile.isEmpty() ? "" : ", missing " + noFile), noFile.isEmpty());
+
+        // the Guardian Totem's save sets the killer on soul fire for its weapon_tricks ticks
+        check("guardian totem soul fire ticks " + Minions.totemSoulFireTicks(), Minions.totemSoulFireTicks() == 100);
+        var zombie = EntityType.ZOMBIE.create(level, EntitySpawnReason.COMMAND);
+        if (zombie != null) {
+            zombie.snapTo(0.5, 240, 0.5, 0, 0);
+            level.addFreshEntity(zombie);
+            com.fundamentum.api.SoulFire.ignite(zombie, Minions.totemSoulFireTicks());
+            check("soul fire from the totem reads as soul fire", com.fundamentum.api.SoulFire.isSoulBurning(zombie));
+            zombie.discard();
+        }
+    }
+
+    private static void thaumAspects() {
+        if (!net.neoforged.fml.ModList.get().isLoaded("thaumaturge")) {
+            skip("thaumaturge aspects", "Thaumaturge not installed");
+            return;
+        }
+        var type = net.neoforged.neoforge.registries.RegistryManager.getDataMap(Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("thaumaturge", "base_aspects"));
+        List<String> bare = new ArrayList<>();
+        int with = 0;
+        for (Item i : BuiltInRegistries.ITEM) {
+            var key = BuiltInRegistries.ITEM.getKey(i);
+            if (!key.getNamespace().equals("ostentum")) continue;
+            if (type != null && i.builtInRegistryHolder().getData(type) != null) with++;
+            else bare.add(key.getPath());
+        }
+        check("thaumaturge aspects on " + with + " items" + (bare.isEmpty() ? "" : ", none on " + bare), type != null && with > 0 && bare.isEmpty());
+    }
+
+    private static void slipstreamShield(FakePlayer player) {
+        ItemStack shield = new ItemStack(FVanilla.item(FId.of("ostentum:slipstream_shield")));
+        ShieldStats stats = Shields.stats(shield);
+        check("Slipstream Shield has its own guard and projectile parry",
+            shield.getMaxDamage() == 480 && stats != null && stats.blockDelayTicks() == 3
+                && stats.parry() != null && stats.parry().reflect() && stats.speedWhileBlocking() > 0.2);
+        var setting = FConfig.of("ostentum:event_rules").bool("second_wind");
+        boolean previous = setting.get();
+        boolean usedDefault = setting.isDefault();
+        String effect = "ostentum:second_wind";
+        try {
+            setting.set(false);
+            FEvents.post(new Events.ShieldBlocked(player, shield, 4, false));
+            check("the shield gives no speed with Second Wind off", Effects.level(player, effect) == 0);
+            setting.set(true);
+            FEvents.post(new Events.ShieldBlocked(player, new ItemStack(Items.SHIELD), 4, false));
+            FEvents.post(new Events.ShieldBlocked(player, shield, 3, false));
+            check("Second Wind requires the upgraded shield and a heavy block", Effects.level(player, effect) == 0);
+            FEvents.post(new Events.ShieldBlocked(player, shield, 4, false));
+            check("the Slipstream Shield earns Second Wind", Effects.level(player, effect) == 1);
+        } finally {
+            Effects.remove(player, effect);
+            if (usedDefault) setting.reset();
+            else setting.set(previous);
+        }
+    }
+
+    // elytra looks (data/ostentum/recipe/*_elytra_smithing.json): each Slowlight mosaic glass smiths an elytra into its
+    // look, keeping damage, enchantments and name, and the next glass swaps the look on the same elytra
+    private static void elytraLooks(MinecraftServer server, ServerLevel level) {
+        String[][] looks = {{"warped_mosaic_glass", "stained_glass_elytra"}, {"soul_mosaic_glass", "crystal_feather_elytra"},
+            {"crimson_mosaic_glass", "hardlight_elytra"}, {"magma_mosaic_glass", "shattered_mirror_elytra"}};
+        var unbreaking = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.UNBREAKING);
+        ItemStack wings = new ItemStack(Items.ELYTRA);
+        wings.setDamageValue(123);
+        wings.enchant(unbreaking, 3);
+        wings.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Test Wings"));
+        String before = "minecraft:elytra";
+        for (String[] look : looks) {
+            Item glass = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("slowlight", look[0]));
+            var input = new net.minecraft.world.item.crafting.SmithingRecipeInput(new ItemStack(glass), wings, new ItemStack(Items.AMETHYST_SHARD));
+            var holder = server.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMITHING, input, level);
+            ItemStack out = holder.map(h -> h.value().assemble(input)).orElse(ItemStack.EMPTY);
+            var eq = out.get(net.minecraft.core.component.DataComponents.EQUIPPABLE);
+            String asset = eq == null || eq.assetId().isEmpty() ? "none" : eq.assetId().get().identifier().toString();
+            var model = out.get(net.minecraft.core.component.DataComponents.ITEM_MODEL);
+            boolean kept = out.is(Items.ELYTRA) && out.getDamageValue() == 123 && out.getEnchantments().getLevel(unbreaking) == 3
+                && out.has(net.minecraft.core.component.DataComponents.GLIDER) && "Test Wings".equals(out.getHoverName().getString())
+                && eq != null && eq.slot() == EquipmentSlot.CHEST;
+            check("elytra look " + look[1] + " from " + look[0] + " over " + before + " (asset " + asset + ", model " + model + ", damage "
+                + out.getDamageValue() + ", unbreaking " + out.getEnchantments().getLevel(unbreaking) + ")",
+                holder.isPresent() && asset.equals("ostentum:" + look[1]) && model != null && model.toString().equals("ostentum:elytra_look/" + look[1]) && kept);
+            if (!out.isEmpty()) {
+                wings = out;
+                before = asset;
+            }
+        }
     }
 
     private static void run(ServerStartedEvent event) {
@@ -198,7 +707,12 @@ public final class SelfTest {
                 check("curios tag " + slot + " has " + n, n > 0);
             }
             long recipes = server.getRecipeManager().getRecipes().stream().filter(r -> r.id().identifier().getNamespace().equals("ostentum")).count();
-            check("recipes loaded: " + recipes, recipes == 60 + (com.ostentum.music.NowPlaying.PENDANT_ON ? 1 : 0));   // the pendant's recipe is left out of a -Pnopendant build
+            check("recipes loaded: " + recipes, recipes == 86 + (com.ostentum.music.NowPlaying.PENDANT_ON ? 1 : 0)
+                + (net.neoforged.fml.ModList.get().isLoaded("regions_unexplored") ? 1 : 0) + (net.neoforged.fml.ModList.get().isLoaded("biomesoplenty") ? 1 : 0) + (net.neoforged.fml.ModList.get().isLoaded("thaumaturge") ? 2 : 0));   // compat whip recipes load only with their biome mod; the pendant's recipe is left out of a -Pnopendant build
+            guide();
+            elytraLooks(server, level);
+            thaumAspects();
+            fundamentumPass(server, level);
             // the six base whips are Fundamentum whips with their own lengths; the Ender Whip's loot needs an End ship
             List<net.neoforged.neoforge.registries.DeferredItem<Item>> whips = new java.util.ArrayList<>(List.of(com.ostentum.whip.OstentumWhips.VINE_WHIP,
                 com.ostentum.whip.OstentumWhips.WEEPING_VINE_WHIP, com.ostentum.whip.OstentumWhips.TWISTING_VINE_WHIP,
@@ -216,7 +730,7 @@ public final class SelfTest {
             check("whip ability table ships " + com.ostentum.whip.WhipAbilities.TABLE.rawEntries().size() + " whips", com.ostentum.whip.WhipAbilities.TABLE.rawEntries().size() == 16);
             check("shipped whip ability value read (blaze burn " + com.ostentum.whip.WhipAbilities.get("blaze_whip", "burn_seconds", -1) + ")",
                 com.ostentum.whip.WhipAbilities.get("blaze_whip", "burn_seconds", -1) == 4);
-            check("datapack whip ability override wins (thunderstorm hops " + com.ostentum.whip.WhipAbilities.get("thunderstorm_whip", "hops", -1)
+            packCheck(server, "datapack whip ability override wins (thunderstorm hops " + com.ostentum.whip.WhipAbilities.get("thunderstorm_whip", "hops", -1)
                 + ", range " + com.ostentum.whip.WhipAbilities.get("thunderstorm_whip", "hop_range", -1.0) + ")",
                 com.ostentum.whip.WhipAbilities.get("thunderstorm_whip", "hops", -1) == 7 && com.ostentum.whip.WhipAbilities.get("thunderstorm_whip", "hop_range", -1.0) == 5.0);
             // weapon attack values ship as Fundamentum item_stats (data/ostentum/fundamentum/item_stats); the test
@@ -225,7 +739,7 @@ public final class SelfTest {
             String statsOff = weaponStatsOff(new Item[] {com.ostentum.weapon.DuelistsSaber.SABER.get(), com.ostentum.weapon.Hearthblade.HEARTHBLADE.get(), com.ostentum.weapon.Hearthblade.SOUL.get(), com.ostentum.weapon.FrostbiteHatchet.HATCHET.get(), com.ostentum.weapon.DelversPick.PICK.get(), com.ostentum.weapon.DelversPick.DORMANT.get(), com.ostentum.weapon.DelversPick.SHOVEL.get(), com.ostentum.weapon.DelversPick.DORMANT_SHOVEL.get(), com.ostentum.weapon.QuakeHammer.HAMMER.get()});
             check("shipped weapon item_stats match the code values" + (statsOff.isEmpty() ? "" : ": " + statsOff), statsOff.isEmpty());
             double[] echo = weaponStats(new ItemStack(com.ostentum.weapon.EchoBlade.BLADE.get()), false);
-            check("datapack weapon item_stats override wins (echo blade " + echo[0] + " " + echo[1] + ")", Math.abs(echo[0] - 20) < 1e-6 && Math.abs(echo[1] - 1.6) < 1e-6);
+            packCheck(server, "datapack weapon item_stats override wins (echo blade " + echo[0] + " " + echo[1] + ")", Math.abs(echo[0] - 20) < 1e-6 && Math.abs(echo[1] - 1.6) < 1e-6);
             check("no End ship at 0 64 0 in the overworld", !com.ostentum.whip.EndShipLoot.onShip(level, new BlockPos(0, 64, 0)));
             // Thunderstorm Whip (1.8.5): its arcs need a clear line from one creature to the next
             {
@@ -249,6 +763,7 @@ public final class SelfTest {
             check("enchanted moon tint shifts", enchanted != null && enchanted.fog().colorAt(0) != enchanted.fog().colorAt(4));
             check("harvest moon loaded", Moons.get(Harvest.MOON).isPresent());
             check("siege event loaded", NightEvents.get(Siege.EVENT).isPresent());
+            crates(level);
 
             // the sky darkens on the next ticks, and moons shine only once it is dark: finish in phase two
             server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "time set 18000");
@@ -257,7 +772,7 @@ public final class SelfTest {
             check("raise enchanted", Moons.raise(level, Enchanted.MOON));
         } catch (Throwable t) {
             failed++;
-            System.out.println("OSTENTUM TEST FAIL exception " + t);
+            System.out.println("OSTENTUM SELFTEST FAIL exception " + t);
             t.printStackTrace(System.out);
         }
         NeoForge.EVENT_BUS.addListener(SelfTest::tick);
@@ -285,7 +800,7 @@ public final class SelfTest {
         thrower = new Moons.Listener() {
             @Override
             public void onRise(ServerLevel level, Moon moon) {
-                throw new IllegalStateException("OSTENTUM TEST deliberate moonrise failure");
+                throw new IllegalStateException("OSTENTUM SELFTEST deliberate moonrise failure");
             }
         };
         after = new Moons.Listener() {
@@ -321,6 +836,7 @@ public final class SelfTest {
             check("enchanted is up", Enchanted.up(level));
             guardChecks();
             FakePlayer player = FakePlayerFactory.getMinecraft(level);
+            slipstreamShield(player);
             player.experienceLevel = 5;
             player.onEnchantmentPerformed(new ItemStack(Items.IRON_SWORD), 3);
             check("free enchanting keeps 5 levels (has " + player.experienceLevel + ")", player.experienceLevel == 5);
@@ -338,6 +854,8 @@ public final class SelfTest {
             behaviour(level, player, pos.above());
 
             relics(level, player, pos.above(3));
+            crateReroll(level, player, pos.offset(-40, 30, 0));
+            crateReshuffleLimits(level, pos.offset(-40, 30, 4));
             com.ostentum.music.ShelfTest.run(level, player, pos.offset(40, 1, 0), SelfTest::check);   // 1.9.4 record shelves, on a floor of their own off to the side
 
             // 1.9.0: the special weapons, on a floor of their own high above
@@ -379,10 +897,10 @@ public final class SelfTest {
             NightEvents.clear(level);
         } catch (Throwable t) {
             failed++;
-            System.out.println("OSTENTUM TEST FAIL exception " + t);
+            System.out.println("OSTENTUM SELFTEST FAIL exception " + t);
             t.printStackTrace(System.out);
         }
-        System.out.println("OSTENTUM TEST DONE failed=" + failed + " skipped=" + skipped);
+        System.out.println("OSTENTUM SELFTEST DONE failed=" + failed + " skipped=" + skipped);
         server.halt(false);
     }
 
@@ -551,7 +1069,7 @@ public final class SelfTest {
             Summons.dismiss(player);
         }
         wear(player, "summon", ItemStack.EMPTY);
-        System.out.println("OSTENTUM TEST CURIOS DONE failed=" + failed);
+        System.out.println("OSTENTUM SELFTEST CURIOS DONE failed=" + failed);
     }
 
     private static void armourAndFood(ServerLevel level, FakePlayer player, BlockPos pos) {
@@ -619,7 +1137,7 @@ public final class SelfTest {
                 "startRiding", MethodType.methodType(boolean.class, Entity.class, boolean.class, boolean.class), FakePlayer.class);
             return (boolean) start.invoke(player, mount, true, false) && player.getVehicle() == mount;
         } catch (Throwable t) {
-            System.out.println("OSTENTUM TEST NOTE could not seat the fake player: " + t);
+            System.out.println("OSTENTUM SELFTEST NOTE could not seat the fake player: " + t);
             return false;
         }
     }

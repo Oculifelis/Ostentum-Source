@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "ostentum:bloom_bow",
+    "ostentum:voidstring_bow",
+    "ostentum:bastion_crossbow",
+    "ostentum:engineers_crossbow"
+  ]
+}
